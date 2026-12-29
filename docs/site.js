@@ -12,15 +12,31 @@
     return node;
   };
   const unicode = cp => 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
-  const load = font => {
+  // WebKit can run a deferred script before linked @font-face rules are
+  // registered. An empty result at that point is temporary.
+  async function loadFace(font) {
+    const query = '60px "' + font + '"';
+    let matches = await document.fonts.load(query);
+    if (!matches.length) {
+      if (document.readyState !== 'complete') {
+        await new Promise(resolve => window.addEventListener('load', resolve, {once: true}));
+      }
+      await document.fonts.ready;
+      matches = await document.fonts.load(query);
+    }
+    if (!matches.length) throw new Error('Cannot load ' + font);
+    return font;
+  }
+  function load(font) {
     if (!byKey.has(font)) {
-      byKey.set(font, document.fonts.load('60px "' + font + '"').then(list => {
-        if (!list.length) throw new Error('Cannot load ' + font);
-        return font;
-      }));
+      const pending = loadFace(font).catch(error => {
+        byKey.delete(font);
+        throw error;
+      });
+      byKey.set(font, pending);
     }
     return byKey.get(font);
-  };
+  }
   const watch = (el, callback, rootMargin = '100px 0px') => {
     if (!('IntersectionObserver' in window)) return callback();
     const observer = new IntersectionObserver(entries => {
