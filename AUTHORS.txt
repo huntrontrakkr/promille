@@ -1,0 +1,23 @@
+Promille 1.000
+Design and font development by Wade Hunter
+
+Copyright 2026 The Promille Project Authors (https://github.com/huntrontrakkr/promille)
+Copyright 2026 The Arris Project Authors (https://github.com/huntrontrakkr/arris-type)
+
+Promille Arris is a modification of Arris Italic Thin. A simulated
+broad-edged pen follows the original letter skeletons. The upstream
+Arris credit and license are retained.
+
+Promille Spencerian draws on engraved nineteenth-century Spencerian
+copybook plates. The italic styles draw on Italian writing masters,
+including Ludovico degli Arrighi and Giovan Francesco Cresci.
+
+The lettering, initials, pen ornaments and ink marks on the specimen
+page are drawn from Promille. The web wordmark uses a subset of
+Promille Spencerian called Promille Title.
+
+Font software is distributed under the SIL Open Font License 1.1.
+No Reserved Font Names have been declared. See OFL.txt.
+
+Specimen    https://huntrontrakkr.github.io/promille/
+Downloads   https://github.com/huntrontrakkr/promille/releases

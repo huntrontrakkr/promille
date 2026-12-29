@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#500c21">
+  <title>Promille — Handwriting with a blood alcohol axis</title>
+  <meta name="description" content="Seven variable handwriting styles by Wade Hunter. Move one slider to change the hand, then try decorated initials, pen flourishes and 106 ink marks. Free for personal and commercial use under the SIL Open Font License.">
+  <link rel="canonical" href="https://huntrontrakkr.github.io/promille/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Promille — Handwriting with a blood alcohol axis">
+  <meta property="og:description" content="Seven handwriting styles and three companion families by Wade Hunter. Try the variable fonts and download the collection.">
+  <meta property="og:image" content="https://huntrontrakkr.github.io/promille/assets/cover.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Promille in a copperplate hand, with pen flourishes on a burgundy background.">
+  <meta property="og:url" content="https://huntrontrakkr.github.io/promille/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p {display:none}
+      .process {grid-template-columns:1fr}
+      .process-intro {max-width:46em}
+      .masthead > .pill {grid-column:3}
+    </style>
+  </noscript>
+  <script defer src="specimen-data.js"></script>
+  <script defer src="marks.js"></script>
+  <script defer src="grid-data.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#tester">Skip to the type tester</a>
+  <div class="wine introduction">
+    <header class="shell masthead">
+      <a class="brand" href="#top" aria-label="Promille home"><img src="assets/permille.svg" alt="" width="41" height="40"><span>Promille</span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#tester">Type tester</a><a href="#ornaments">Ornaments</a><a href="#method">The process</a>
+      </nav>
+      <a class="pill light" href="#download">Download fonts</a>
+      <button class="menu" id="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+    </header>
+    <div class="hero" role="region" aria-label="Promille specimen">
+      <div class="hero-art" aria-hidden="true">
+        <i class="edge swash-a"></i><i class="edge swash-b"></i>
+        <i class="specks specks-a"></i><i class="specks specks-b"></i>
+      </div>
+      <p class="cap credit"><span>Type by Wade Hunter</span></p>
+      <h1 class="title" aria-label="Promille">
+        <img id="first-ink" src="assets/promille.svg" alt="">
+        <span id="live-title" aria-hidden="true">Promille</span>
+      </h1>
+      <p class="tagline">Handwriting with a <em>blood alcohol axis.</em></p>
+    </div>
+  </div>
+  <div class="wine instrument" id="instrument" role="region" aria-label="Handwriting controls">
+    <div class="shell dial">
+      <div class="measure">
+        <label class="cap" for="level">Blood alcohol</label>
+        <div><output id="percent" for="level">0.00%</output> <span id="permille">0.0‰</span></div>
+      </div>
+      <div class="ruler">
+        <div class="track">
+          <div class="ticks" aria-hidden="true"></div>
+          <input id="level" type="range" min="0" max="0.5" step="0.001" value="0" aria-describedby="measure-note">
+        </div>
+        <div class="tick-labels" aria-hidden="true"><span>Sober</span><span>0.10</span><span>0.20</span><span>0.30</span><span>0.40</span><span>Absolute mess</span></div>
+      </div>
+      <button id="play" class="play" type="button" aria-label="Play the handwriting changes" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="start" d="M5 2.8 17 10 5 17.2Z"/><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><span>Play</span>
+      </button>
+    </div>
+    <span class="sr" id="measure-note">Move the slider to change the writing throughout the page. This is a type design simulation.</span>
+  </div>
+  <main>
+    <section class="shell section tester" id="tester" aria-labelledby="hands-heading">
+      <div class="heading">
+        <h2 id="hands-heading">Seven hands</h2>
+        <p>Type a line to see it in all seven styles. Move the slider to see where each hand loses its rhythm.</p>
+      </div>
+      <div class="tester-controls">
+        <div class="entry">
+          <label class="sr" for="custom">Try your own words in all seven styles</label>
+          <input type="text" id="custom" autocomplete="off" spellcheck="false" maxlength="140" placeholder="Type your own words…" dir="auto">
+          <button type="button" id="reset" aria-label="Restore the original samples">Reset</button>
+        </div>
+        <div class="select-wrap"><select id="samples" aria-label="Choose a writing sample">
+          <option value="distinct">Individual samples</option>
+          <option value="newyear">New Year’s Eve</option>
+          <option value="accents">Accented letters</option>
+          <option value="numbers">Dates &amp; figures</option>
+          <option value="pangram">Pangram</option>
+          <option value="alphabet">Alphabet</option>
+          <option value="custom" disabled>Custom words</option>
+        </select></div>
+        <div class="scale-control"><label for="size">Size</label><input type="range" min="36" max="132" value="84" step="1" id="size"><output id="px" for="size">84 px</output></div>
+      </div>
+      <p class="support" id="fallback" role="status" hidden></p>
+      <div id="hands"></div>
+      <noscript>
+        <p>Promille brings together Executive, Spencerian, Italic, Italic Corsiva, Textura Book, Textura Colophon and Arris. Enable JavaScript for the live tester or <a href="#download">download the fonts</a> directly.</p>
+      </noscript>
+      <details id="characters" class="characters">
+        <summary>Explore all 332 shared characters</summary>
+        <div class="glyph-tools">
+          <label for="glyph-face">Writing style</label><div class="select-wrap"><select id="glyph-face"></select></div>
+          <p id="glyph-info" class="small" aria-live="polite">Select a character to see its Unicode value.</p>
+        </div>
+        <div id="glyphs"></div>
+      </details>
+    </section>
+    <section class="extras" id="ornaments" aria-labelledby="extras-heading">
+      <div class="shell section">
+        <div class="heading">
+          <h2 id="extras-heading">The finishing touches</h2>
+          <p>Open a paragraph with a painted letter, close it with a flourish, or leave an ink stain between the lines.</p>
+        </div>
+        <div class="tools-switch" role="group" aria-label="Choose a companion family">
+          <button type="button" data-collection="initials" aria-pressed="true">Textura Initials</button>
+          <button type="button" data-collection="flourishes" aria-pressed="false">Flourishes</button>
+          <button type="button" data-collection="ink" aria-pressed="false">Ink</button>
+        </div>
+        <noscript><p><a href="keys.html">See the initials, flourishes and ink marks on the printable key map</a>.</p></noscript>
+        <div class="bench">
+          <div class="artboard" id="artboard"><span id="ornament" aria-hidden="true"></span><span class="sr" id="alt-ornament"></span></div>
+          <div class="options">
+            <div id="extra-options"></div>
+            <p id="recipe" aria-live="polite"></p>
+            <div class="options-bottom">
+              <button class="under" id="copy-key" type="button">Copy character</button>
+              <a href="keys.html">Printable key map</a>
+            </div>
+            <span class="small" id="copy-result" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="shell section process" id="method" aria-labelledby="process-heading">
+      <div class="process-intro">
+        <h2 id="process-heading">Inside the pen</h2>
+        <p>A letter starts as a sequence of strokes. A simulated hand steers the nib, slowing through a tight turn and speeding up on a straight. Ink gathers wherever the pen hesitates.</p>
+        <p>As the <code>BLAC</code> axis rises, the hand reacts later and corrects harder. Small errors grow. The letters swell, the baseline wanders and eventually the pen lifts in the middle of a stroke.</p>
+        <p class="small">Promille takes its name from the per mille sign, ‰. The numbers describe a drawing model. The upper range is an artistic extrapolation.</p>
+        <button type="button" class="under" id="read-more" aria-expanded="false" aria-controls="technique">Using the axis in CSS</button>
+        <div id="technique" hidden>
+          <p>Import the included stylesheet, then set a value between 0 and 0.5. Keep the four letters of the axis tag uppercase.</p>
+          <pre><code>.note {
+  font-family: "Promille Executive";
+  font-variation-settings: "BLAC" <span id="code-level">0</span>;
+}</code></pre>
+          <button class="under" id="copy-css" type="button">Copy CSS</button>
+          <span class="small" id="css-result" role="status"></span>
+        </div>
+      </div>
+      <figure class="letter">
+        <figcaption class="cap">A note in Promille Executive</figcaption>
+        <div id="note" aria-label="Dear friends, we agreed at dinner to write down our resolutions before midnight. It now appears that nobody can read mine. Happy New Year!" role="img"></div>
+        <div class="note-bottom">The same pen, a little less steady on every line.</div>
+      </figure>
+    </section>
+    <section class="wine downloads" id="download" aria-labelledby="downloads-heading">
+      <div class="shell">
+        <img class="tailpiece" src="assets/divider.svg" width="146" height="76" alt="" loading="lazy">
+        <h2 id="downloads-heading">Download Promille</h2>
+        <p>Seven writing styles, three companion families and a guide to the keys. Free for personal and commercial use under the <a href="OFL.txt">SIL Open Font License 1.1</a>.</p>
+        <a class="pill light primary" data-package="all" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-1.000.zip">Get the full collection <span class="weight">ZIP · 120.4 MB</span></a>
+        <div class="packages">
+          <a data-package="desktop" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-Desktop-1.000.zip">Desktop only <span class="weight">12 TTF · 87.0 MB</span></a>
+          <a data-package="web" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-Web-1.000.zip">Web only <span class="weight">12 WOFF2 · 33.5 MB</span></a>
+        </div>
+        <p class="footnote">Desktop files include the extra pen controls available for each style. The web editions keep the blood alcohol axis. Both Ink fonts contain fixed marks.</p>
+        <footer>
+          <span>Wade Hunter &nbsp;·&nbsp; Promille 1.000</span>
+          <div><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.000">Release notes</a><a href="#top">Back to top</a></div>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

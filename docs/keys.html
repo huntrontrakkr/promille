@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promille · Companion key map</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--wine:#500c21;--paper:#fcfaf6;--ink:#261b1b;--quiet:#695856;--line:#d8cdc4;--serif:Georgia,"Times New Roman",serif;color:var(--ink);background:#ebe6df;font:15px/1.4 system-ui,sans-serif}
+*{box-sizing:border-box}
+body,figure,h1,h2,h3,p,pre{margin:0}
+a,button{color:var(--wine);text-underline-offset:.23em;text-decoration-thickness:1px}
+button{font:inherit;background:none;border:1px solid var(--wine);padding:.36em .9em;cursor:pointer}
+button:hover{background:var(--wine);color:var(--paper)}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+nav,main{max-width:990px;margin:auto}
+nav,.running,.folio,.chapter{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+nav{padding:1.2rem 0;font-size:.93rem;align-items:center}
+.leaf{background:var(--paper);padding:3em 3.75em 2.15em;margin-bottom:2em;box-shadow:0 4px 24px #4129110e}
+.running,.folio{color:var(--wine);font-size:.79em;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.running{border-bottom:1px solid var(--wine);padding-bottom:.62em}
+.folio{border-top:1px solid var(--wine);padding-top:.7em;margin-top:1.5em}
+h1,h2{color:var(--wine);font:normal 3em/1.1 var(--serif);letter-spacing:-.03em}
+h1,.second{margin:.36em 0 .17em}
+p{max-width:65ch}
+.lede{max-width:none}
+.chapter{border-top:1px solid var(--line);margin:1.1em 0 .55em;padding-top:.59em}
+.chapter h2,.chapter h3,.assembly h3{font:normal 1.43em/1.2 var(--serif);color:var(--wine);white-space:nowrap}
+.chapter p{font-size:.9em;text-align:right;color:var(--quiet)}
+kbd,pre,code{font:600 1em/1.2 ui-monospace,Consolas,"Liberation Mono",monospace;color:var(--wine)}
+svg{display:block;width:100%;fill:currentColor}
+svg text{font-size:1000px;font-weight:400;font-style:normal;font-synthesis:none;letter-spacing:0;font-kerning:none}
+.capital text{font-family:"Promille Textura Initials"}
+.mono text{font-family:"Promille Initials Mono"}
+.flourish text{font-family:"Promille Flourishes"}
+.ink text{font-family:"Promille Ink"}
+.color text{font-family:"Promille Ink Color"}
+@font-palette-values --gall{font-family:"Promille Ink Color";base-palette:1}
+@font-palette-values --blue{font-family:"Promille Ink Color";base-palette:2}
+@font-palette-values --red{font-family:"Promille Ink Color";base-palette:3}
+@font-palette-values --faded{font-family:"Promille Ink Color";base-palette:4}
+.p1 text{font-palette:--gall}
+.p2 text{font-palette:--blue}
+.p3 text{font-palette:--red}
+.p4 text{font-palette:--faded}
+figure{min-width:0;text-align:center;margin:0}
+figcaption{color:var(--quiet);font-size:.84em;line-height:1.25;margin-top:.28em}
+figcaption kbd{font-size:1.16em}
+.alphabet,.alternates,.tiles,.ornaments,.marks,.palettes{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.alphabet{--cols:13;row-gap:.5em;margin-top:.9em}
+.alphabet svg{height:5.8em}
+.alternates{--cols:6}
+.alternates figure{display:grid;align-items:center;grid-template-columns:41% auto;gap:.22em}
+.alternates figcaption{text-align:left}
+.alternates figcaption span{display:block}
+.alternates svg{height:4.9em}
+.tiles{--cols:22}
+.tiles svg{height:3em}
+.ornaments{--cols:7;gap:.65em .43em}
+.ornaments svg{height:3.9em}
+.ornaments figcaption span{margin-left:.22em}
+.assembly{display:grid;grid-template-columns:22% auto 1fr;gap:1.7em;align-items:center;border-top:1px solid var(--line);margin-top:1em;padding-top:.9em}
+.assembly svg{height:5.9em}
+.assembly pre{font-size:1.2em;letter-spacing:.15em;line-height:1.25}
+.assembly p{font-size:.91em;margin-top:.27em}
+.inventory{border-top:1px solid var(--line);margin-top:1.1em}
+.row{display:grid;align-items:center;grid-template-columns:11.6em 1fr;border-bottom:1px solid var(--line);padding:.32em 0}
+.row h3{display:flex;align-items:center;gap:.56em;font:normal 1.03em/1.1 var(--serif)}
+.row h3 kbd{font-size:1.45em;width:.9em;text-align:center;flex-shrink:0}
+.row h3 small{font:normal .77em/1.35 ui-monospace,Consolas,"Liberation Mono",monospace;color:var(--quiet);display:block;margin-top:.24em}
+.marks svg{height:2.65em}
+.fine .marks svg{height:5.1em}
+.marks figcaption{font-variant-numeric:tabular-nums;font-size:.73em;line-height:1;margin-top:.14em}
+.palettes{--cols:5}
+.palettes svg{height:2.85em}
+.palette-title{border:0;padding-top:0}
+#inks{scroll-margin-top:1em}
+@media screen and (max-width:1030px){
+  nav{padding-inline:1.5rem}
+  .leaf{padding:2em}
+  body{font-size:14px}
+}
+@media screen and (max-width:820px){
+  .alternates{--cols:3;row-gap:.6em}
+  .ornaments{--cols:5}
+  .row{grid-template-columns:10.5em 1fr}
+  .row h3{font-size:.95em}
+  .chapter{display:block}
+  .chapter p{text-align:left;margin-top:.2em}
+}
+@media screen and (max-width:700px){
+  .leaf{padding:1.4em 1.1em;margin-bottom:1em}
+  nav{padding:1rem}
+  .running,.folio{font-size:.73em;letter-spacing:.08em}
+  h1,h2{font-size:2.3em}
+  .alphabet{--cols:7}
+  .tiles{--cols:11;row-gap:.6em}
+  .ornaments{--cols:4}
+  .assembly{grid-template-columns:1fr 1fr;gap:.65em}
+  .assembly pre{text-align:center}
+  .assembly div{grid-column:span 2}
+  .row{display:block;padding:.8em 0}
+  .row h3{margin-bottom:.4em;font-size:1.17em;gap:.38em}
+  .row h3 small{display:inline;margin-left:1em}
+  .marks{grid-template-columns:repeat(min(8,var(--cols)),minmax(0,1fr));gap:.6em 0}
+  .slings .marks{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .marks svg{height:3em}
+  .marks figcaption{font-size:.85em}
+}
+@media screen and (max-width:500px){
+  .alphabet{--cols:6}
+  .alternates{--cols:2}
+  .ornaments{--cols:3}
+  .palettes{--cols:3;row-gap:1em}
+  .row h3{font-size:1.08em}
+  .row h3 small{font-size:.68em}
+}
+@media screen and (max-width:360px){
+  .alphabet{--cols:5}
+  .row h3 small{display:block;margin-left:0}
+}
+@page{size:auto;margin:12mm}
+@media print{
+  :root{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{font-size:9pt}
+  nav{display:none}
+  .leaf{box-shadow:none;background:white;padding:0;margin:0 auto;max-width:185mm;break-inside:avoid}
+  .leaf+.leaf{break-before:page}
+  .running,.folio{font-size:7.6pt}
+  .alphabet svg{height:6.85em}
+  .alternates svg{height:5.2em}
+  .tiles svg{height:4.0em}
+  .ornaments svg{height:4.25em}
+  .marks svg{height:2.14em}
+  .fine .marks svg{height:4.0em}
+  .row{padding:.27em 0}
+  .folio{margin-top:1em}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Key map"><a href="index.html">Promille</a><a href="#inks">Ink</a><button id="print" type="button" hidden>Print key map</button></nav>
+<main aria-label="Companion key map">
+<article class="leaf">
+<header class="running"><span>Promille</span><span>Companion key map &nbsp; 1 / 2</span></header>
+<h1>Initials &amp; flourishes</h1>
+<p class="lede">Set one letter in Promille Textura Initials for a painted capital. Either case works. Use Promille Initials Mono to match your text color.</p>
+<div class="alphabet">
+<figure><svg viewBox="-438.04 -1383.71 1252.08 2456.43" class="capital" aria-hidden="true"><text>A</text></svg><figcaption><kbd>A</kbd></figcaption></figure>
+<figure><svg viewBox="-323.77 -1294.82 1246.53 2357.64" class="capital" aria-hidden="true"><text>B</text></svg><figcaption><kbd>B</kbd></figcaption></figure>
+<figure><svg viewBox="-416.86 -1337.6 1167.72 2131.2" class="capital" aria-hidden="true"><text>C</text></svg><figcaption><kbd>C</kbd></figcaption></figure>
+<figure><svg viewBox="-293.68 -1420.35 1083.36 2529.69" class="capital" aria-hidden="true"><text>D</text></svg><figcaption><kbd>D</kbd></figcaption></figure>
+<figure><svg viewBox="-439.96 -1491.96 1189.92 2420.91" class="capital" aria-hidden="true"><text>E</text></svg><figcaption><kbd>E</kbd></figcaption></figure>
+<figure><svg viewBox="-294.76 -2109.75 1024.53 2618.49" class="capital" aria-hidden="true"><text>F</text></svg><figcaption><kbd>F</kbd></figcaption></figure>
+<figure><svg viewBox="-452.31 -1536.4 1257.63 2530.8" class="capital" aria-hidden="true"><text>G</text></svg><figcaption><kbd>G</kbd></figcaption></figure>
+<figure><svg viewBox="-273.99 -2148.39 1129.98 2651.79" class="capital" aria-hidden="true"><text>H</text></svg><figcaption><kbd>H</kbd></figcaption></figure>
+<figure><svg viewBox="-212.25 -1197.3 711.51 2629.59" class="capital" aria-hidden="true"><text>I</text></svg><figcaption><kbd>I</kbd></figcaption></figure>
+<figure><svg viewBox="-282.32 -2214.91 793.65 2722.83" class="capital" aria-hidden="true"><text>J</text></svg><figcaption><kbd>J</kbd></figcaption></figure>
+<figure><svg viewBox="-475.05 -1266.31 1232.1 2165.61" class="capital" aria-hidden="true"><text>K</text></svg><figcaption><kbd>K</kbd></figcaption></figure>
+<figure><svg viewBox="-290.29 -1298.79 974.58 2195.58" class="capital" aria-hidden="true"><text>L</text></svg><figcaption><kbd>L</kbd></figcaption></figure>
+<figure><svg viewBox="-357.99 -1277.61 1351.98 1889.22" class="capital" aria-hidden="true"><text>M</text></svg><figcaption><kbd>M</kbd></figcaption></figure>
+<figure><svg viewBox="-316.79 -1319.43 1085.58 2147.85" class="capital" aria-hidden="true"><text>N</text></svg><figcaption><kbd>N</kbd></figcaption></figure>
+<figure><svg viewBox="-307.12 -2008.35 1092.24 2509.71" class="capital" aria-hidden="true"><text>O</text></svg><figcaption><kbd>O</kbd></figcaption></figure>
+<figure><svg viewBox="-283.26 -1109.17 1034.52 2425.35" class="capital" aria-hidden="true"><text>P</text></svg><figcaption><kbd>P</kbd></figcaption></figure>
+<figure><svg viewBox="-337.27 -1464.52 1579.53 2412.03" class="capital" aria-hidden="true"><text>Q</text></svg><figcaption><kbd>Q</kbd></figcaption></figure>
+<figure><svg viewBox="-386.98 -1390.45 1149.96 2309.91" class="capital" aria-hidden="true"><text>R</text></svg><figcaption><kbd>R</kbd></figcaption></figure>
+<figure><svg viewBox="-399.17 -1365.8 1093.35 2054.61" class="capital" aria-hidden="true"><text>S</text></svg><figcaption><kbd>S</kbd></figcaption></figure>
+<figure><svg viewBox="-412.6 -1208.22 1243.2 1901.43" class="capital" aria-hidden="true"><text>T</text></svg><figcaption><kbd>T</kbd></figcaption></figure>
+<figure><svg viewBox="-370.28 -1353.67 1216.56 2112.33" class="capital" aria-hidden="true"><text>U</text></svg><figcaption><kbd>U</kbd></figcaption></figure>
+<figure><svg viewBox="-449.91 -1228.32 1289.82 2024.64" class="capital" aria-hidden="true"><text>V</text></svg><figcaption><kbd>V</kbd></figcaption></figure>
+<figure><svg viewBox="-348.39 -2081.89 1440.78 2560.77" class="capital" aria-hidden="true"><text>W</text></svg><figcaption><kbd>W</kbd></figcaption></figure>
+<figure><svg viewBox="-389.45 -1388.11 1199.91 2121.21" class="capital" aria-hidden="true"><text>X</text></svg><figcaption><kbd>X</kbd></figcaption></figure>
+<figure><svg viewBox="-272.57 -1435.6 1081.14 2353.2" class="capital" aria-hidden="true"><text>Y</text></svg><figcaption><kbd>Y</kbd></figcaption></figure>
+<figure><svg viewBox="-389.8 -1522.62 1065.6 2636.25" class="capital" aria-hidden="true"><text>Z</text></svg><figcaption><kbd>Z</kbd></figcaption></figure>
+</div>
+<section>
+<div class="chapter"><h2>Six forms of D</h2><p>Choose one stylistic set to change the decorated bar beside the letter.</p></div>
+<div class="alternates">
+<figure><svg viewBox="-293.68 -1420.35 1083.36 2529.69" class="mono" aria-hidden="true"><text>D</text></svg><figcaption><code>Default</code><span>First riser</span></figcaption></figure>
+<figure><svg viewBox="-293.68 -752.6 1083.36 799.2" class="mono" aria-hidden="true"><text style="font-feature-settings:&quot;ss01&quot; 1">D</text></svg><figcaption><code>ss01</code><span>Plain letter</span></figcaption></figure>
+<figure><svg viewBox="-321.11 -1370.21 1112.22 2244.42" class="mono" aria-hidden="true"><text style="font-feature-settings:&quot;ss02&quot; 1">D</text></svg><figcaption><code>ss02</code><span>Second riser</span></figcaption></figure>
+<figure><svg viewBox="-293.68 -1174.96 1083.36 2521.92" class="mono" aria-hidden="true"><text style="font-feature-settings:&quot;ss03&quot; 1">D</text></svg><figcaption><code>ss03</code><span>Third riser</span></figcaption></figure>
+<figure><svg viewBox="-340.89 -1266.2 1208.79 1921.41" class="mono" aria-hidden="true"><text style="font-feature-settings:&quot;ss04&quot; 1">D</text></svg><figcaption><code>ss04</code><span>Fourth riser</span></figcaption></figure>
+<figure><svg viewBox="-355.93 -1135.21 1148.85 1578.42" class="mono" aria-hidden="true"><text style="font-feature-settings:&quot;ss05&quot; 1">D</text></svg><figcaption><code>ss05</code><span>Short riser</span></figcaption></figure>
+</div>
+</section>
+<section>
+<div class="chapter"><h2>Border tiles</h2><p>Set one key per line in either Initials font. Use 32 pt leading at 90 pt.</p></div>
+<div class="tiles">
+<figure title="Straight bar"><svg viewBox="-105.8 -508.45 56.61 432.9" class="capital" aria-hidden="true"><text>1</text></svg><figcaption><kbd>1</kbd></figcaption></figure>
+<figure title="Bowed bar"><svg viewBox="-215.53 -472.58 172.05 395.16" class="capital" aria-hidden="true"><text>2</text></svg><figcaption><kbd>2</kbd></figcaption></figure>
+<figure title="Curved bar"><svg viewBox="-150.2 -472.58 145.41 395.16" class="capital" aria-hidden="true"><text>3</text></svg><figcaption><kbd>3</kbd></figcaption></figure>
+<figure title="Bud up"><svg viewBox="-210.31 -472.58 167.61 395.16" class="capital" aria-hidden="true"><text>4</text></svg><figcaption><kbd>4</kbd></figcaption></figure>
+<figure title="Bud down"><svg viewBox="-228.35 -472.58 188.7 395.16" class="capital" aria-hidden="true"><text>5</text></svg><figcaption><kbd>5</kbd></figcaption></figure>
+<figure title="Spiral"><svg viewBox="-225.07 -472.58 183.15 395.16" class="capital" aria-hidden="true"><text>6</text></svg><figcaption><kbd>6</kbd></figcaption></figure>
+<figure title="Double curl"><svg viewBox="-211.96 -503.17 200.91 427.35" class="capital" aria-hidden="true"><text>7</text></svg><figcaption><kbd>7</kbd></figcaption></figure>
+<figure title="Pearl"><svg viewBox="-211.36 -472.58 168.72 395.16" class="capital" aria-hidden="true"><text>8</text></svg><figcaption><kbd>8</kbd></figcaption></figure>
+<figure title="Three pearls"><svg viewBox="-190.2 -472.58 145.41 395.16" class="capital" aria-hidden="true"><text>9</text></svg><figcaption><kbd>9</kbd></figcaption></figure>
+<figure title="Medallion"><svg viewBox="-205.76 -472.58 257.52 395.16" class="capital" aria-hidden="true"><text>0</text></svg><figcaption><kbd>0</kbd></figcaption></figure>
+<figure title="Forked curls"><svg viewBox="-264.11 -472.58 224.22 395.16" class="capital" aria-hidden="true"><text>&lt;</text></svg><figcaption><kbd>&lt;</kbd></figcaption></figure>
+<figure title="Forked bud"><svg viewBox="-296.81 -472.58 258.63 395.16" class="capital" aria-hidden="true"><text>&gt;</text></svg><figcaption><kbd>&gt;</kbd></figcaption></figure>
+<figure title="Cradle up"><svg viewBox="-286.27 -472.58 247.53 395.16" class="capital" aria-hidden="true"><text>*</text></svg><figcaption><kbd>*</kbd></figcaption></figure>
+<figure title="Cradle down"><svg viewBox="-281.99 -494.73 241.98 418.47" class="capital" aria-hidden="true"><text>+</text></svg><figcaption><kbd>+</kbd></figcaption></figure>
+<figure title="Single feather"><svg viewBox="-220.8 -472.58 177.6 395.16" class="capital" aria-hidden="true"><text>=</text></svg><figcaption><kbd>=</kbd></figcaption></figure>
+<figure title="Double feather"><svg viewBox="-209.46 -472.58 190.92 395.16" class="capital" aria-hidden="true"><text>#</text></svg><figcaption><kbd>#</kbd></figcaption></figure>
+<figure title="Top"><svg viewBox="-213.84 -438.82 218.67 359.64" class="capital" aria-hidden="true"><text>^</text></svg><figcaption><kbd>^</kbd></figcaption></figure>
+<figure title="Top with bud"><svg viewBox="-218.84 -423 218.67 342.99" class="capital" aria-hidden="true"><text>&#x27;</text></svg><figcaption><kbd>&#x27;</kbd></figcaption></figure>
+<figure title="Foot"><svg viewBox="-214.84 -467.91 218.67 300.81" class="capital" aria-hidden="true"><text>_</text></svg><figcaption><kbd>_</kbd></figcaption></figure>
+<figure title="Foot with bud"><svg viewBox="-224.82 -469.5 238.65 333" class="capital" aria-hidden="true"><text>,</text></svg><figcaption><kbd>,</kbd></figcaption></figure>
+<figure title="Twisted join"><svg viewBox="-173.77 -472.64 136.53 396.27" class="capital" aria-hidden="true"><text>%</text></svg><figcaption><kbd>%</kbd></figcaption></figure>
+<figure title="Ring join"><svg viewBox="-213.07 -472.58 183.15 395.16" class="capital" aria-hidden="true"><text>&amp;</text></svg><figcaption><kbd>&amp;</kbd></figcaption></figure>
+</div>
+</section>
+<section>
+<div class="chapter"><h2>Promille Flourishes</h2><p>Type one key. Capital and lowercase forms differ.</p></div>
+<div class="ornaments">
+<figure title="Short divider"><svg viewBox="41.74 -654.04 1801.53 808.08" class="flourish" aria-hidden="true"><text>1</text></svg><figcaption><kbd>1</kbd> <span>Short</span></figcaption></figure>
+<figure title="Medium divider"><svg viewBox="112.09 -904.9 4962.81 1309.8" class="flourish" aria-hidden="true"><text>2</text></svg><figcaption><kbd>2</kbd> <span>Medium</span></figcaption></figure>
+<figure title="Long divider"><svg viewBox="132.66 -1046.98 5879.67 1593.96" class="flourish" aria-hidden="true"><text>3</text></svg><figcaption><kbd>3</kbd> <span>Long</span></figcaption></figure>
+<figure title="Short turned divider"><svg viewBox="61.01 -630.73 2683.98 761.46" class="flourish" aria-hidden="true"><text>4</text></svg><figcaption><kbd>4</kbd> <span>Turned · S</span></figcaption></figure>
+<figure title="Medium turned divider"><svg viewBox="100.68 -852.68 4466.64 1204.35" class="flourish" aria-hidden="true"><text>5</text></svg><figcaption><kbd>5</kbd> <span>Turned · M</span></figcaption></figure>
+<figure title="Long turned divider"><svg viewBox="105.32 -944.91 4635.36 1390.83" class="flourish" aria-hidden="true"><text>6</text></svg><figcaption><kbd>6</kbd> <span>Turned · L</span></figcaption></figure>
+<figure title="Small knot"><svg viewBox="49.15 -694 2196.69 888" class="flourish" aria-hidden="true"><text>k</text></svg><figcaption><kbd>k</kbd> <span>Small knot</span></figcaption></figure>
+<figure title="Large knot"><svg viewBox="78.97 -1000.36 3492.06 1500.72" class="flourish" aria-hidden="true"><text>K</text></svg><figcaption><kbd>K</kbd> <span>Large knot</span></figcaption></figure>
+<figure title="Finis"><svg viewBox="62.78 -994.81 2769.45 1489.62" class="flourish" aria-hidden="true"><text>f</text></svg><figcaption><kbd>f</kbd> <span>Finis</span></figcaption></figure>
+<figure title="Tailpiece"><svg viewBox="78.25 -831.64 3486.51 1163.28" class="flourish" aria-hidden="true"><text>p</text></svg><figcaption><kbd>p</kbd> <span>Tailpiece</span></figcaption></figure>
+<figure title="Short line ending"><svg viewBox="-138.55 -619.33 3341.1 894.66" class="flourish" aria-hidden="true"><text>l</text></svg><figcaption><kbd>l</kbd> <span>Short end</span></figcaption></figure>
+<figure title="Long line ending"><svg viewBox="-233.42 -650.22 5154.84 1336.44" class="flourish" aria-hidden="true"><text>L</text></svg><figcaption><kbd>L</kbd> <span>Long end</span></figcaption></figure>
+<figure title="Wide cartouche"><svg viewBox="156.94 -1999.14 6883.11 3494.28" class="flourish" aria-hidden="true"><text>o</text></svg><figcaption><kbd>o</kbd> <span>Wide frame</span></figcaption></figure>
+<figure title="Tall cartouche"><svg viewBox="-21.82 -2512.87 5076.63 4526.73" class="flourish" aria-hidden="true"><text>O</text></svg><figcaption><kbd>O</kbd> <span>Tall frame</span></figcaption></figure>
+</div>
+<div class="assembly">
+<svg viewBox="-243.17 -942.83 6986.34 3992.67" class="flourish" aria-hidden="true"><text y="0">qwwwe</text><text y="1300">asssd</text><text y="2600">zxxxc</text></svg>
+<pre>qwwwe
+asssd
+zxxxc</pre>
+<div><h3>Build a frame</h3><p>Use 130% line spacing, with no extra tracking or paragraph gaps. Each <kbd>s</kbd> leaves an empty cell. Add <kbd>w</kbd>, <kbd>s</kbd> and <kbd>x</kbd> to widen it, or repeat the middle row for height.</p></div>
+</div>
+</section>
+<footer class="folio"><span>Wade Hunter · 1.000</span><span>Samples scaled to fit</span></footer>
+</article>
+<article class="leaf" id="inks">
+<header class="running"><span>Promille</span><span>Companion key map &nbsp; 2 / 2</span></header>
+<h2 class="second">Ink</h2>
+<p class="lede">Select Promille Ink or Promille Ink Color. Type a lowercase key for the first mark or a capital for its mirror. Marks take up no space, so adjacent marks overlap. Use the numbered stylistic sets for other forms.</p>
+<div class="inventory">
+<section class="row"><h3><kbd>b</kbd><span>Blot<small>cv01 · U+E000</small></span></h3><div class="marks" style="--cols:16"><figure title="Blot 1 · b · default · U+E000"><svg viewBox="-119.56 -291.74 239.11 243.17" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Blot 2 · b · ss02 · U+E001"><svg viewBox="-454.74 -678.85 936.28 1019.79" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Blot 3 · b · ss03 · U+E002"><svg viewBox="-42.07 -194.05 84.13 48.71" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Blot 4 · b · ss04 · U+E003"><svg viewBox="-25.16 -194.56 49.81 49.82" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Blot 5 · b · ss05 · U+E004"><svg viewBox="-239.94 -405.96 472.07 503.32" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Blot 6 · b · ss06 · U+E005"><svg viewBox="-303.99 -477.17 608.48 612.54" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Blot 7 · b · ss07 · U+E006"><svg viewBox="-70.58 -239.74 144.16 140.59" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure>
+<figure title="Blot 8 · b · ss08 · U+E007"><svg viewBox="-166.19 -336.25 330.38 332.1" class="ink" aria-hidden="true"><text> </text></svg><figcaption>08</figcaption></figure>
+<figure title="Blot 9 · b · ss09 · U+E008"><svg viewBox="-180.25 -332.85 361 322.51" class="ink" aria-hidden="true"><text> </text></svg><figcaption>09</figcaption></figure>
+<figure title="Blot 10 · b · ss10 · U+E009"><svg viewBox="-135.5 -305.07 268.51 270.23" class="ink" aria-hidden="true"><text> </text></svg><figcaption>10</figcaption></figure>
+<figure title="Blot 11 · b · ss11 · U+E00A"><svg viewBox="-91.66 -263.9 181.43 190.4" class="ink" aria-hidden="true"><text> </text></svg><figcaption>11</figcaption></figure>
+<figure title="Blot 12 · b · ss12 · U+E00B"><svg viewBox="-231.3 -396.34 468.51 458.18" class="ink" aria-hidden="true"><text> </text></svg><figcaption>12</figcaption></figure>
+<figure title="Blot 13 · b · ss13 · U+E00C"><svg viewBox="-73.97 -244.71 144.03 152.03" class="ink" aria-hidden="true"><text> </text></svg><figcaption>13</figcaption></figure>
+<figure title="Blot 14 · b · ss14 · U+E00D"><svg viewBox="-144.77 -314.89 289.54 291.88" class="ink" aria-hidden="true"><text> </text></svg><figcaption>14</figcaption></figure>
+<figure title="Blot 15 · b · ss15 · U+E00E"><svg viewBox="-144.98 -302.28 286.47 271.46" class="ink" aria-hidden="true"><text> </text></svg><figcaption>15</figcaption></figure>
+<figure title="Blot 16 · b · ss16 · U+E00F"><svg viewBox="-100.25 -268.08 200.49 198.77" class="ink" aria-hidden="true"><text> </text></svg><figcaption>16</figcaption></figure></div></section>
+<section class="row"><h3><kbd>p</kbd><span>Pool<small>cv02 · U+E020</small></span></h3><div class="marks" style="--cols:8"><figure title="Pool 1 · p · default · U+E020"><svg viewBox="-47.21 -216.1 92.91 92.91" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Pool 2 · p · ss02 · U+E021"><svg viewBox="-70.08 -239.05 139.65 139.19" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Pool 3 · p · ss03 · U+E022"><svg viewBox="-76.98 -224.24 164.16 112.97" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Pool 4 · p · ss04 · U+E023"><svg viewBox="-93.98 -206.92 186.96 78.43" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Pool 5 · p · ss05 · U+E024"><svg viewBox="-73.13 -244.88 148.66 139.65" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Pool 6 · p · ss06 · U+E025"><svg viewBox="-86.43 -222.5 174.76 109.1" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Pool 7 · p · ss07 · U+E026"><svg viewBox="-52.19 -221.12 102.37 102.94" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure>
+<figure title="Pool 8 · p · ss08 · U+E027"><svg viewBox="-78.54 -220.62 158.57 101.35" class="ink" aria-hidden="true"><text> </text></svg><figcaption>08</figcaption></figure></div></section>
+<section class="row"><h3><kbd>d</kbd><span>Drop<small>cv03 · U+E040</small></span></h3><div class="marks" style="--cols:8"><figure title="Drop 1 · d · default · U+E040"><svg viewBox="-14.44 -185.48 28.39 30.67" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Drop 2 · d · ss02 · U+E041"><svg viewBox="-11.67 -179.4 22.34 19.49" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Drop 3 · d · ss03 · U+E042"><svg viewBox="-9.5 -182.84 19.49 26.79" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Drop 4 · d · ss04 · U+E043"><svg viewBox="-27.21 -196.18 53.92 53.47" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Drop 5 · d · ss05 · U+E044"><svg viewBox="-22.99 -185.58 40.58 32.26" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Drop 6 · d · ss06 · U+E045"><svg viewBox="-10 -179.86 19.49 18.92" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Drop 7 · d · ss07 · U+E046"><svg viewBox="-8.89 -178.83 17.78 18.35" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure>
+<figure title="Drop 8 · d · ss08 · U+E047"><svg viewBox="-12.17 -180.6 23.94 22.8" class="ink" aria-hidden="true"><text> </text></svg><figcaption>08</figcaption></figure></div></section>
+<section class="row"><h3><kbd>s</kbd><span>Splash<small>cv04 · U+E060</small></span></h3><div class="marks" style="--cols:16"><figure title="Splash 1 · s · default · U+E060"><svg viewBox="-201.29 -406.79 494.87 478.69" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Splash 2 · s · ss02 · U+E061"><svg viewBox="-105.47 -274.02 349.64 208.73" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Splash 3 · s · ss03 · U+E062"><svg viewBox="-138.41 -234.07 1363.21 129.73" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Splash 4 · s · ss04 · U+E063"><svg viewBox="-158.54 -291.13 792.19 239.97" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Splash 5 · s · ss05 · U+E064"><svg viewBox="-331.03 -586.36 961.36 826.61" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Splash 6 · s · ss06 · U+E065"><svg viewBox="-295.6 -433.7 591.2 550.51" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Splash 7 · s · ss07 · U+E066"><svg viewBox="-291.98 -429.83 581.06 542.75" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure>
+<figure title="Splash 8 · s · ss08 · U+E067"><svg viewBox="-194.7 -294.21 1294.7 251.03" class="ink" aria-hidden="true"><text> </text></svg><figcaption>08</figcaption></figure>
+<figure title="Splash 9 · s · ss09 · U+E068"><svg viewBox="-203.59 -409.21 499.89 485.41" class="ink" aria-hidden="true"><text> </text></svg><figcaption>09</figcaption></figure>
+<figure title="Splash 10 · s · ss10 · U+E069"><svg viewBox="-556.9 -661.04 1180.7 928.99" class="ink" aria-hidden="true"><text> </text></svg><figcaption>10</figcaption></figure>
+<figure title="Splash 11 · s · ss11 · U+E06A"><svg viewBox="-236.66 -391.65 872.21 445.4" class="ink" aria-hidden="true"><text> </text></svg><figcaption>11</figcaption></figure>
+<figure title="Splash 12 · s · ss12 · U+E06B"><svg viewBox="-115.05 -277.13 362.41 218.77" class="ink" aria-hidden="true"><text> </text></svg><figcaption>12</figcaption></figure>
+<figure title="Splash 13 · s · ss13 · U+E06C"><svg viewBox="-246.21 -448.26 788.31 564.41" class="ink" aria-hidden="true"><text> </text></svg><figcaption>13</figcaption></figure>
+<figure title="Splash 14 · s · ss14 · U+E06D"><svg viewBox="-152.59 -288.82 783.18 234.84" class="ink" aria-hidden="true"><text> </text></svg><figcaption>14</figcaption></figure>
+<figure title="Splash 15 · s · ss15 · U+E06E"><svg viewBox="-195.08 -295.83 1300.85 261.06" class="ink" aria-hidden="true"><text> </text></svg><figcaption>15</figcaption></figure>
+<figure title="Splash 16 · s · ss16 · U+E06F"><svg viewBox="-255.32 -302.6 1286.95 260.49" class="ink" aria-hidden="true"><text> </text></svg><figcaption>16</figcaption></figure></div></section>
+<section class="row fine"><h3><kbd>c</kbd><span>Pointed pen spray<small>cv05 · U+E080</small></span></h3><div class="marks" style="--cols:6"><figure title="Pointed pen spray 1 · c · default · U+E080"><svg viewBox="-51.55 -598.71 712.5 685.71" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Pointed pen spray 2 · c · ss02 · U+E081"><svg viewBox="-29.62 -525.47 601.24 613.43" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Pointed pen spray 3 · c · ss03 · U+E082"><svg viewBox="-138.71 -729.61 860.02 948.02" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Pointed pen spray 4 · c · ss04 · U+E083"><svg viewBox="-52.68 -491.83 706.46 677.96" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Pointed pen spray 5 · c · ss05 · U+E084"><svg viewBox="-51.56 -772.99 696.43 1066.47" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Pointed pen spray 6 · c · ss06 · U+E085"><svg viewBox="-53.38 -303.26 709.76 564.53" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure></div></section>
+<section class="row fine"><h3><kbd>e</kbd><span>Broad pen spray<small>cv06 · U+E0A0</small></span></h3><div class="marks" style="--cols:5"><figure title="Broad pen spray 1 · e · default · U+E0A0"><svg viewBox="-44.98 -662.42 605.57 672.94" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Broad pen spray 2 · e · ss02 · U+E0A1"><svg viewBox="-52.9 -579.84 726.41 792.07" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Broad pen spray 3 · e · ss03 · U+E0A2"><svg viewBox="-38.69 -415.2 478.69 351.8" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Broad pen spray 4 · e · ss04 · U+E0A3"><svg viewBox="-54.47 -657.72 704.63 580.03" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Broad pen spray 5 · e · ss05 · U+E0A4"><svg viewBox="-44.85 -511.14 539.9 818.18" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure></div></section>
+<section class="row fine"><h3><kbd>x</kbd><span>Spatter<small>cv07 · U+E0C0</small></span></h3><div class="marks" style="--cols:6"><figure title="Spatter 1 · x · default · U+E0C0"><svg viewBox="-740.37 -983.98 1823.54 1719.46" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Spatter 2 · x · ss02 · U+E0C1"><svg viewBox="-177.66 -366.98 698.02 274.97" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Spatter 3 · x · ss03 · U+E0C2"><svg viewBox="-984.09 -1474.73 2229.38 2586.66" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Spatter 4 · x · ss04 · U+E0C3"><svg viewBox="-828.93 -1092.78 1357.06 1940.96" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Spatter 5 · x · ss05 · U+E0C4"><svg viewBox="-273.39 -737.07 452.58 1077.64" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Spatter 6 · x · ss06 · U+E0C5"><svg viewBox="-322.88 -704.42 1211.25 984.05" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure></div></section>
+<section class="row"><h3><kbd>f</kbd><span>Fountain pen flick<small>cv08 · U+E0E0</small></span></h3><div class="marks" style="--cols:5"><figure title="Fountain pen flick 1 · f · default · U+E0E0"><svg viewBox="-937.6 -1524.5 5344.89 1949.4" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Fountain pen flick 2 · f · ss02 · U+E0E1"><svg viewBox="-952.9 -330.16 2540.49 255.02" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Fountain pen flick 3 · f · ss03 · U+E0E2"><svg viewBox="-1517.35 -1336.48 5666.6 1607.06" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Fountain pen flick 4 · f · ss04 · U+E0E3"><svg viewBox="-3229.19 -768.45 7930.98 1350.9" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Fountain pen flick 5 · f · ss05 · U+E0E4"><svg viewBox="-391.94 -360.23 4585.08 435.25" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure></div></section>
+<section class="row"><h3><kbd>w</kbd><span>Bleed<small>cv09 · U+E100</small></span></h3><div class="marks" style="--cols:7"><figure title="Bleed 1 · w · default · U+E100"><svg viewBox="-24.51 -193.94 49.02 49.48" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Bleed 2 · w · ss02 · U+E101"><svg viewBox="-51.72 -199.59 102.94 61.79" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Bleed 3 · w · ss03 · U+E102"><svg viewBox="-49.15 -200.73 100.21 64.07" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Bleed 4 · w · ss04 · U+E103"><svg viewBox="-30.56 -202.63 59.62 63.95" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Bleed 5 · w · ss05 · U+E104"><svg viewBox="-45.04 -201.39 88.58 58.48" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Bleed 6 · w · ss06 · U+E105"><svg viewBox="-88.06 -315.37 170.32 261.63" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Bleed 7 · w · ss07 · U+E106"><svg viewBox="-77.02 -245.48 164.73 141.36" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure></div></section>
+<section class="row"><h3><kbd>r</kbd><span>Dry pen scrape<small>cv10 · U+E120</small></span></h3><div class="marks" style="--cols:8"><figure title="Dry pen scrape 1 · r · default · U+E120"><svg viewBox="-62.14 -287.7 137.48 224.81" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Dry pen scrape 2 · r · ss02 · U+E121"><svg viewBox="-102.95 -263.31 189.81 224.92" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Dry pen scrape 3 · r · ss03 · U+E122"><svg viewBox="-105 -313.5 175.9 389.2" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Dry pen scrape 4 · r · ss04 · U+E123"><svg viewBox="-46.59 -201.92 107.39 60.65" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Dry pen scrape 5 · r · ss05 · U+E124"><svg viewBox="-146.88 -395.58 253.76 359.56" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Dry pen scrape 6 · r · ss06 · U+E125"><svg viewBox="-120.56 -193.39 349.52 56.77" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Dry pen scrape 7 · r · ss07 · U+E126"><svg viewBox="-74 -199.57 131.9 69.54" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure>
+<figure title="Dry pen scrape 8 · r · ss08 · U+E127"><svg viewBox="-132.16 -321.56 284.43 282.72" class="ink" aria-hidden="true"><text> </text></svg><figcaption>08</figcaption></figure></div></section>
+<section class="row"><h3><kbd>m</kbd><span>Smear<small>cv11 · U+E140</small></span></h3><div class="marks" style="--cols:7"><figure title="Smear 1 · m · default · U+E140"><svg viewBox="-146.88 -232.26 292.75 124.72" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Smear 2 · m · ss02 · U+E141"><svg viewBox="-113.75 -196.73 230.39 62.36" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Smear 3 · m · ss03 · U+E142"><svg viewBox="-106.04 -224.91 199.39 92.91" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Smear 4 · m · ss04 · U+E143"><svg viewBox="-146.16 -279.11 320.11 228.23" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Smear 5 · m · ss05 · U+E144"><svg viewBox="-106.73 -295.68 282.26 362.86" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Smear 6 · m · ss06 · U+E145"><svg viewBox="-111.32 -309.52 229.94 301.64" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Smear 7 · m · ss07 · U+E146"><svg viewBox="-76.34 -272.52 153.67 231.53" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure></div></section>
+<section class="row"><h3><kbd>z</kbd><span>Drizzle<small>cv12 · U+E160</small></span></h3><div class="marks" style="--cols:4"><figure title="Drizzle 1 · z · default · U+E160"><svg viewBox="-669.89 -550.76 5916.49 763.12" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Drizzle 2 · z · ss02 · U+E161"><svg viewBox="-383.07 -314.85 4147.55 292.3" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Drizzle 3 · z · ss03 · U+E162"><svg viewBox="-193.62 -321.83 1459.54 303.35" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Drizzle 4 · z · ss04 · U+E163"><svg viewBox="-346.9 -306.73 3884.21 264.37" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure></div></section>
+<section class="row slings"><h3><kbd>l</kbd><span>Sling<small>cv13 · U+E180</small></span></h3><div class="marks" style="--cols:10"><figure title="Sling 1 · l · default · U+E180"><svg viewBox="-287.7 -238.67 3706.71 133.04" class="ink" aria-hidden="true"><text> </text></svg><figcaption>01</figcaption></figure>
+<figure title="Sling 2 · l · ss02 · U+E181"><svg viewBox="-478.21 -247.44 3517.93 132.58" class="ink" aria-hidden="true"><text> </text></svg><figcaption>02</figcaption></figure>
+<figure title="Sling 3 · l · ss03 · U+E182"><svg viewBox="-1065.61 -327.47 2309.53 530.44" class="ink" aria-hidden="true"><text> </text></svg><figcaption>03</figcaption></figure>
+<figure title="Sling 4 · l · ss04 · U+E183"><svg viewBox="-274.61 -240.88 3517.93 138.05" class="ink" aria-hidden="true"><text> </text></svg><figcaption>04</figcaption></figure>
+<figure title="Sling 5 · l · ss05 · U+E184"><svg viewBox="-1990.02 -334.33 6548.84 1619.26" class="ink" aria-hidden="true"><text> </text></svg><figcaption>05</figcaption></figure>
+<figure title="Sling 6 · l · ss06 · U+E185"><svg viewBox="-818.5 -393.11 4535.49 334.02" class="ink" aria-hidden="true"><text> </text></svg><figcaption>06</figcaption></figure>
+<figure title="Sling 7 · l · ss07 · U+E186"><svg viewBox="-299.11 -301.73 3710.02 213.75" class="ink" aria-hidden="true"><text> </text></svg><figcaption>07</figcaption></figure>
+<figure title="Sling 8 · l · ss08 · U+E187"><svg viewBox="-249.1 -299.14 3086.09 204.29" class="ink" aria-hidden="true"><text> </text></svg><figcaption>08</figcaption></figure>
+<figure title="Sling 9 · l · ss09 · U+E188"><svg viewBox="-156.16 -383.53 1771.22 918.95" class="ink" aria-hidden="true"><text> </text></svg><figcaption>09</figcaption></figure>
+<figure title="Sling 10 · l · ss10 · U+E189"><svg viewBox="-209.17 -293.91 2562.83 182.51" class="ink" aria-hidden="true"><text> </text></svg><figcaption>10</figcaption></figure></div></section>
+</div>
+<p style="font-size:.91em;margin-top:.75em;max-width:none"><strong>Try the third splash.</strong> Type <kbd>s</kbd> and turn on <code>ss03</code>, or set <code>cv04</code> to 2. Each row lists its variant feature and first code point. Count forward two places from U+E060 for the third splash, U+E062.</p>
+<section>
+<div class="chapter palette-title"><h3>Promille Ink Color</h3><p>CSS palette numbers below. Apps without palette support show black.</p></div>
+<div class="palettes">
+<figure><svg viewBox="-120.47 -232.36 1327.34 126.32" class="color p0" aria-hidden="true"><text> </text></svg><figcaption><code>0</code> Black</figcaption></figure>
+<figure><svg viewBox="-120.47 -232.36 1327.34 126.32" class="color p1" aria-hidden="true"><text> </text></svg><figcaption><code>1</code> Iron gall</figcaption></figure>
+<figure><svg viewBox="-120.47 -232.36 1327.34 126.32" class="color p2" aria-hidden="true"><text> </text></svg><figcaption><code>2</code> Blue-black</figcaption></figure>
+<figure><svg viewBox="-120.47 -232.36 1327.34 126.32" class="color p3" aria-hidden="true"><text> </text></svg><figcaption><code>3</code> Red</figcaption></figure>
+<figure><svg viewBox="-120.47 -232.36 1327.34 126.32" class="color p4" aria-hidden="true"><text> </text></svg><figcaption><code>4</code> Faded iron gall</figcaption></figure>
+</div>
+</section>
+<footer class="folio"><span>Wade Hunter · 1.000</span><span>106 marks · scaled to fit</span></footer>
+</article>
+</main>
+<script>
+const printButton = document.getElementById('print')
+printButton.hidden = false
+printButton.addEventListener('click', async () => {
+  await document.fonts.ready
+  window.print()
+})
+</script>
+</body>
+</html>
