@@ -453,17 +453,17 @@
   options();
   watch(art.parentElement, () => {artShown = true; updateArt();});
   const letter = [
-    ['Dear friends,',0,10.3],
-    ['we agreed at dinner',.03,9.8],
-    ['to write down our resolutions',.06,7.4],
-    ['before midnight.',.1,9.5],
-    ['It now appears that',.15,8],
-    ['nobody can read mine.',.2,7],
-    ['Happy New Year!',.32,7.5]
+    ['Dear friends,',0],
+    ['we agreed at dinner',.03],
+    ['to write down our resolutions',.06],
+    ['before midnight.',.1],
+    ['It now appears that',.15],
+    ['nobody can read mine.',.2],
+    ['Happy New Year!',.32]
   ];
-  for (const [message,value,size] of letter) {
+  for (const [message,value] of letter) {
     const line = make('div', message, 'writing');
-    line.style.cssText = '--level:' + value + ';font-size:'+size+'cqw';
+    line.style.setProperty('--level',value);
     $('note').append(line);
   }
   watch($('method'), () => load(family('executive')).then(font=>{
