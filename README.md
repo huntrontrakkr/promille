@@ -10,7 +10,9 @@ Seven handwriting styles. A single variable axis, `BLAC`, moves the pen from a s
 
 The signature and the [opening toast](https://huntrontrakkr.github.io/promille/#specimens) can both be replayed. Swipe through the seven pieces of stationery, choose a thumbnail or use the arrow keys to turn a sheet. Change the hand with the slider, drop ink on the paper and save a PNG. A splash can spill over the edge. The PNG includes the ink that lands on the sheet.
 
-In [the letter](https://huntrontrakkr.github.io/promille/#letter), [the reply](https://huntrontrakkr.github.io/promille/#reply) and [the parable](https://huntrontrakkr.github.io/promille/#parable), each word goes a little further along the axis. The first is at 0.00% and the last at 0.50%, wherever the dial is set. Tap a word for its reading and setting, or open the transcript. The two letters use Executive and Italic Corsiva. The illuminated page combines Textura Book, Colophon and Initials.
+In [the letter](https://huntrontrakkr.github.io/promille/#letter), [the reply](https://huntrontrakkr.github.io/promille/#reply) and [the parable](https://huntrontrakkr.github.io/promille/#parable), each word goes a little further along the axis. The first is at 0.00% and the last at 0.50%, wherever the dial is set. Tap a word for its reading and setting, or open the transcript. The two letters use Executive and Italic Corsiva.
+
+In *The book of the hat*, Textura Initials opens each verse in red or blue. Textura Book supplies the heading, the body and even the ornaments at the ends of the lines. Look closely at the blue dash and the red tilde. The last five words are set in Textura Colophon with two more painted initials.
 
 [The chronicle](https://huntrontrakkr.github.io/promille/?print=chronicle#rack) pairs a painted N with seven border tiles. Enlarge the page to see the penwork. In [Textura Initials](https://huntrontrakkr.github.io/promille/#ornaments), choose a letter, change the border and copy its keys, one per line.
 

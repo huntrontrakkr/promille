@@ -1,5 +1,5 @@
-/* Three pages on the axis. Each word is a complete shaped run from the web
-   fonts. The pen coordinates stay with it when the lines reflow. */
+/* Each word keeps its own BLAC setting when the lines reflow. The colored
+   initials are shaped separately at the same setting as the rest of the word. */
 (() => {
   'use strict';
   const $ = id=>document.getElementById(id);
@@ -10,7 +10,7 @@
   const quote=['The letter','The reply','The parable'];
   const hands=['Executive','Italic Corsiva','Textura Book, Colophon & Initials'];
   const sheets=PromilleSheets;
-  const colors=['#19375d','#17483e','#231b1a'];
+  const colors=['#19375d','#17483e','#2a1e16'];
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
   const star=(x,y,r,c)=>`<path fill="${c}" transform="translate(${x} ${y}) scale(${r/12})" d="M0-12Q1.3-1.6 9 0Q1.3 1.6 0 12Q-1.3 1.6-9 0Q-1.3-1.6 0-12"/>`;
   const type=(s,x,y,size,tracking,fill,italic=false)=>`<text font-family="Evenlode Reading" font-size="${size}" letter-spacing="${tracking}" font-style="${italic?'italic':'normal'}" text-anchor="middle" fill="${fill}" x="${x}" y="${y}" style="font-variation-settings:'opsz' 22">${s}</text>`;
@@ -71,35 +71,32 @@
       </g>${star(590,48,11,gilt)}${star(405,84,6,gilt)}${star(613,69,5,gilt)}`;
   }
 
-  function illumination(box) {
-    const {w,h,initial:[x,y,size],paras,sz}=box, s=w/1000;
-    const red='#ac291d',blue='#15467d',gold='#aa731b';
-    const edge=(h-2*y), width=Math.min(w*.091,edge/11);
-    const vine=(j,lo,len)=>`<image href="assets/pages/margin.svg" x="${w*.92-len/22}" y="${lo}" width="${len/11}" height="${len}" transform="${j%2?`translate(0 ${2*lo+len}) scale(1 -1)`:''}"/>`;
-    const count=Math.max(1,Math.round(edge/(11*width)));
-    const ornament=`<g fill="${gold}" stroke="${red}" stroke-width="1.6"><path d="M88 66L100 53 112 66 100 79Z"/>
-      <path d="M123 65H297L318 60 334 65 318 70 297 65M142 71H271" fill="none"/>
-      <path d="M182 65c14-16 33-14 54 0-9 7-34 9-54 0" fill="${blue}" stroke="none"/></g>
-      ${star(100,66,6,'#fff3bc')}${star(318,65,10,gold)}`;
-    const tail=`<path d="M222 0H460Q500-18 536 0H777" fill="none" stroke="${red}" stroke-width="1.5"/>
-      ${repeat(7,j=>star(500+(j-3)*19,0,j===3?21:9,[red,blue,gold][j%3]))}`;
-    const segment=edge/count;
-    return `<g transform="scale(${s})">${ornament}<g transform="translate(1000) scale(-1 1)">${ornament}</g>
-      ${type('THE BOOK OF THE HAT',501,74,21,2,red)}
-      <g transform="translate(0 ${h/s-62})">${tail}</g></g>
-      <path d="M${x-14*s} ${y}V${h-y} M${w*.859} ${y}V${h-y}" stroke="${red}" stroke-width="${s}" opacity=".35"/>
-      <image href="assets/pages/initial-a.svg" x="${x}" y="${y}" width="${size}" height="${size}"/>
-      ${repeat(count,j=>vine(j,y+j*segment,segment))}
-      ${paras.map(([x0,y0,k])=>{
-        const ink=k===3?red:blue;
-        return `<g transform="translate(${x0+sz*.15} ${y0-sz*.31}) scale(${sz/57})">
-          <path d="M12-16C-12-23-16 0-2 6L-2 18H3V-12H7V18H11V-12L15-15Z" fill="${ink}"/>
-          <path d="M-8 10Q-9 23 14 21" stroke="${gold}" stroke-width="1.5" fill="none"/></g>`;
-      }).join('')}`;
+  const rubrics=['#b83c27','#2b5f97'];
+  function illumination(box,special,list) {
+    const {h,marks,sz,rules:[left,right,lines],fillers}=box;
+    const ruling=`M${left} 0V${h}M${right} 0V${h}`+lines.map(y=>`M${left} ${y}H${right}`).join('');
+    const glyph=(tag,x,y,s,blue)=>special[tag].layers.map(([palette,d])=>
+      `<path transform="translate(${x} ${y}) scale(${s} ${-s})" fill="${rubrics[palette^blue]}" d="${d}"/>`
+    ).join('');
+    // The initials have separate letter, counter, penwork and ink layers.
+    const initials=marks.map(([tag,x,y,s,blue,index])=>{
+      const data=index===null?'':` data-word-index="${index}" data-blac="${list[index].level}"`;
+      return `<g data-glyph="${tag}"${data}>${glyph(tag,x,y,s,blue)}</g>`;
+    }).join('');
+    // Fill the rest of each verse with two actual Textura Book characters.
+    function line(tag,x,y,blue) {
+      const scale=sz/1000, [l,,r]=special[tag].box;
+      const span=(r-l)*scale, width=right-x;
+      const count=Math.max(2,Math.ceil(width/(span*(blue ? .68 : .85))));
+      const step=(width-span)/(count-1);
+      return `<g data-glyph="${tag}">${repeat(count,i=>glyph(tag,x-l*scale+i*step,y,scale,blue))}</g>`;
+    }
+    return `<path d="${ruling}" stroke="#9c592d" stroke-width=".94" opacity=".24"/>`+
+      initials+fillers.map(([x,y])=>line('dash',x,y,1)+line('wave',x,y-sz*.066,0)).join('');
   }
-  function stationery(j,box) {
+  function stationery(j,box,special,list) {
     const {w,h}=box, letter=j===0;
-    const texture=j===2?'#f8ebcc':letter?'#fffae9':'#e3ebde';
+    const texture=j===2?'#f2e7ce':letter?'#fffae9':'#e3ebde';
     const tint=j===2?'#ad702f':letter?'#b78047':'#4d7862';
     const light=`<linearGradient id="leaf-wash" x2=".93" y2=".23">
       <stop stop-color="${tint}" stop-opacity=".16"/><stop offset=".04" stop-color="${tint}" stop-opacity=".04"/>
@@ -116,25 +113,26 @@
       <rect width="100%" height="100%" fill="${texture}"/>
       <rect width="100%" height="100%" fill="url(#leaf-wash)"/>
       <g fill="${tint}">${repeat(j===2?230:70,()=>`<ellipse opacity="${(.05+noise()*.19).toFixed(2)}" cx="${Math.round(noise()*w)}" cy="${Math.round(noise()*h)}" rx="${(.3+noise()*1.8).toFixed(1)}" ry="${(.2+noise()).toFixed(1)}"/>`)}</g>
-      ${j===2?illumination(box):crease(h*.335,-.38)+crease(h*.675,.21)+`<g transform="scale(${w/1000})">${letter?hotel():hat()}</g>`}`;
+      ${j===2?illumination(box,special,list):crease(h*.335,-.38)+crease(h*.675,.21)+`<g transform="scale(${w/1000})">${letter?hotel():hat()}</g>`}`;
   }
   function story(j) {
     const data=PROMILLE_LEAVES[ids[j]];
     const list=[];
-    data.copy.forEach(([face,text],paragraph)=>{
-      text.split(' ').forEach(word=>list.push({face,paragraph,word,level:data.settings[list.length]}));
+    data.copy.forEach(([face,text])=>{
+      text.split(' ').forEach(word=>list.push({face,word,level:data.settings[list.length]}));
     });
     return {data,list};
   }
-  function drawing(j,box,list,paths) {
+  function drawing(j,box,list,print) {
+    const paths=print.paths||print;
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox',`0 0 ${box.w} ${box.h}`);
-    svg.innerHTML=stationery(j,box);
-    const scale=box.sz/(j===0?1500:1000);
-    box.xy.forEach(([x,y],i)=>{
-      const {face,paragraph,level}=list[i];
+    svg.innerHTML=stationery(j,box,print.special,list);
+    box.xy.forEach(([x,y,,,,,size=box.sz],i)=>{
+      const scale=size/(j===0?1500:1000);
+      const {face,level}=list[i];
       const path=document.createElementNS(svg.namespaceURI,'path');
-      const color=face==='textura-colophon'?(paragraph===6?'#15467d':'#ac291d'):colors[j];
+      const color=face==='initials-colour'?rubrics[1]:colors[j];
       path.setAttribute('transform',`translate(${x} ${y}) scale(${scale} ${-scale})`);
       path.setAttribute('fill',color);
       path.setAttribute('d',paths[i]);
@@ -146,13 +144,15 @@
   }
   function ink(id) {
     if (store.has(id)) return store.get(id);
-    const request=fetch('assets/pages/'+id+'.json').then(response=>{
+    const src='assets/pages/'+id+'.json'+(id==='parable'?'?v=2':'');
+    const request=fetch(src).then(response=>{
       if(!response.ok) throw Error('Unavailable print');
       return response.json();
-    }).then(paths=>{
+    }).then(print=>{
+      const paths=id==='parable'?print.paths:print;
       if (!Array.isArray(paths)||paths.length!==PROMILLE_LEAVES[id].settings.length)
         throw Error('Incomplete print');
-      return paths;
+      return print;
     }).catch(error=>{store.delete(id);throw error;});
     store.set(id,request);
     return request;
@@ -189,30 +189,30 @@
     const y=leaf.getBoundingClientRect().top+above;
     caption.style.top=(y>=$('instrument').getBoundingClientRect().bottom+6?above:el.offsetTop+el.offsetHeight+8)+'px';
   }
-  function options(j,box,list) {
+  function options(box,list) {
     const frag=document.createDocumentFragment();
+    const capitals=new Set(box.marks?.map(m=>m[5]));
     box.xy.forEach(([,,l,t,r,b],i)=>{
       const option=document.createElement('span');
       const {level,word,face}=list[i];
       option.id='leaf-word-'+i;
       option.setAttribute('role','option');
-      option.setAttribute('aria-label',word+' · '+format(level)+' · '+sheets.family(face));
+      const name=sheets.family(face)+(capitals.has(i)&&i?' with Textura Initials':'');
+      option.setAttribute('aria-label',word+' · '+format(level)+' · '+name);
       option.setAttribute('aria-selected','false');
-      if(j===2&&!i) {
-        l=box.initial[0]; t=box.initial[1];
-      }
       option.style.left=(l-2)/box.w*100+'%';
       option.style.width=(r-l+4)/box.w*100+'%';
       option.style.top=(t-3)/box.h*100+'%';
       option.style.height=(b-t+6)/box.h*100+'%';
       option.dataset.index=i;
       frag.append(option);
-      if (j===2&&!i) {
-        // The decorative A and the letters 'nd' are one word, with one stop.
-        const size=box.initial[2];
+      if (box.extra?.[i]) {
+        // The large A and H belong to their words. Keep a separate hit area
+        // for each so the space over the following lines stays selectable.
+        const [x0,y0,x1,y1]=box.extra[i];
         const hit=document.createElement('i');
-        hit.style.cssText=`position:absolute;left:0;top:100%;width:${(size+2)/(r-l+4)*100}%;height:${(size-b+t-3)/(b-t+6)*100}%`;
-        hit.dataset.index=0;
+        hit.style.cssText=`position:absolute;left:${(x0-l)/(r-l+4)*100}%;top:${(y0-t)/(b-t+6)*100}%;width:${(x1-x0+4)/(r-l+4)*100}%;height:${(y1-y0+6)/(b-t+6)*100}%`;
+        hit.dataset.index=i;
         option.append(hit);
       }
     });
@@ -222,7 +222,7 @@
     measured=measure();
     const box=dims();
     leaf.style.aspectRatio=box.w+' / '+box.h;
-    leaf.style.backgroundColor=['#fffae9','#e3ebde','#f8ebcc'][current];
+    leaf.style.backgroundColor=['#fffae9','#e3ebde','#f2e7ce'][current];
   }
   function updateSave() {
     $('save-page').textContent=saving?'Saving…':'Save PNG';
@@ -235,7 +235,7 @@
     words.replaceChildren();
     words.hidden=true;
     words.tabIndex=-1;
-    words.setAttribute('aria-label',quote[j]+' word by word');
+    words.setAttribute('aria-label',j===2?'The book of the hat, word by word':quote[j]+' word by word');
     updateSave();
     art.replaceChildren();
     msg.textContent='Opening '+quote[j].toLowerCase()+'…';
@@ -245,7 +245,7 @@
       const paths=await ink(id);
       if(n!==token)return;
       art.append(drawing(j,box,sample.list,paths));
-      words.append(options(j,box,sample.list));
+      words.append(options(box,sample.list));
       words.hidden=false;
       ready=true;
       updateSave();
@@ -343,7 +343,7 @@
     status.textContent='Preparing '+quote[j].toLowerCase()+'.';
     try {
       const svg=drawing(j,box,list,await ink(id));
-      const surface=await sheets.render(svg,j===2?['Roman']:['Roman','Italic'],2000,2*box.h);
+      const surface=await sheets.render(svg,j===2?[]:['Roman','Italic'],2000,2*box.h);
       await sheets.save(surface,id);
       status.textContent='Saved '+quote[j].toLowerCase()+'.';
     } catch {
