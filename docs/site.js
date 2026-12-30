@@ -106,7 +106,12 @@
     arris: ['See you in the morning.', 'Angular strokes from Arris Italic Thin, written separately.', 1.42]
   };
   const samples = {
+    party: ['Table for two, please.', 'The pleasure of your company', 'Supper at eight.', 'Wear your dancing shoes!', 'On the last night of December', 'At the stroke of midnight', 'ADMIT TWO · Grand Ballroom'],
+    table: ['Put it on my tab.', 'Two glasses, if you please.', 'Olives, bread & salted butter', 'Oysters on ice', 'Good bread and a little wine', 'The house special', 'CHEESE & PEARS'],
+    morning: ['I resign, effective yesterday.', 'With my sincerest apologies,', 'Where are my spectacles?', 'I seem to have your hat.', 'And so the sun rose', 'The end of all my vows', 'Coffee. Black. Two sugars.'],
     newyear: 'Happy New Year!',
+    toasts: 'Santé! Prost! ¡Salud! Na zdraví!',
+    verse: 'The clock struck twelve.\nThe band played on.',
     accents: 'Šťastný nový rok! Santé, Łódź!',
     numbers: '31.12.2026  ·  23:59  ·  0.8‰',
     pangram: 'Sphinx of black quartz, judge my vow.',
@@ -169,20 +174,23 @@
   const wordInput = $('custom');
   function showText() {
     const choice = $('samples').value;
-    const text = choice === 'custom' ? wordInput.value : samples[choice];
-    const other = [...new Set([...(text || '').normalize('NFC')].filter(c => !known.has(c)))];
-    const extraMarks = /\p{Mark}/u.test((text || '').normalize('NFC'));
+    const sample = choice === 'custom' ? wordInput.value : samples[choice];
+    const lines = rows.map((row,i) => ((Array.isArray(sample) ? sample[i] : sample) || row.sample).normalize('NFC'));
+    const text = lines.join('').replaceAll('\n','');
+    const other = [...new Set([...text].filter(c => !known.has(c)))];
+    const extraMarks = /\p{Mark}/u.test(text);
     $('fallback').hidden = !(other.length || extraMarks);
     $('fallback').textContent = other.length ? 'Some styles may fall back to another font for ' + other.join(' ') :
       extraMarks ? 'Check the placement of combining marks. Some letter and accent combinations have no anchor.' : '';
-    for (const row of rows) row.proof.textContent = (text || row.sample).normalize('NFC');
+    rows.forEach((row,i) => { row.proof.textContent = lines[i]; });
   }
   wordInput.oninput = () => {
     $('samples').value = wordInput.value ? 'custom' : 'distinct';
     showText();
   };
   $('samples').onchange = () => {
-    wordInput.value = samples[$('samples').value] || '';
+    const sample = samples[$('samples').value];
+    wordInput.value = typeof sample === 'string' && !sample.includes('\n') ? sample : '';
     showText();
   };
   $('reset').onclick = () => {
@@ -423,7 +431,7 @@
     line.style.cssText = '--level:' + value + ';font-size:'+size+'cqw';
     $('note').append(line);
   }
-  watch($('note'), () => load(family('executive')).then(font=>{
+  watch($('method'), () => load(family('executive')).then(font=>{
     checkMarks(font);
     $('note').style.fontFamily = '"' + font + '"';
     $('note').classList.add('loaded');
@@ -481,6 +489,7 @@
     placeTitle();
     fitGrid();
     if (artShown && collection !== 'ink') placeArt();
+    window.dispatchEvent(new CustomEvent('promille:level', {detail:{amount,running}}));
   }
   function playbackLabel() {
     play.setAttribute('aria-pressed',String(running));
@@ -492,6 +501,7 @@
     running = false;
     cancelAnimationFrame(timer);
     playbackLabel();
+    window.dispatchEvent(new CustomEvent('promille:stop'));
   }
   function advance(time) {
     if (!running) return;

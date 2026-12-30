@@ -1,0 +1,166 @@
+/* Seven original pieces of stationery. Coordinates are on a 1000 × 625 sheet. */
+const PROMILLE_PRINTS = (() => {
+  const loop = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
+  function type(text,x,y,size,fill,tracking=0,italic=false,extra='') {
+    return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Evenlode Reading" font-size="${size}" letter-spacing="${tracking}" font-style="${italic?'italic':'normal'}" fill="${fill}" ${extra}>${text}</text>`;
+  }
+  function hand(face,text,x,y,w,h,ink,extra='') {
+    return `<text data-face="${face}" data-box="${[x,y,w,h].join(' ')}" font-size="100" fill="${ink}" ${extra}>${text}</text>`;
+  }
+  function path(d,color,weight=2,extra='') {
+    return `<path fill="none" d="${d}" stroke="${color}" stroke-width="${weight}" ${extra}/>`;
+  }
+  function box(x,y,w,h,fill,edge='none',width=1) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${edge}" stroke-width="${width}"/>`;
+  }
+  function dot(x,y,r,fill,stroke='none',weight=1) {
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${weight}"/>`;
+  }
+  function glint(x,y,r,ink) {
+    return `<path transform="translate(${x} ${y}) scale(${r/20})" fill="${ink}" d="M0-24C2-5 4-2 17 0C4 2 2 5 0 24C-2 5-4 2-17 0C-4-2-2-5 0-24Z"/>`;
+  }
+  function rays(x,y,n,start,end,ink,weight=1,angle=360) {
+    return `<g transform="translate(${x} ${y})" stroke="${ink}" stroke-width="${weight}">`+
+      loop(n,i=>`<path transform="rotate(${i*angle/n})" d="M0 ${-start}V${-(i%2?end*.92:end)}"/>`)+'</g>';
+  }
+  function corners(motif) {
+    return loop(4,i=>`<g transform="translate(${i%2?1000:0} ${i>1?625:0}) scale(${i%2?-1:1} ${i>1?-1:1})">${motif}</g>`);
+  }
+  function image(name,x,y,w,h) {
+    return `<image href="assets/pen/${name}.svg" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  }
+  const gold='#a8712b', wine='#630f29', teal='#123c3d', mint='#d8e4cb', leaf='#27472d';
+  const toast = {
+    id:'cheers', title:'The toast', face:'Spencerian & Flourishes',
+    alt:'Cheers. To old friends and new beginnings. Two champagne coupes above a pointed-pen greeting.',
+    color:wine, stock:'#fff4d9',
+    draw:()=>box(25,25,950,575,'none',gold,2)+box(33,33,934,559,'none',gold)+
+      corners(path('M35 112C128 110 127 8 73 20C40 28 44 81 82 69C100 63 95 39 82 43M120 33Q36 16 33 131M35 33L74 73',gold,2)+
+        path('M125 33Q165 48 206 33M33 131Q48 165 33 207',gold,1.4)+dot(81,44,3,gold)+glint(112,112,13,gold)+glint(135,85,5,gold))+
+      path('M141 95H385 M615 95H859',gold,1.6)+
+      type('DECEMBER',263,82,21,wine,4)+type('THIRTY FIRST',737,82,21,wine,4)+
+      image('coupes',406,34,188,132)+
+      [[172,255,14],[213,214,7],[131,292,5],[847,363,17],[810,407,9],[890,325,5],[836,466,5]].map(c=>glint(...c,gold)).join('')+
+      dot(821,326,3,gold)+dot(882,392,2.5,gold)+dot(178,190,3,gold)+dot(124,246,3,gold)+
+      '<g class="toast-pen">'+hand('bold-commercial','Cheers',183,159,632,326,wine)+hand('flourishes','4',482,420,237,67,gold)+'</g>'+
+      type('To old friends and new beginnings.',500,545,40,wine,.05,true)
+  };
+  const ticket = {
+    id:'ticket',title:'The dance ticket',face:'Arris',
+    alt:'Admit two to the Midnight Ball at the Grand Hotel. Dancing until dawn.',
+    color:'#f6d693',stock:teal,
+    draw:()=>box(21,21,958,583,'none','#e4bd7e',2)+box(29,29,942,567,'none','#e4bd7e')+
+      path('M796 0V625','#e4bd7e',2,'stroke-dasharray="4 8"')+
+      loop(13,i=>path(`M${44+9*i} 199Q${44+9*i} ${44+8*i} 217 ${44+8*i}M${764-9*i} 199Q${764-9*i} ${44+8*i} 591 ${44+8*i}M${44+9*i} 426Q${44+9*i} ${581-8*i} 217 ${581-8*i}M${764-9*i} 426Q${764-9*i} ${581-8*i} 591 ${581-8*i}`,'#d7af68',1.65))+
+      glint(404,82,28,'#e6b968')+rays(404,82,24,28,49,'#e6b968',1.65)+
+      type('GRAND HOTEL',404,180,29,'#f8d69b',7)+
+      hand('arris','Midnight',72,207,665,123,'#f7ebc9')+
+      hand('arris','Ball',165,339,477,103,'#f7ebc9')+
+      glint(163,395,14,'#edc988')+glint(645,395,14,'#edc988')+
+      type('Dancing until dawn',404,501,36,'#f6d693',0,true)+
+      type('31  ·  XII',404,558,22,'#f6d693',4)+
+      '<g transform="translate(888 312) rotate(90)">'+
+        type('ADMIT TWO',0,12,43,'#f6d693',7)+path('M-215 -26H215 M-215 35H215','#f6d693')+
+        glint(-247,0,16,'#f6d693')+glint(247,0,16,'#f6d693')+
+      '</g>'+dot(797,8,20,'#e1cda8')+dot(797,617,20,'#e1cda8')
+  };
+  const menu = {
+    id:'supper',title:'The supper menu',face:'Italic',
+    alt:'Le Réveillon. Oysters on ice, roast pears, olives and almonds. Coffee at twelve.',
+    color:'#20432d',stock:'#e9ebd2',
+    draw:()=>box(32,32,936,561,'none',leaf,1.5)+box(39,39,922,547,'none',leaf,3)+
+      image('olives',653,63,275,493)+
+      type('LE RÉVEILLON',357,127,48,leaf,4)+path('M120 159H594 M121 165H595',leaf,1.2)+
+      glint(351,203,10,leaf)+
+      hand('italic','Oysters on ice',91,228,539,70,leaf)+
+      hand('italic','Roast pears',90,315,540,68,leaf)+
+      hand('italic','Olives &amp; almonds',70,404,580,65,leaf)+
+      path('M215 504H499',leaf,1.3)+
+      type('Coffee at twelve',357,551,32,leaf,0,true)
+  };
+
+  const tab = {
+    id:'receipt',title:'The bar tab',face:'Executive',
+    alt:'The Hotel Astor. Two French 75s, one ginger ale, one lost hat. Paid in full.',
+    color:'#1c3866',stock:'#ffebdc',
+    draw:()=>{
+      const navy='#152e61',red='#b13029',ruling='#b99b8c';
+      return box(42,35,916,554,'none',red,1.8)+box(49,42,902,540,'none',red,.9)+
+        type('HOTEL  ASTOR',340,114,60,red,6)+type('GUEST CHECK',802,85,21,red,3)+
+        type('Nº  00125',802,124,33,red,2)+
+        path('M49 149H951M49 155H951M49 202H951M145 155V471M766 155V582M49 471H951M49 478H951',red,1.8)+
+        type('QTY',98,187,20,red,2)+type('DESCRIPTION',452,187,20,red,3)+type('AMOUNT',856,187,20,red,2)+
+        loop(3,i=>path(`M49 ${270+i*67}H951`,ruling,1.25))+
+        hand('executive','2',69,202,51,57,navy)+hand('executive','French 75',175,200,460,63,navy)+
+        hand('executive','24.00',781,208,150,50,navy)+hand('executive','1',74,280,47,46,navy)+
+        hand('executive','Ginger ale',156,274,469,62,navy)+hand('executive','4.00',791,276,142,52,navy)+
+        hand('executive','1',75,347,47,46,navy)+hand('executive','Lost hat',155,340,455,61,navy)+
+        hand('executive','?',809,342,95,56,navy)+
+        hand('executive','With thanks!',71,492,456,79,navy)+
+        type('TOTAL',665,547,26,red,3)+hand('executive','28.00',778,492,156,74,navy)+
+        '<g transform="translate(627 387) rotate(-14)" opacity=".83">'+
+          box(-139,-52,278,104,'none',red,6)+box(-130,-44,260,88,'none',red,2)+
+          type('PAID',0,26,75,red,10)+'</g>';
+    }
+  };
+  const page = {
+    id:'chronicle',title:'The chronicle',face:'Textura Book & Initials',
+    alt:'An illuminated capital opens the words “Now the bells ring out the old year.”',
+    color:'#b4251f',stock:'#f7e5c2',
+    draw:()=>{
+      const red='#a5231a',blue='#21476a',black='#2e221d';
+      return box(44,45,912,535,'none',red,3)+box(53,54,894,517,'none',blue,1.5)+
+        corners(dot(48,49,15,'#c19443',red,2)+glint(48,49,11,red)+
+          path('M64 48Q98 98 125 52Q142 26 161 48M50 67Q105 90 53 122Q23 143 50 159',blue,2.5))+
+        type('A N N O   ·   M M X X V I',505,116,23,red,4)+
+        hand('initials-colour','N',75,106,251,304,red)+
+        hand('textura-book','ow the bells',302,163,585,123,black)+
+        hand('textura-book','ring out the',290,306,604,111,black)+
+        hand('textura-book','old year.',173,431,654,115,red)+
+        glint(167,489,18,blue)+glint(833,489,18,blue)+
+        path('M234 107H296M700 107H762',red,1.8);
+    }
+  };
+  const vow = {
+    id:'resolution',title:'The resolution',face:'Italic Corsiva',
+    alt:'A postcard. My only resolution is to write more letters. Yours, until midnight.',
+    color:'#2a4170',stock:'#f6decb',
+    draw:()=>{
+      const ink='#283759',red='#aa4133';
+      return loop(14,i=>box(i*76,-5,28,21,i%2?red:ink,'none').replace('<rect ','<rect transform="skewX(-26)" '))+
+        loop(14,i=>box(i*76,609,28,21,i%2?ink:red,'none').replace('<rect ','<rect transform="translate(295 0) skewX(-26)" '))+
+        type('CORRESPONDENCE',290,83,23,ink,5)+path('M65 108H550',ink,1)+
+        box(800,54,136,144,'none',red,3)+box(808,62,120,128,'none',red)+
+        dot(868,117,40,'none',red,1)+rays(868,117,26,19,37,red,1.5)+glint(868,117,17,red)+
+        type('POST',868,181,23,red,5)+
+        '<g transform="translate(714 152) rotate(-12)" opacity=".76">'+
+        dot(0,0,79,'none',ink,3.3)+dot(0,0,69,'none',ink,1.2)+
+        type('31 DEC',0,-9,28,ink,1)+type('23:59',0,31,29,ink,1)+
+        loop(4,i=>path(`M79 ${i*12-22}q40 -21 80 0t80 0`,ink,2))+'</g>'+
+        loop(3,i=>path(`M65 ${248+i*112}H933`,'#a08472',1.4))+
+        '<g transform="rotate(-4 500 312)">'+
+        hand('corsiva','My only resolution',67,121,542,109,ink)+
+        hand('corsiva','is to write',94,244,618,97,ink)+
+        hand('corsiva','more letters.',141,332,691,114,ink)+
+        hand('corsiva','Yours, until midnight.',387,488,545,82,red)+'</g>';
+    }
+  };
+  const last = {
+    id:'midnight',title:'The last page',face:'Textura Colophon',
+    alt:'Finis. The last page of the old year, printed in gold under a midnight sky.',
+    color:'#e1b462',stock:'#241c36',
+    draw:()=>{
+      const light='#f9d58a', lilac='#d3bada';
+      return rays(500,310,132,283,552,'#a27855',1.15)+
+        dot(500,310,276,'none',light,1.6)+dot(500,310,266,'none',light,1)+
+        loop(60,i=>`<g transform="rotate(${6*i} 500 310)">${path('M500 49V'+(i%5===0?'69':'56'),light,i%5===0?3.6:1.7)}</g>`)+
+        loop(12,i=>`<g transform="rotate(${30*i} 500 310)">${glint(500,24,i%3===0?13:6,light)}</g>`)+
+        dot(500,139,36,light)+dot(514,127,32,'#241c36')+glint(536,130,12,lilac)+
+        glint(427,128,8,light)+glint(576,162,5,lilac)+
+        hand('textura-colophon','Finis',267,204,466,189,'#ffdeb1')+
+        type('THE OLD YEAR',500,460,26,light,4)+type('31 · XII',500,500,22,lilac,2,true)+
+        corners(glint(49,54,14,light)+glint(108,72,6,lilac)+dot(75,33,2.5,light)+dot(39,103,3,light));
+    }
+  };
+  return [toast,ticket,menu,tab,page,vow,last];
+})();

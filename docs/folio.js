@@ -1,0 +1,251 @@
+/* Opening signature, live specimens, stains and print downloads. */
+(() => {
+  'use strict';
+  const $ = id=>document.getElementById(id);
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const rack=$('rack'), sheets=PromilleSheets, prints=PROMILLE_PRINTS;
+  let level=+$('level').value, selected=0, inView=false, pen, flourish;
+  const signature=$('signature'), title=signature.parentElement;
+  function trace() {
+    if(!document.documentElement.classList.contains('opening')) return;
+    if (!window.PromillePen || motion.matches || level || location.hash && location.hash!=='#top') return;
+    title.classList.add('tracing');
+    document.querySelector('.introduction').classList.add('twinkle');
+    try {
+      pen=PromillePen.mount(signature,{scene:'promille',duration:2470,viewBox:[61.5,-1407,4872,1435.5],
+        onFinish(){title.classList.remove('tracing');}});
+    } catch {title.classList.remove('tracing');}
+  }
+  trace();
+  document.documentElement.classList.remove('opening');
+  // A light hand leaves the page clean. As the pen strays, gold drops collect
+  // in the margins. Reversing the slider takes them away in the same order.
+  const surround=document.querySelector('.hero-art');
+  const trail=[
+    [.035,.139,.205,.041,1,35],[.072,.875,.762,.058,2,68],[.115,.175,.70,.027,0,91],
+    [.16,.754,.101,.066,3,12],[.205,.096,.652,.057,2,27],[.25,.94,.36,.077,1,117],
+    [.29,.276,.138,.048,0,34],[.33,.782,.865,.042,3,171],[.38,.115,.39,.059,3,79],
+    [.405,.9,.64,.038,0,14],[.46,.836,.243,.065,2,-34],[.49,.21,.848,.063,1,54]
+  ];
+  const mobile=[
+    [.075,.268],[.926,.722],[.204,.634],[.886,.079],[.043,.676],[.964,.366],
+    [.24,.079],[.842,.934],[.037,.425],[.939,.588],[.803,.28],[.108,.89]
+  ];
+  let glints, lastDrop=0, heroVisible=true, heroSize=0;
+  function shine() {
+    if(!heroVisible || !window.PromilleWetInk) return;
+    const count=trail.filter(row=>level>=row[0]).length;
+    const w=surround.clientWidth,h=surround.clientHeight;
+    const resized=heroSize!==w;
+    if((count===lastDrop && !resized)||(!count && !lastDrop)) return;
+    glints ||= PromilleWetInk.attach(surround);
+    const rising=count>lastDrop && (!resized || !heroSize);
+    if(!rising) {glints.clear();lastDrop=0;}
+    heroSize=w;
+    for(let i=lastDrop;i<count;i++){
+      const [,u,v,d,variant,angle]=trail[i];
+      const [x,y]=w<=670?mobile[i]:[u,v];
+      glints.drop(w*x,h*y,{variant,angle,size:Math.min(102,h*.16,w*d),
+        color:'#ffce87',opacity:i%3===2?.55:.85,motion:rising});
+    }
+    lastDrop=count;
+  }
+  new ResizeObserver(shine).observe(surround);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;shine();}).observe(surround);
+  }
+  if (window.PromillePen) {
+    flourish=PromillePen.mount($('band'),{scene:'band',level});
+    $('band').parentElement.classList.add('moving');
+  }
+  const mod=i=>(i+prints.length)%prints.length;
+  const leaves=prints.map((print,i)=>{
+    const preview=new Image();
+    preview.alt='';
+    preview.loading='lazy';
+    preview.src='assets/prints/'+print.id+'.webp';
+    const paper=document.createElement('div');
+    paper.className='print';
+    paper.style.background=print.stock;
+    paper.setAttribute('role','button');
+    paper.setAttribute('aria-label',print.alt+' Tap to add ink.');
+    paper.append(preview);
+    rack.append(paper);
+    const dot=document.createElement('button');
+    dot.type='button';
+    dot.title=print.title+' · '+print.face;
+    dot.setAttribute('aria-label',dot.title);
+    $('positions').append(dot);
+    dot.onclick=()=>choose(i);
+    paper.onclick=e=>{
+      if (swiped) return;
+      if(i!==selected) return choose(i);
+      splash(e);
+    };
+    paper.onkeydown=e=>{
+      if(e.key===' '||e.key==='Enter') { e.preventDefault();splash(); }
+    };
+    return {print,paper,preview,dot};
+  });
+  function splash(e) {
+    const leaf=leaves[selected];
+    status();
+    leaf.wet ||= PromilleWetInk.attach(leaf.paper);
+    sheets.drop(leaf.paper,leaf.wet,e,leaf.print.color);
+    $('print-clear').disabled=false;
+    $('print-status').textContent=leaf.wet.count+(leaf.wet.count===1?' splash':' splashes')+' on '+leaf.print.title.toLowerCase()+'.';
+  }
+  function pose(leaf) {
+    if (!inView) return;
+    const {paper,print}=leaf;
+    if (!leaf.svg) {
+      leaf.svg=sheets.make(print,level);
+      const runs=[...leaf.svg.querySelectorAll('[data-face]')];
+      leaf.fonts=[...new Set(runs.map(el=>el.dataset.face))];
+      if (print.id==='cheers' && window.PromillePen) {
+        leaf.script=leaf.svg.querySelector('.toast-pen');
+        leaf.script.remove();
+      }
+      leaf.svg.style.visibility='hidden';
+      leaf.preview.after(leaf.svg);
+    }
+    const svg=leaf.svg;
+    if (!leaf.writing && print.id==='cheers' && window.PromillePen) {
+      const c=document.createElement('canvas');
+      c.className='drawn';
+      c.setAttribute('aria-hidden','true');
+      svg.after(c);
+      leaf.pen=c;
+      leaf.writing=PromillePen.mount(c,{scene:'cheers',ink:print.color,accent:'#a8712b',duration:3850,autoplay:false});
+    }
+    if (leaf.writing) {
+      const hand=leaf.script;
+      if (level===0) {
+        hand.remove();
+        svg.style.visibility='visible';
+        leaf.preview.hidden=true;
+        leaf.pen.hidden=false;
+        if (!leaf.written) {leaf.written=true;leaf.writing.replay();}
+        return;
+      }
+      leaf.writing.finish();
+      if (!leaf.ready) {
+        hand.remove();
+        leaf.preview.hidden=true;
+        svg.style.visibility='visible';
+        leaf.pen.hidden=false;
+      }
+    }
+    if (!leaf.ready && !leaf.loading) {
+      leaf.loading=Promise.all(leaf.fonts.map(name=>document.fonts.load('100px "'+sheets.family(name)+'"'))).then(loaded=>{
+        if (loaded.some(matches=>!matches.length)) throw Error('Hand unavailable');
+        leaf.ready=true;
+        if (leaf===leaves[selected]) pose(leaf);
+      }).catch(()=>{
+        leaf.loading=null;
+        if(leaf===leaves[selected]) status('Showing a still print. Reload to try the live lettering.');
+      });
+    }
+    if (leaf.ready) {
+      if (leaf.writing) {
+        leaf.pen.hidden=true;
+        if (!leaf.script.parentNode) svg.append(leaf.script);
+      }
+      sheets.place(svg,print.id,level);
+      leaf.preview.hidden=true;
+      svg.style.visibility='visible';
+      svg.style.setProperty('--level',level);
+    }
+  }
+  function status(text='') {
+    $('print-status').textContent=text;
+    $('print-status').className=text?'print-warning':'sr';
+  }
+  function choose(n) {
+    const old=selected, focusInRack=rack.contains(document.activeElement);
+    selected=mod(n);
+    const leaf=leaves[selected],{print}=leaf;
+    leaves.forEach((entry,i)=>{
+      const distance=mod(i-selected);
+      const at=Math.max(-2,Math.min(2,distance>3?distance-7:distance));
+      entry.paper.dataset.at=at;
+      entry.paper.tabIndex=at===0?0:-1;
+      entry.paper.setAttribute('aria-hidden',String(at!==0));
+      entry.dot.setAttribute('aria-pressed',String(at===0));
+      if (at!==0 && entry.svg) {
+        entry.writing?.finish();
+        entry.svg.style.visibility='hidden';
+        entry.preview.hidden=false;
+        if (entry.pen) entry.pen.hidden=true;
+      }
+    });
+    if (old!==selected) status();
+    $('print-title').textContent=print.title;
+    $('print-font').textContent=print.face;
+    $('print-clear').disabled=!leaf.wet?.count;
+    $('write-again').hidden=!!(selected || !window.PromillePen || level || motion.matches);
+    pose(leaf);
+    if (focusInRack) leaf.paper.focus({preventScroll:true});
+  }
+  let swiped=false,start;
+  rack.addEventListener('pointerdown',e=>{
+    swiped=false;start=[e.clientX,e.clientY];
+  });
+  rack.addEventListener('pointerup',e=>{
+    if(!start) return;
+    const dx=e.clientX-start[0],dy=e.clientY-start[1];
+    start=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3) {
+      swiped=true;
+      choose(selected+(dx<0?1:-1));
+    }
+  });
+  rack.addEventListener('pointercancel',()=>{start=null;});
+  rack.addEventListener('keydown',e=>{
+    if (e.key==='ArrowLeft'||e.key==='ArrowRight') {e.preventDefault();choose(selected+(e.key==='ArrowLeft'?-1:1));}
+  });
+  $('previous').onclick=()=>choose(selected-1);
+  $('next').onclick=()=>choose(selected+1);
+  $('write-again').onclick=()=>leaves[0].writing?.replay();
+  $('print-clear').onclick=()=>{
+    leaves[selected].wet?.clear();
+    $('print-clear').disabled=true;
+    status();
+  };
+  $('print-save').onclick=async()=>{
+    const leaf=leaves[selected], button=$('print-save'), value=level;
+    button.disabled=true;
+    button.textContent='Saving…';
+    leaf.writing?.finish();
+    try {
+      const art=await sheets.paint(leaf.print,value);
+      if(leaf.wet) await leaf.wet.draw(art.getContext('2d'));
+      await sheets.save(art,leaf.print.id);
+      status();
+    } catch {
+      status('Could not save this print. Check the connection and try again.');
+    } finally {
+      button.disabled=false;
+      button.textContent='Save PNG';
+    }
+  };
+  choose(0);
+  if('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      inView=entry.isIntersecting;
+      if(inView) pose(leaves[selected]);
+    },{threshold:.16}).observe(rack);
+  } else {inView=true;pose(leaves[selected]);}
+  addEventListener('promille:level',event=>{
+    level=event.detail.amount;
+    if(pen?.playing) pen.finish();
+    shine();
+    $('write-again').hidden=!!(selected || !window.PromillePen || level || motion.matches);
+    if (inView) pose(leaves[selected]);
+    if ($('band').getBoundingClientRect().top<innerHeight+90) flourish?.setLevel(level);
+  });
+  if (flourish && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e])=>{if(e.isIntersecting)flourish.setLevel(level);},{rootMargin:'80px'}).observe($('band'));
+  }
+  motion.addEventListener?.('change',()=>choose(selected));
+})();

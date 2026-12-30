@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#500c21">
   <title>Promille — Handwriting with a blood alcohol axis</title>
-  <meta name="description" content="Seven variable handwriting styles by Wade Hunter. Move one slider to change the hand, then try decorated initials, pen flourishes and 106 ink marks. Free for personal and commercial use under the SIL Open Font License.">
+  <meta name="description" content="Seven variable handwriting styles by Wade Hunter. Turn up the blood alcohol axis, spill ink on a New Year’s invitation and try the pen on different papers. Free under the SIL Open Font License.">
   <link rel="canonical" href="https://huntrontrakkr.github.io/promille/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Promille — Handwriting with a blood alcohol axis">
@@ -16,12 +16,21 @@
   <meta property="og:url" content="https://huntrontrakkr.github.io/promille/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    if ((!location.hash || location.hash==='#top') && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      document.documentElement.classList.add('opening');
+      setTimeout(()=>document.documentElement.classList.remove('opening'),1500);
+    }
+  </script>
   <link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/evenlode/EvenlodeReading-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="evenlode.css">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
   <noscript>
     <style>
-      .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p {display:none}
+      .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, .animated, .masthead nav {display:none}
       .process {grid-template-columns:1fr}
       .process-intro {max-width:46em}
       .masthead > .pill {grid-column:3}
@@ -31,6 +40,18 @@
   <script defer src="marks.js"></script>
   <script defer src="grid-data.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="penmotion.js"></script>
+  <script defer src="assets/pen/promille.js"></script>
+  <script defer src="assets/pen/cheers.js"></script>
+  <script defer src="assets/pen/band.js"></script>
+  <script defer src="wetink.js"></script>
+  <script defer src="press.js"></script>
+  <script defer src="print.js"></script>
+  <script defer src="prints.js"></script>
+  <script defer src="positions.js"></script>
+  <script defer src="sheets.js"></script>
+  <script defer src="folio.js"></script>
+  <script defer src="studio.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#tester">Skip to the type tester</a>
@@ -38,7 +59,7 @@
     <header class="shell masthead">
       <a class="brand" href="#top" aria-label="Promille home"><img src="assets/permille.svg" alt="" width="41" height="40"><span>Promille</span></a>
       <nav id="navigation" aria-label="Main">
-        <a href="#tester">Type tester</a><a href="#ornaments">Ornaments</a><a href="#method">The process</a>
+        <a href="#specimens">Specimens</a><a href="#studio">Ink studio</a><a href="#tester">Type tester</a><a href="#ornaments">Ornaments</a>
       </nav>
       <a class="pill light" href="#download">Download fonts</a>
       <button class="menu" id="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
@@ -52,6 +73,7 @@
       <h1 class="title" aria-label="Promille">
         <img id="first-ink" src="assets/promille.svg" alt="">
         <span id="live-title" aria-hidden="true">Promille</span>
+        <canvas id="signature" class="animated" aria-hidden="true"></canvas>
       </h1>
       <p class="tagline">Handwriting with a <em>blood alcohol axis.</em></p>
     </div>
@@ -76,6 +98,102 @@
     <span class="sr" id="measure-note">Move the slider to change the writing throughout the page. This is a type design simulation.</span>
   </div>
   <main>
+    <section id="specimens" class="folio" aria-labelledby="folio-heading">
+      <div class="shell heading">
+        <h2 id="folio-heading">A night in ink</h2>
+        <p>Seven souvenirs from New Year’s Eve. Pick a piece of paper, then tap it to spill some ink.</p>
+      </div>
+      <div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div>
+      <div class="shell folio-tools">
+        <div class="turn">
+          <button type="button" id="previous" aria-label="Previous specimen">Previous</button>
+          <div id="positions" role="group" aria-label="Pick a specimen"></div>
+          <button type="button" id="next" aria-label="Next specimen">Next</button>
+        </div>
+        <div class="plate-caption" aria-live="polite" aria-atomic="true">
+          <h3 id="print-title"></h3><span id="print-font"></span>
+        </div>
+        <div class="print-tools">
+          <button type="button" id="write-again" class="under">Replay pen</button>
+          <button type="button" id="print-clear" class="under" disabled>Clear ink</button>
+          <button type="button" id="print-save" class="under">Save PNG</button>
+        </div>
+      </div>
+      <span class="sr" role="status" id="print-status"></span>
+    </section>
+    <section id="studio" class="ink-studio wine" aria-labelledby="studio-heading">
+      <div class="shell section">
+        <div class="heading">
+          <h2 id="studio-heading">Ink studio</h2>
+          <p>Flood the nib, change the paper and watch the ink soak in. Tap the sheet to add a splash.</p>
+        </div>
+        <div class="ink-desk">
+          <div class="sheet-column">
+            <div id="paper" class="stock" data-paper="writing" role="button" tabindex="0" aria-label="Add an ink splash to the sheet">
+              <canvas id="ink-preview" width="1208" height="472" aria-hidden="true"></canvas>
+              <svg id="ink-moving" style="display:none" aria-hidden="true"><text class="writing" font-size="120" text-anchor="middle"></text></svg>
+              <span id="paper-message" role="status">Preparing the ink…</span>
+            </div>
+            <div class="soak-controls">
+              <button type="button" id="soak">Replay</button>
+              <input type="range" id="drying" min="0" max="100" value="100" aria-label="Ink absorption">
+              <output for="drying" id="dry-label">Dry</output>
+            </div>
+            <div class="proof-note"><p id="paper-info"></p><button type="button" id="try-hand">Use slider</button></div>
+          </div>
+          <div class="studio-settings">
+            <div class="nib-choice" role="group" aria-label="Ink specimen">
+              <button type="button" data-word="proof" aria-pressed="true">Ink proofs</button>
+              <button type="button" data-word="custom" aria-pressed="false">Your text</button>
+            </div>
+            <div class="select-wrap" id="proofs"><select id="plate" aria-label="Choose an ink proof">
+              <option value="midnight">Midnight · Italic Corsiva</option>
+              <option value="finis">Finis · Textura Colophon</option>
+              <option value="cheers">Cheers · Spencerian</option>
+              <option value="tomorrow">Tomorrow · Executive</option>
+              <option value="salute">Salute · Italic</option>
+              <option value="nocturne">Nocturne · Textura Book</option>
+              <option value="waltz">Waltz · Arris</option>
+            </select></div>
+            <div id="custom-ink" hidden>
+              <label class="sr" for="ink-line">Your own lettering</label>
+              <input type="text" id="ink-line" placeholder="Write a short line…" value="Salute!" maxlength="42" autocomplete="off" spellcheck="false">
+              <div class="select-wrap"><select id="ink-hand" aria-label="Handwriting style"></select></div>
+              <p id="ink-warning" hidden role="status"></p>
+            </div>
+            <div class="studio-pickers">
+              <label for="supply">Nib</label>
+              <div class="select-wrap"><select id="supply">
+                <option value="normal">Normal</option><option value="flooded">Flooded</option><option value="lean">Lean</option><option value="dry">Dry</option><option value="plain">No filter</option>
+              </select></div>
+              <label for="stock">Paper</label>
+              <div class="select-wrap"><select id="stock">
+                <option value="writing">Writing paper</option><option value="hard">Hard paper</option><option value="copy">Copy paper</option>
+              </select></div>
+              <label for="effect">Finish</label>
+              <div class="select-wrap"><select id="effect">
+                <option value="soak">Ink wash</option><option value="hatch">Hatching</option><option value="cmyk">CMYK print</option>
+              </select></div>
+            </div>
+            <div class="inkpots">
+              <span>Ink</span><div role="group" aria-label="Choose ink color" id="colors">
+                <button type="button" aria-label="Claret" title="Claret" data-ink="#6a112c" aria-pressed="true"></button>
+                <button type="button" aria-label="Iron gall" title="Iron gall" data-ink="#1c1b24" aria-pressed="false"></button>
+                <button type="button" aria-label="Ultramarine" title="Ultramarine" data-ink="#193d85" aria-pressed="false"></button>
+                <button type="button" aria-label="Verdigris" title="Verdigris" data-ink="#0d645c" aria-pressed="false"></button>
+                <button type="button" aria-label="Vermilion" title="Vermilion" data-ink="#bb3322" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="ink-actions">
+              <button type="button" id="splash" class="pill light">Splash ink</button>
+              <button type="button" id="clear-paper" class="under" disabled>Clear ink</button>
+              <button type="button" id="save-paper" class="under">Save PNG</button>
+            </div>
+            <span id="ink-status" role="status" class="sr"></span>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="shell section tester" id="tester" aria-labelledby="hands-heading">
       <div class="heading">
         <h2 id="hands-heading">Seven hands</h2>
@@ -89,7 +207,12 @@
         </div>
         <div class="select-wrap"><select id="samples" aria-label="Choose a writing sample">
           <option value="distinct">Individual samples</option>
+          <option value="party">The invitation</option>
+          <option value="table">At the table</option>
+          <option value="morning">The morning after</option>
           <option value="newyear">New Year’s Eve</option>
+          <option value="toasts">Toasts</option>
+          <option value="verse">A few lines</option>
           <option value="accents">Accented letters</option>
           <option value="numbers">Dates &amp; figures</option>
           <option value="pangram">Pangram</option>
@@ -143,6 +266,7 @@
         <h2 id="process-heading">Inside the pen</h2>
         <p>A letter starts as a sequence of strokes. A simulated hand steers the nib, slowing through a tight turn and speeding up on a straight. Ink gathers wherever the pen hesitates.</p>
         <p>As the <code>BLAC</code> axis rises, the hand reacts later and corrects harder. Small errors grow. The letters swell, the baseline wanders and eventually the pen lifts in the middle of a stroke.</p>
+        <p>In the <a href="#studio">ink studio</a>, a second simulation follows the ink into the paper. The seven proof words show the original filter at work. For your own lettering, the browser borrows grain and drying patterns from those proofs.</p>
         <p class="small">Promille takes its name from the per mille sign, ‰. The numbers describe a drawing model. The upper range is an artistic extrapolation.</p>
         <button type="button" class="under" id="read-more" aria-expanded="false" aria-controls="technique">Using the axis in CSS</button>
         <div id="technique" hidden>
@@ -163,7 +287,7 @@
     </section>
     <section class="wine downloads" id="download" aria-labelledby="downloads-heading">
       <div class="shell">
-        <img class="tailpiece" src="assets/divider.svg" width="146" height="76" alt="" loading="lazy">
+        <div class="pen-tail"><img class="tailpiece" src="assets/divider.svg" width="146" height="76" alt="" loading="lazy"><canvas id="band" class="animated" aria-hidden="true"></canvas></div>
         <h2 id="downloads-heading">Download Promille</h2>
         <p>Seven writing styles, three companion families and a guide to the keys. Free for personal and commercial use under the <a href="OFL.txt">SIL Open Font License 1.1</a>.</p>
         <a class="pill light primary" data-package="all" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-1.000.zip">Get the full collection <span class="weight">ZIP · 120.4 MB</span></a>
@@ -174,8 +298,9 @@
         <p class="footnote">Desktop files include the extra pen controls available for each style. The web editions keep the blood alcohol axis. Both Ink fonts contain fixed marks.</p>
         <footer>
           <span>Wade Hunter &nbsp;·&nbsp; Promille 1.000</span>
-          <div><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.000">Release notes</a><a href="#top">Back to top</a></div>
+          <div><a href="#method">Inside the pen</a><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.000">Release notes</a><a href="#top">Back to top</a></div>
         </footer>
+        <p class="serif-credit">Set with <a href="assets/evenlode/OFL.txt">Evenlode Reading</a>, Wade Hunter’s serif in progress.</p>
       </div>
     </section>
   </main>

@@ -1,0 +1,15 @@
+/* Website typography · Evenlode Reading 1.256 · see assets/evenlode/OFL.txt */
+@font-face {
+  font-family: "Evenlode Reading";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/evenlode/EvenlodeReading-Roman.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Evenlode Reading";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("assets/evenlode/EvenlodeReading-Italic.woff2") format("woff2");
+}

@@ -6,6 +6,14 @@ Seven handwriting styles by Wade Hunter. A single variable axis, `BLAC`, moves t
 
 **[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-1.000.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.000)
 
+## A night in ink
+
+Turn the [seven pieces of stationery](https://huntrontrakkr.github.io/promille/#specimens) from the opening toast to the last page. Change the hand with the slider, drop ink on the paper and save a PNG. The opening word and the toast follow the pen strokes used to draw the letters.
+
+In the [ink studio](https://huntrontrakkr.github.io/promille/#studio), try a dry nib on copy paper, then flood it and replay the ink soaking in. Each of the seven words has a plain outline and twelve proofs made with the original ink filter. Your own text uses textures sampled from those proofs. Hatching and CMYK are visual effects. All editing and PNG export happen in the browser.
+
+The [type tester](https://huntrontrakkr.github.io/promille/#tester) compares all seven hands on the same words. Try the invitation, supper and morning-after samples for different lines in each hand.
+
 ## The collection
 
 | Writing style | The pen on the page |
@@ -41,5 +49,7 @@ This repository contains the [desktop fonts](fonts), [web fonts](docs/fonts) and
 ## License and credits
 
 The fonts are free for personal and commercial use under the [SIL Open Font License 1.1](OFL.txt). No font names are reserved. Promille Arris derives from [Arris](https://github.com/huntrontrakkr/arris-type). See [the credits](AUTHORS.txt) for details.
+
+The specimen site also uses two small subsets of Evenlode Reading 1.256, Wade Hunter’s serif in progress. The [Evenlode font license](docs/assets/evenlode/OFL.txt) accompanies those website files. The Promille downloads contain only the Promille collection.
 
 [Report a problem](https://github.com/huntrontrakkr/promille/issues) with the font name, example text, axis settings, and the app or browser where you saw it.
