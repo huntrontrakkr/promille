@@ -138,7 +138,7 @@
       <div class="shell section">
         <div class="heading">
           <h2 id="studio-heading">Ink studio</h2>
-          <p>Flood the nib, change the paper and watch the ink soak in. Tap the sheet to add a splash. <a class="filter-link" href="#ink-filter">How we trained the ink filter</a></p>
+          <p>Flood the nib, change the paper and watch the ink soak in. Tap the sheet to add a splash. <a class="filter-link" href="#ink-filter">How the ink filter was trained</a></p>
         </div>
         <div class="ink-desk">
           <div class="sheet-column">
@@ -279,7 +279,7 @@
       <div class="process-intro">
         <h2 id="process-heading">Inside the pen</h2>
         <p class="note-intro">Compare <i>Dear friends</i> with <i>Happy New Year!</i> Every line of the note is set at the same size.</p>
-        <p>We gave a simulated hand a pen and a route through each letter. Turn up the <code>BLAC</code> axis and the hand reacts later, corrects harder and sometimes lifts the nib halfway through a stroke.</p>
+        <p>Each letter was planned as a sequence of strokes, then written by a simulated hand. As the <code>BLAC</code> setting rises, the hand reacts later, corrects harder and sometimes lifts the nib halfway through a stroke.</p>
         <p>When the hand hesitates, ink pools under the nib. In the <a href="#studio">ink studio</a> you can watch what happens after the pen leaves the page.</p>
         <p class="small">Promille takes its name from the per mille sign, ‰. The numbers describe a drawing model. The upper range is an artistic extrapolation.</p>
         <button type="button" class="under" id="read-more" aria-expanded="false" aria-controls="technique">Using the axis in CSS</button>
@@ -299,13 +299,13 @@
         <div class="note-bottom">The same pen, a little less steady on every line.</div>
       </figure>
       <details id="methods">
-        <summary id="methods-title">How we made Promille</summary>
+        <summary id="methods-title">How Promille was made</summary>
         <div class="method-pages">
           <section class="method-row hand-story" aria-labelledby="hand-study">
             <div class="study-start">
               <p class="cap">I &nbsp; The hand</p>
               <h3 id="hand-study">Four lowercase <i>l</i>’s</h3>
-              <p>Twenty people wrote four cursive <i>l</i>’s on a tablet before and after a drink. In their <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">2009 handwriting study</a>, Phillips, Ogeil and Müller found a stronger pulse in the pen’s movement at about four cycles a second. We borrowed that rhythm for Promille’s slow sway.</p>
+              <p>In a <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">2009 study by Phillips, Ogeil and Müller</a>, twenty people were asked to write four cursive <i>l</i>’s on a tablet before and after a drink. On the second pass, a stronger pulse was recorded in the pen’s movement at about four cycles a second. Promille’s slow sway was timed to that rhythm.</p>
             </div>
             <figure class="loop-proof">
               <figcaption class="cap">Promille Spencerian</figcaption>
@@ -328,19 +328,19 @@
                 <button type="button" data-loop="0.12" aria-pressed="false">0.12%</button>
                 <button type="button" data-loop="0.23" aria-pressed="false">0.23%</button>
               </div>
-              <p class="method-caption">The study reported a peak blood alcohol level of 0.048%. These loops are our drawings.</p>
+              <p class="method-caption">The peak blood alcohol level recorded in the study was 0.048%. The loops shown here are set in Promille Spencerian.</p>
             </figure>
             <div class="method-copy">
-              <p>We built a hand whose muscles act like springs. They pull the pen along a planned path against the drag of the paper. Suppose the nib overshoots the top of a loop. By the time the hand feels the mistake, it’s already on the downstroke. Pull back too hard and there’s another mistake to correct.</p>
-              <p>We calculate the pen’s position 2,500 times a second. As the slider rises, we make the hand correct harder and stretch its response time from 90 to about 130 milliseconds. Those timings are our design choices.</p>
-              <p>Two other studies gave us a surprise. <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">Tiplady and colleagues</a> found that people wrote larger after drinking. <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">Lakie and colleagues</a> found that fine tremor could diminish. So in Promille the loops can grow while the fine tremor subsides.</p>
+              <p>The muscles of the hand were modelled as springs pulling the pen along its path against the drag of the paper. If the nib overshoots the top of a loop, the downstroke may already be under way by the time the slip is felt. Too strong a correction sends the nib too far the other way.</p>
+              <p>In the simulation, the pen’s position was calculated 2,500 times a second. At higher settings, corrections were made later and with greater force. The delay was set to range from 90 to about 130 milliseconds.</p>
+              <p>Promille’s loops can grow even as the fine tremor fades. The increase in letter size was based on <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">handwriting measurements by Tiplady and colleagues</a>. The reduction in fine tremor was drawn from a <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">separate study by Lakie and colleagues</a>.</p>
             </div>
           </section>
           <section class="method-row pause-story" aria-labelledby="pause-heading">
             <div class="method-copy">
               <h4 id="pause-heading">A pause in the downstroke</h4>
-              <p>Take the lowercase <i>t</i> in Promille Arris. At 0.23% we asked the hand to hold still for 156 milliseconds. During the middle 93 milliseconds, the nib crept back up the stroke by a tenth of a millimetre. The pool of ink at its tip more than tripled.</p>
-              <p>To turn motion into type, we traced one edge of the broad nib down the stroke and the other back up. We kept the same little slips in each drawing, varying their strength. Your font software blends the drawings between settings and swaps in alternate letters as you type.</p>
+              <p>At 0.23%, a pause of 156 milliseconds was built into the downstroke of the lowercase <i>t</i> in Promille Arris. During the middle 93 milliseconds, the nib crept back up the stroke by a tenth of a millimetre. The pool of ink at its tip more than tripled.</p>
+              <p>To form the outline, one edge of the broad nib was traced down the stroke and the other back up. The same small slips were preserved at different strengths. Between settings, the drawings are blended by the font software. Alternate forms are substituted as you type.</p>
             </div>
             <figure class="pause-proof" hidden>
               <canvas id="pause-stroke" width="620" height="340" role="img" aria-label="An Arris t and an enlarged detail of its downstroke. The nib moves back up slightly while the hand is meant to be still."></canvas>
@@ -350,10 +350,10 @@
           </section>
           <section id="ink-filter" class="filter-story" aria-labelledby="filter-heading" tabindex="-1">
             <p class="cap">II &nbsp; The paper</p>
-            <h3 id="filter-heading">Teaching a model to draw ink</h3>
+            <h3 id="filter-heading">How the ink filter was trained</h3>
             <div class="method-columns">
-              <p>A font keeps the shape of a stroke. It forgets how fast the pen moved, how hard it pressed and which fibres caught the ink. We wanted a filter that could take an outline and imagine how it would look on a particular sheet of paper.</p>
-              <p>We made 1,077 training pairs with three virtual pens. Each pair matched a clean nib footprint to a simulation of ink spreading through paper in cells five micrometres across. We took snapshots at 0.5, 1, 2 and 3 seconds after the pen lifted.</p>
+              <p>The shape of a stroke is preserved in a font outline. The speed of the pen, the pressure on the nib and the fibres that caught the ink are lost. The filter was trained to predict where the ink would settle, given the outline and the settings for pen, ink and paper.</p>
+              <p>Three virtual pens were used to produce 1,077 training pairs. Each clean nib footprint was paired with a simulation of ink spreading through paper in cells five micrometres across. Snapshots were taken 0.5, 1, 2 and 3 seconds after the pen lifted.</p>
             </div>
             <figure class="ink-lessons">
               <figcaption>
@@ -385,17 +385,17 @@
               <p class="method-caption" id="ink-detail" aria-live="polite">Look at the pale stroke at the foot of the&nbsp;o. The filter learns where to put the grain. The individual specks fall in different places.</p>
             </figure>
             <div class="method-columns">
-              <p>We trained a small neural network called a U-Net to match the darkness of the ink at four scales. It learned where ink pooled, but it averaged away the differences between sheets. Where we wanted grain, we got a silky blur.</p>
-              <p>We gave the model noise to work with and trained two more networks to tell its patches apart from the simulation. At first they were guessing. Most patches were blank paper. Once we asked them to judge only patches with ink, the grain came through.</p>
+              <p>A small neural network called a U-Net was trained to match the darkness of the ink at four scales. The pools of ink were reproduced well, but the fine differences between sheets were averaged away. In place of grain there was a silky blur.</p>
+              <p>Random noise was added to the model’s inputs. Two more networks were trained to distinguish small patches of generated ink from the simulation. At first, most of the patches were blank paper. The grain came through once the comparison was restricted to patches containing ink.</p>
             </div>
-            <p class="studio-connection">We fine-tuned a second filter on Textura’s sharp corners. Together the filters produced 84 proofs for the <a href="#studio">ink studio</a> across seven words, three papers and four ink levels. For your own lettering, the browser borrows texture and drying patterns from those proofs.</p>
+            <p class="studio-connection">A second version of the filter was fine-tuned for Textura’s sharp corners. The 84 proofs in the <a href="#studio">ink&nbsp;studio</a> were rendered across seven words, three papers and four ink levels. When you type, texture and drying patterns are sampled from those proofs in your browser.</p>
           </section>
           <section class="method-row drop-story" aria-labelledby="splash-heading">
             <div class="method-copy">
               <p class="cap">III &nbsp; The spill</p>
               <h3 id="splash-heading">Half a microlitre</h3>
-              <p>For the splashes we simulated a drop of ink hitting paper. This one landed at six metres a second. Its rim split into nineteen fingers and threw off three beads. On this ink-resistant sheet, the tips drained back towards the centre, leaving faint tracks.</p>
-              <p>We took the stain at 12 minutes and 43 seconds and traced it in fourteen layers. Type a lowercase <i>s</i> in Promille Ink Color to spill that drop. The mark leaves the cursor in place, so you can keep writing straight through it.</p>
+              <p>For this splash, the impact of a single drop of ink on paper was simulated at six metres a second. Nineteen fingers formed along the rim and three beads were thrown clear. On this ink-resistant sheet, the tips drained back towards the centre, leaving faint tracks.</p>
+              <p>After 12 minutes and 43 seconds, the stain was captured and traced in fourteen layers. In Promille Ink Color the drop was assigned to the lowercase <i>s</i>. The cursor is left in place, so you can keep writing straight through the spill.</p>
             </div>
             <figure class="drop-proof" hidden>
               <div id="drop-field" role="img" aria-label="A broad pool of claret ink with a dark rim and a fine spray of satellite droplets."></div>
