@@ -2,7 +2,7 @@
 
 # Promille
 
-Eight handwriting styles. A single variable axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0, 0.08 and 0.30.
+Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0, 0.08 and 0.30.
 
 **[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-1.001.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.001)
 
@@ -20,7 +20,13 @@ In *The book of the hat*, Textura Initials opens each verse in red or blue. Text
 
 In the [ink studio](https://huntrontrakkr.github.io/promille/#studio), try a dry nib on copy paper, then flood it and replay the ink soaking in. Choose *To hold* for Court. Each of the eight samples has a plain outline and twelve proofs made with the original ink filter. Your own text uses textures sampled from those proofs. All editing and PNG export happen in the browser.
 
-In the [type tester](https://huntrontrakkr.github.io/promille/#tester), type a line and swipe the writing to compare all eight hands in the same space. The arrows and style names change the hand while keeping your words, type size and dial setting. Try the invitation, supper and morning-after samples for different lines in each hand.
+In the [type tester](https://huntrontrakkr.github.io/promille/#tester), edit the writing directly. Swipe or select a name to compare the same words across all eight hands. The tester has its own blood alcohol slider and playback. Long passages scroll inside the sample.
+
+- **Pen** exposes the axes in each desktop font. Try *A Fine Toast* with Spencerian’s tilt or *minimum* with Court’s splay. The full font loads when you move an extra axis.
+- **Spacing** adjusts leading, tracking, word spacing and line width. The numbers beside the sliders accept exact values.
+- **OpenType** lists the features in the selected hand. Try *st* in Italic, *oo* in Textura Book, or *Reg* in Court. In **More Court forms**, combine the looped *d* (`cv50`) with the rising *o* (`cv60`).
+
+Copy CSS to reuse the settings. Use the desktop font for extra pen axes. The downloadable web editions keep the blood alcohol axis.
 
 The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows all 335 shared characters on their own and in context. Court adds 88 characters for 423 in all. Select **Punctuation** to compare 46 shared marks (57 in Court), including the Tironian et (⁊) and double oblique hyphen (⸗). Switch on Points and move over a stroke to see the TrueType control points. The same viewer holds the initials, [flourishes](https://huntrontrakkr.github.io/promille/#flourishes) and [inkblots](https://huntrontrakkr.github.io/promille/#inkblots).
 
