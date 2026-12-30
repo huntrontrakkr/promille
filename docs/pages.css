@@ -22,7 +22,7 @@
 #page-picker small {display:block;font:400 clamp(14px,1.1vw,16px)/1.3 var(--sans);color:var(--faint);margin-top:.38em;letter-spacing:0}
 #page-picker [aria-pressed=true] span {font-style:italic}
 #page-picker [aria-pressed=true] img {outline-color:var(--wine)}
-.page-actions {display:flex;gap:2em;align-items:center;justify-content:space-between;margin-top:14px}
+.page-actions {display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px}
 .page-actions button {font-size:1rem;min-height:44px}
 .page-actions button:disabled {opacity:.6;text-decoration:none;cursor:default}
 .leaf-column {min-width:0}
@@ -35,6 +35,26 @@
 #leaf-art,#leaf-art svg,#leaf-art::after,#leaf-words {position:absolute;inset:0;width:100%;height:100%}
 #leaf-art::after {content:"";background:url("assets/grain.svg");mix-blend-mode:multiply;opacity:.82}
 #leaf-art {pointer-events:none}
+#leaf-art > img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+#leaf-art[data-ink="ready"] > img {visibility:visible}
+#leaf-art[data-ink="ready"] svg > :is(path[data-level],g[data-glyph]) {opacity:0}
+#page-ink {display:inline-flex;align-items:center;gap:.42em;white-space:nowrap}
+#page-ink i {position:relative;width:1.92em;height:1.12em;border:1px solid currentColor;border-radius:1em}
+#page-ink i::after {content:"";position:absolute;top:50%;left:.16em;width:.66em;height:.66em;background:currentColor;border-radius:50%;transform:translateY(-50%)}
+#page-ink[aria-checked=true] i {background:var(--wine);border-color:var(--wine)}
+#page-ink[aria-checked=true] i::after {left:auto;right:.16em;background:var(--paper)}
+#page-ink[aria-busy=true] i::after {background:var(--gold)}
+#page-ink:focus-visible {outline-offset:2px}
+@media (forced-colors:active) {
+  #page-ink i,#page-ink[aria-checked=true] i {border:1px solid ButtonText;forced-color-adjust:none}
+  #page-ink i::after {background:ButtonText}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #page-ink i {transition:background-color .15s}
+}
+@media print {
+  #page-ink {display:none}
+}
 #leaf-words {outline-color:var(--wine);cursor:default}
 #leaf-words [role=option] {position:absolute;cursor:help}
 #leaf-words [aria-selected=true],#leaf-words [aria-selected=true] i {background:#dd972a25;box-shadow:inset 0 -1.5px #922909ad;border-radius:2px}

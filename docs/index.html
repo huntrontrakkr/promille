@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="studio.css?v=1002">
   <link rel="stylesheet" href="methods.css?v=1002">
   <link rel="stylesheet" href="viewer.css?v=1002">
-  <link rel="stylesheet" href="pages.css?v=1002">
+  <link rel="stylesheet" href="pages.css?v=paper1">
   <link rel="stylesheet" href="tester.css?v=1002">
   <noscript>
     <style>
@@ -63,7 +63,7 @@
   <script defer src="sheets.js?v=1002"></script>
   <script defer src="folio.js?v=1002"></script>
   <script defer src="page-data.js?v=1002"></script>
-  <script defer src="pages.js?v=1002"></script>
+  <script defer src="pages.js?v=paper1"></script>
   <script defer src="studio.js?v=1002"></script>
   <script defer src="methods.js?v=1002"></script>
 </head>
@@ -246,24 +246,25 @@
           <p>The pen slips a little more with each word, from 0.0‰ to 5.0‰. Tap a word to read it or swipe to turn the page.</p>
           <div id="page-picker" role="group" aria-label="Choose a full page">
             <button type="button" data-page="letter" aria-pressed="true">
-              <img src="assets/pages/letter.webp?v=1002" loading="lazy" width="64" height="94" alt="">
+              <img src="assets/pages/letter.webp?v=paper1" loading="lazy" width="64" height="94" alt="">
               <span>The letter<small>Executive</small></span>
             </button>
             <button type="button" data-page="writ" aria-pressed="false">
-              <img src="assets/pages/writ.webp?v=1002" loading="lazy" width="64" height="102" alt="">
+              <img src="assets/pages/writ.webp?v=paper1" loading="lazy" width="64" height="102" alt="">
               <span>The writ<small>Court</small></span>
             </button>
             <button type="button" data-page="reply" aria-pressed="false">
-              <img src="assets/pages/reply.webp?v=1002" loading="lazy" width="64" height="98" alt="">
+              <img src="assets/pages/reply.webp?v=paper1" loading="lazy" width="64" height="98" alt="">
               <span>The reply<small>Italic Corsiva</small></span>
             </button>
             <button type="button" data-page="parable" aria-pressed="false">
-              <img src="assets/pages/parable.webp?v=1002" loading="lazy" width="64" height="100" alt="">
+              <img src="assets/pages/parable.webp?v=paper1" loading="lazy" width="64" height="100" alt="">
               <span>The parable<small>Textura Book, Colophon &amp; Initials</small></span>
             </button>
           </div>
           <div class="page-actions">
-            <button class="under" id="read-page" type="button" aria-haspopup="dialog">Read transcript</button>
+            <button class="under" id="read-page" type="button" aria-haspopup="dialog" aria-label="Read transcript">Transcript</button>
+            <button id="page-ink" type="button" role="switch" aria-checked="true" aria-controls="leaf-art" title="Compare the lettering before and after the ink filter"><i aria-hidden="true"></i><span>Ink texture</span></button>
             <button class="under" id="save-page" type="button" disabled>Save PNG</button>
           </div>
         </div>
@@ -526,6 +527,7 @@
               <p>In a simulated Arris <i>t</i> at 2.3‰, a 93-millisecond pause let the ink pool more than triple. The pen had moved just 0.107 mm.</p>
               <p>On a 5 µm grid, the ink film was followed as it spread, soaked into paper and lost water to evaporation. Dye was carried along the fibres and left behind as the ink thickened. The results from 1,077 simulated sheets were distilled into a four-level U-Net.</p>
               <p>Three maps describe the nib footprint and the distance to its edge, inside and out. Four noise maps supply variation. The pen, ink, paper, drying time and pixel size are encoded in 13 numbers.</p>
+              <p>In <a href="#pages">Word by word</a>, only the lettering was filtered. Toggle <i>Ink texture</i> to compare.</p>
               <figure class="ink-model" aria-labelledby="model-caption">
                 <div class="model-heading"><span>U-Net</span><span>374,913 parameters</span></div>
                 <svg viewBox="0 0 360 169" role="img" aria-labelledby="network-title network-desc">

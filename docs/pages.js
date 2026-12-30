@@ -264,6 +264,87 @@
     return request;
   }
 
+  // These transparent impressions were made with Promille Ink from the
+  // very same paths as the screen and print. One per page and measure.
+  // Keep the vector hand visible until its matching image is decoded.
+  const texture=$('page-ink');
+  let textured=true, layer=null, settleInk;
+  function inkSwitch(state) {
+    const retry=state==='failed';
+    texture.setAttribute('aria-checked',String(textured&&!retry));
+    texture.setAttribute('aria-busy',String(state==='pending'));
+    texture.querySelector('span').textContent=retry?'Retry ink':'Ink texture';
+    texture.title=retry?'Showing plain lettering. Retry the ink filter.':'Compare the lettering before and after the ink filter';
+  }
+  const inkRequest=new Map();
+  async function impression(id,box) {
+    const file='assets/pages/ink/'+id+'-'+box.w+'.webp?v=paper1';
+    const url=inkRequest.get(file)||file;
+    try{
+      return await decodeInk(url,box);
+    }catch(error){
+      // Retry independently of a stale or corrupt image in the decode cache.
+      inkRequest.set(file,file+'&retry='+Date.now());
+      throw error;
+    }
+  }
+  async function decodeInk(url,box) {
+    const image=new Image();
+    image.alt='';
+    image.draggable=false;
+    image.decoding='async';
+    if(image.decode){
+      image.src=url;
+      await image.decode();
+    }else{
+      await new Promise((resolve,reject)=>{
+        image.onload=resolve;
+        image.onerror=reject;
+        image.src=url;
+      });
+    }
+    if(image.naturalWidth!==2*box.w||image.naturalHeight!==2*box.h)
+      throw Error('Unexpected page size');
+    return image;
+  }
+  function proofInk(sheet) {
+    clearTimeout(settleInk);
+    art.removeAttribute('data-ink');
+    if(!sheet||!textured){
+      inkSwitch('idle');
+      return;
+    }
+    const show=()=>{
+      if(layer!==sheet||!textured||sheet.status!=='ready')return;
+      if(!sheet.image.isConnected)art.append(sheet.image);
+      art.dataset.ink='ready';
+      inkSwitch('ready');
+    };
+    if(sheet.status==='ready'){show();return;}
+    inkSwitch('pending');
+    if(sheet.status==='pending')return;
+    // Skip superseded requests when turning pages or crossing a breakpoint.
+    settleInk=setTimeout(async()=>{
+      if(layer!==sheet||!textured)return;
+      sheet.status='pending';
+      try{
+        sheet.image=await impression(sheet.id,sheet.box);
+        sheet.status='ready';
+        show();
+      }catch{
+        sheet.status='failed';
+        if(layer===sheet&&textured)inkSwitch('failed');
+      }
+    },80);
+  }
+  texture.onclick=()=>{
+    textured=texture.getAttribute('aria-checked')!=='true';
+    proofInk(layer);
+  };
+  function sheetInk(svg){
+    return svg.querySelectorAll(':scope > path[data-level],:scope > g[data-glyph]');
+  }
+
   const fromHash=()=>ids.indexOf(location.hash.slice(1));
   let current=Math.max(0,fromHash()), measured=-1, selected=-1, token=0, near=false;
   let keyboardWord=false, mouseX, mouseY;
@@ -289,12 +370,30 @@
     caption.firstElementChild.textContent=item.word;
     caption.lastElementChild.textContent=format(item.level);
     caption.hidden=false;
-    const x=el.offsetLeft+(el.offsetWidth-caption.offsetWidth)/2;
-    caption.style.left=Math.max(4,Math.min(leaf.clientWidth-caption.offsetWidth-4,x))+'px';
-    const above=el.offsetTop-caption.offsetHeight-8;
-    const y=leaf.getBoundingClientRect().top+above;
-    caption.style.top=(y>=$('instrument').getBoundingClientRect().bottom+6?above:el.offsetTop+el.offsetHeight+8)+'px';
+    placeLabel(el);
   }
+  function placeLabel(el) {
+    const screen=window.visualViewport;
+    const rect=leaf.getBoundingClientRect();
+    const x=el.offsetLeft+(el.offsetWidth-caption.offsetWidth)/2;
+    const above=el.offsetTop-caption.offsetHeight-8;
+    const below=el.offsetTop+el.offsetHeight+8;
+    let left=4, right=leaf.clientWidth-4, top=$('instrument').getBoundingClientRect().bottom+6;
+    // At pinch zoom only a slice of the sheet may fit the screen.
+    if(screen?.scale>1){
+      const start=Math.max(left,screen.offsetLeft-rect.left+4);
+      const end=Math.min(right,screen.offsetLeft+screen.width-rect.left-4);
+      if(end-start>=caption.offsetWidth){left=start;right=end;}
+      top=Math.max(top,screen.offsetTop+4);
+    }
+    caption.style.left=Math.max(left,Math.min(right-caption.offsetWidth,x))+'px';
+    caption.style.top=(rect.top+above>=top?above:below)+'px';
+  }
+  function followZoom() {
+    if(selected>=0&&!caption.hidden&&words.children[selected])placeLabel(words.children[selected]);
+  }
+  window.visualViewport?.addEventListener('resize',followZoom);
+  window.visualViewport?.addEventListener('scroll',followZoom);
   function options(box,list) {
     const frag=document.createDocumentFragment();
     const capitals=new Set(box.marks?.map(m=>m[5]));
@@ -343,6 +442,8 @@
     words.tabIndex=-1;
     words.setAttribute('aria-label',id==='parable'?'The book of the hat, word by word':quote[j]+' word by word');
     updateSave();
+    layer=null;
+    proofInk(null);
     art.replaceChildren();
     msg.textContent='Opening '+quote[j].toLowerCase()+'…';
     msg.hidden=false;
@@ -351,6 +452,8 @@
       const paths=await ink(id);
       if(n!==token)return;
       art.append(drawing(j,box,sample.list,paths));
+      layer={id,box,status:'idle'};
+      proofInk(layer);
       words.append(options(box,sample.list));
       words.hidden=false;
       ready=true;
@@ -445,15 +548,33 @@
   $('save-page').onclick=async()=>{
     const j=current, id=ids[j], {data,list}=sample, box=data.layouts[0];
     const status=$('page-status');
+    // Export the standard 2,000-pixel print composition, even on a phone.
+    // Snapshot the selected letter and treatment before any await.
+    const chosen=layer, useInk=textured&&chosen?.status!=='failed';
     saving=true;
     updateSave();
     status.className='sr';
     status.textContent='Preparing '+quote[j].toLowerCase()+'.';
     try {
       const svg=drawing(j,box,list,await ink(id));
-      const surface=await sheets.render(svg,id==='parable'?[]:['Roman','Italic'],2000,2*box.h);
+      let filtered;
+      if(useInk){
+        try{
+          filtered=chosen?.id===id&&chosen.box===box&&chosen.status==='ready'
+            ?chosen.image:await impression(id,box);
+        }catch{
+          // The ready-to-print pen paths also work offline.
+        }
+      }
+      if(filtered)for(const node of sheetInk(svg))node.remove();
+      const surface=await sheets.render(svg,id==='parable'?[]:['Roman','Italic'],2*box.w,2*box.h);
+      if(filtered)surface.getContext('2d').drawImage(filtered,0,0);
       await sheets.save(surface,id);
       status.textContent='Saved '+quote[j].toLowerCase()+'.';
+      if(useInk&&!filtered){
+        status.className='print-warning';
+        status.textContent='Saved the plain lettering. The ink texture could not be loaded.';
+      }
     } catch {
       status.className='print-warning';
       status.textContent='Could not save the page. Check your connection and try again.';
