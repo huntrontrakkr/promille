@@ -67,6 +67,12 @@ The [font guide](Guide.md) covers the desktop axes, named settings and browser s
 
 This repository contains the [desktop fonts](fonts), [web fonts](docs/fonts) and [specimen site](docs). To preview the site locally from the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. It needs no build step.
 
+## Ink filter
+
+[Promille Ink Filter](ink-filter/) is available separately for [Python](ink-filter/README.md#python) and [JavaScript or TypeScript](ink-filter/browser/README.md). Pass in lettering from any typeface, a drawing or a photograph. The filter runs locally and includes two [8-bit models](ink-filter/MODEL_CARD.md) trained on simulated ink. The colour tools preview CMY, CMYK and RGB layers on screen. A command-line tool, examples and tests are included.
+
+The filter code, examples and both quantized models are covered by the [MIT license](ink-filter/LICENSE).
+
 ## License and credits
 
 The fonts are free for personal and commercial use under the [SIL Open Font License 1.1](OFL.txt). No font names are reserved. Promille Arris derives from [Arris](https://github.com/huntrontrakkr/arris-type). See [the credits](AUTHORS.txt) for details.

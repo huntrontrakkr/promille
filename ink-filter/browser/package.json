@@ -1,0 +1,40 @@
+{
+  "name": "promille-ink-filter",
+  "version": "1.0.0",
+  "description": "Turn letters, drawings and photographs into ink with two quantized models and CMYK separations.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./ink.d.ts",
+      "import": "./ink.js"
+    }
+  },
+  "types": "./ink.d.ts",
+  "main": "./ink.js",
+  "bin": {
+    "promille-ink-assets": "copy-assets.js"
+  },
+  "files": [
+    "copy-assets.js",
+    "ink.js",
+    "fields.js",
+    "hatch.js",
+    "plates.js",
+    "ink.d.ts",
+    "models/original-int8.onnx",
+    "models/textura-int8.onnx",
+    "models/manifest.json",
+    "examples",
+    "test"
+  ],
+  "scripts": {
+    "test": "node --test test/filter.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.30.0"
+  }
+}

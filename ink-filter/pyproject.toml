@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "promille-ink-filter"
+version = "1.0.0"
+description = "Apply neural pen-and-paper texture to lettering, drawings and color images."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10",
+    "scipy>=1.10",
+    "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+verify = ["onnx>=1.16"]
+
+[project.scripts]
+promille-ink = "promille_ink.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/promille_ink"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"models" = "promille_ink/models"
+"MODEL_CARD.md" = "promille_ink/MODEL_CARD.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/promille_ink", "models", "README.md", "LICENSE", "MODEL_CARD.md",
+           "examples", "tests", "pyproject.toml"]
