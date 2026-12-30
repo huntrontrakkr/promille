@@ -2,7 +2,7 @@
 
 # Promille
 
-Seven handwriting styles by Wade Hunter. A single variable axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0, 0.08 and 0.30.
+Seven handwriting styles. A single variable axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0, 0.08 and 0.30.
 
 **[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-1.000.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.000)
 
@@ -50,6 +50,6 @@ This repository contains the [desktop fonts](fonts), [web fonts](docs/fonts) and
 
 The fonts are free for personal and commercial use under the [SIL Open Font License 1.1](OFL.txt). No font names are reserved. Promille Arris derives from [Arris](https://github.com/huntrontrakkr/arris-type). See [the credits](AUTHORS.txt) for details.
 
-The specimen site also uses two small subsets of Evenlode Reading 1.256, Wade Hunter’s serif in progress. The [Evenlode font license](docs/assets/evenlode/OFL.txt) accompanies those website files. The Promille downloads contain only the Promille collection.
+The specimen site also uses two small subsets of Evenlode Reading 1.256. The [Evenlode font license](docs/assets/evenlode/OFL.txt) accompanies those website files. The Promille downloads contain only the Promille collection.
 
 [Report a problem](https://github.com/huntrontrakkr/promille/issues) with the font name, example text, axis settings, and the app or browser where you saw it.

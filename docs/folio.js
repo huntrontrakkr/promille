@@ -229,7 +229,8 @@
       button.textContent='Save PNG';
     }
   };
-  choose(0);
+  const requested=new URLSearchParams(location.search).get('print');
+  choose(Math.max(0,prints.findIndex(p=>p.id===requested)));
   if('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{
       inView=entry.isIntersecting;

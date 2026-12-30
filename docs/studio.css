@@ -3,7 +3,9 @@
 .brand {letter-spacing:-.03em}
 .masthead nav {gap:clamp(22px,2.8vw,46px)}
 h2 {letter-spacing:-.04em}
-.tagline, #percent, .hand-top h3 {letter-spacing:-.022em}
+.tagline, .hand-top h3, .tools-switch button {letter-spacing:-.01em}
+#percent {letter-spacing:-.022em;font-variant-numeric:lining-nums tabular-nums}
+summary {letter-spacing:-.016em}
 .heading p,.process-intro p:not(.small),.downloads p:not(.footnote):not(.serif-credit) {
   font:400 clamp(21px,1.67vw,26px)/1.32 var(--serif);letter-spacing:-.006em
 }
@@ -69,7 +71,7 @@ footer div {flex-wrap:wrap;justify-content:center}
 #positions button[aria-pressed=true]::after {background:var(--wine);transform:scale(1.52)}
 #positions button:hover::after {background:var(--wine)}
 .plate-caption {display:flex;align-items:center;gap:.12em;flex-direction:column;text-align:center}
-.plate-caption h3 {font:400 clamp(27px,2.4vw,42px)/1.06 var(--serif);letter-spacing:-.025em}
+.plate-caption h3 {font:400 clamp(27px,2.4vw,42px)/1.06 var(--serif);letter-spacing:-.016em}
 .plate-caption span {font-size:.96rem}
 .print-tools {justify-self:end}
 .print-tools .under {white-space:nowrap}

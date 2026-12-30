@@ -1,4 +1,4 @@
-/* Promille · Ink on paper · Wade Hunter */
+/* Promille · Ink on paper */
 (() => {
   'use strict';
 
