@@ -4,8 +4,8 @@
   const $=id=>document.getElementById(id);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const paper=$('paper'), view=$('ink-preview'), status=$('paper-message');
-  const sheet=PromilleSheets, pressCanvas=sheet.canvas(1208,472);
-  const press=createPromilleInk(pressCanvas), wet=PromilleWetInk.attach(paper);
+  const sheet=PromilleSheets;
+  const press=createPromilleInk(view), wet=PromilleWetInk.attach(paper,{bleed:true});
   const bar=$('drying'), play=$('soak'), field=$('ink-line'), face=$('ink-hand');
   const live=$('ink-moving'), writing=live.querySelector('text');
   const hands=[...document.querySelectorAll('#hands .hand')].map(el=>el.id);
@@ -16,7 +16,7 @@
   const sampleFor=Object.fromEntries(Object.entries(proofs).map(([key,[hand]])=>[hand,key]));
   hands.forEach(id=>face.add(new Option(PROMILLE.faces[id].label,id)));
   face.value='corsiva';
-  let word='midnight', color='#6a112c', settings, gesture, ticker, pending=0, timer;
+  let word='midnight', color='#6a112c', gesture, ticker, pending=0, timer;
   let seen=false, visible=false, stopped=false, staged=false, level=+$('level').value;
   let lastCustom, lastAmount, lastFace;
   let maskQueue=Promise.resolve();
@@ -46,24 +46,15 @@
   }
   function label(p) {
     const percent=Math.round(100*p);
-    const final=settings.mode==='soak'?'Dry':'Printed';
-    $('dry-label').textContent=p===1 ? final : p===0?'Fresh':percent+'%';
+    $('dry-label').textContent=p===1?'Dry':p===0?'Fresh':percent+'%';
     bar.value=percent;
     bar.style.setProperty('--fill',percent+'%');
-    bar.setAttribute('aria-valuetext',percent+' percent '+(settings.mode==='soak'?'absorbed':'printed'));
+    bar.setAttribute('aria-valuetext',percent+' percent absorbed');
     if (!gesture) play.textContent=p>0&&p<1?'Resume':'Replay';
   }
   function display(p) {
-    if (!settings) return;
-    const {mode,color}=settings;
-    if (mode==='soak') {
-      press.seek(p);
-      if(view.width!==pressCanvas.width) view.width=pressCanvas.width;
-      if(view.height!==pressCanvas.height) view.height=pressCanvas.height;
-      const ctx=view.getContext('2d',{willReadFrequently:true});
-      ctx.clearRect(0,0,view.width,view.height);
-      ctx.drawImage(pressCanvas,0,0);
-    } else PromillePrint.apply(pressCanvas,view,{mode,color,progress:p});
+    if (!staged) return;
+    press.seek(p);
     label(p);
   }
   function halt() {
@@ -73,7 +64,7 @@
   function animate(from=0) {
     if (!staged) return;
     halt();
-    const duration=settings.mode==='soak'?4400:settings.mode==='hatch'?2200:3450;
+    const duration=4400;
     const start=performance.now()-from*duration;
     let last=-Infinity;
     gesture=true;
@@ -112,9 +103,9 @@
     const text=field.value.trim().normalize('NFC');
     const blac=level;
     const style=face.value;
-    const ink=$('supply').value, stock=$('stock').value, mode=$('effect').value;
+    const ink=$('supply').value, stock=$('stock').value;
     const reference=custom?sampleFor[style]:word;
-    const options={ink,paper:stock,word:reference,color,mode,progress:1};
+    const options={ink,paper:stock,word:reference,color,progress:1};
     const delayed=setTimeout(()=>{if(id===pending) notice('Preparing the ink…');},480);
     try {
       if (custom && !text) {
@@ -143,7 +134,6 @@
         ok=await press.fromCanvas(lastCustom.source,options);
       } else ok=await press.render(options);
       if(!ok || id!==pending) return;
-      settings=options;
       still();
       ready(true);
       notice('');
@@ -154,7 +144,6 @@
         (ink==='plain'?'The unfiltered outline.':'Rendered with the original ink filter.');
       $('paper-info').textContent=message;
       paper.setAttribute('aria-label',(custom?text:word[0].toUpperCase()+word.slice(1))+'. '+message+' Add an ink splash.');
-      bar.setAttribute('aria-label',mode==='soak'?'Ink absorption':'Print progress');
       if(auto && !motion.matches && visible && !document.hidden) animate();
       else display(1);
     } catch {
@@ -227,7 +216,7 @@
     } else animate(+bar.value===100?0:+bar.value/100);
   };
   bar.oninput=()=>{halt();display(+bar.value/100);};
-  for (const id of ['stock','supply','effect']) $(id).onchange=()=>schedule(true);
+  for (const id of ['stock','supply']) $(id).onchange=()=>schedule(true);
   face.onchange=()=>schedule();
   field.oninput=()=>schedule(false,190);
   addEventListener('promille:level',event=>{
@@ -260,7 +249,16 @@
   }
   $('splash').onclick=()=>drop();
   paper.onclick=drop;
-  paper.onkeydown=e=>{if(e.key==='Enter'||e.key===' ') {e.preventDefault();drop();}};
+  function changeHand(step) {
+    const select=word==='custom'?face:$('plate');
+    select.selectedIndex=PromillePages.wrap(select.selectedIndex+step,select.options.length);
+    select.onchange();
+  }
+  PromillePages.browse(paper,changeHand);
+  paper.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' ') {e.preventDefault();drop();}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight') {e.preventDefault();changeHand(e.key==='ArrowRight'?1:-1);}
+  };
   $('clear-paper').onclick=()=>{
     wet.clear();
     $('clear-paper').disabled=true;

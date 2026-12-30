@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
-  const { faces, alphabet, extras } = PROMILLE;
+  const { faces, alphabet } = PROMILLE;
   const family = key => 'Promille ' + faces[key].label;
   const byKey = new Map();
   const make = (tag, text, className) => {
@@ -144,7 +144,14 @@
     };
     const wrapper = make('div', undefined, 'select-wrap');
     wrapper.append(select);
-    header.append(make('h3',faces[key].label), make('p',desc), wrapper);
+    const link=make('a',faces[key].label);
+    link.href='#characters';
+    link.dataset.letterFace=key;
+    link.title='Explore the letters of '+faces[key].label;
+    link.setAttribute('aria-label',link.title);
+    const title=make('h3');
+    title.append(link);
+    header.append(title,make('p',desc),wrapper);
     const proof = make('div', sample, 'writing proof');
     proof.style.setProperty('--leading', leading);
     proof.setAttribute('dir','auto');
@@ -215,243 +222,6 @@
   autoSize();
   window.addEventListener('resize', autoSize);
 
-  // Fit the ink itself, including entry strokes, overhangs and marks.
-  const gridCells = [];
-  let fitData;
-  function fitGrid() {
-    if (!fitData || !$('characters').open) return;
-    const at = amount * 8;
-    const stop = Math.min(3, Math.floor(at));
-    const mix = at - stop;
-    const stride = gridCells.length * 3;
-    const start = stride * stop;
-    const value = j => (1-mix)*fitData.charCodeAt(j) + mix*fitData.charCodeAt(j+stride);
-    gridCells.forEach((svg,i) => {
-      if (!svg) return;
-      const j = start + 3*i;
-      const w = value(j+2)*32;
-      const h = w*1.12;
-      const x = (value(j)-128)*25 - w/2;
-      const y = (value(j+1)-128)*25 - h/2;
-      svg.setAttribute('viewBox', [x,y,w,h].map(Math.round).join(' '));
-    });
-  }
-  function glyphFace() {
-    const grid = $('glyphs');
-    const key = $('glyph-face').value;
-    const font = family(key);
-    fitData = atob(PROMILLE_GRID[key]);
-    load(font).then(checkMarks).catch(() => {});
-    grid.style.fontFamily = '"' + font + '"';
-    if (gridCells.length) return fitGrid();
-    for (const c of alphabet) {
-      const help = unicode(c.codePointAt(0));
-      const space = c === ' ' || c === '\u00a0';
-      const caption = space ? (c === ' ' ? 'Space' : 'NBSP') : /\p{Mark}/u.test(c) ? 'o' + c : c;
-      const glyph = make('button', space ? caption : undefined, space ? 'space' : 'writing');
-      let svg;
-      if (!space) {
-        svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('aria-hidden','true');
-        const text = document.createElementNS(ns, 'text');
-        text.setAttribute('font-size','1000');
-        text.setAttribute('fill','currentColor');
-        text.textContent = caption;
-        svg.append(text);
-        glyph.append(svg);
-      }
-      gridCells.push(svg);
-      glyph.title = help;
-      glyph.setAttribute('aria-label', caption + ' ' + help);
-      glyph.setAttribute('aria-pressed','false');
-      glyph.onclick = () => {
-        grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
-        glyph.setAttribute('aria-pressed','true');
-        $('glyph-info').textContent = caption + '  ·  ' + help + (!space && c !== caption ? ' · Combining mark shown on o' : '');
-      };
-      grid.append(glyph);
-    }
-    fitGrid();
-  }
-
-  $('characters').ontoggle = () => { if ($('characters').open) glyphFace(); };
-  $('glyph-face').onchange = glyphFace;
-
-  // Each ornamental glyph has its own ink bounds. A zero-width ink mark
-  // is centered by its actual outline, with a silent space to enable painting.
-  const state = {
-    initials: {letter: 'P', form: '5', palette: '0', border: 'vine'},
-    flourishes: {mark: '2'},
-    ink: {category: 's', variant: '1', palette: '0', mirror: false}
-  };
-  const art = $('ornament');
-  const panel = $('extra-options');
-  // Top and foot pieces close the two strands. The middle tiles can repeat.
-  const borders = {
-    vine: ['Rosettes', "'4=8%60%8=5_"],
-    curl: ['Buds and curls', '^1467823765_'],
-    branch: ['Branches', "'2<*9+>1*95,"],
-    feather: ['Feathers', '^#%84&7=3#5_'],
-    none: ['None', '']
-  };
-  const ns = 'http://www.w3.org/2000/svg';
-  const canvas = document.createElementNS(ns, 'svg');
-  const symbol = document.createElementNS(ns, 'text');
-  symbol.setAttribute('font-size', '1000');
-  symbol.setAttribute('fill', 'currentColor');
-  canvas.append(symbol);
-  art.append(canvas);
-  let collection = 'initials', artShown = false, toCopy = '', boxData;
-  function showBorder(keys, font, palette) {
-    art.querySelectorAll('.border-strip').forEach(el=>el.remove());
-    art.classList.toggle('framed',!!keys);
-    if (!keys) return;
-    const strip = document.createElementNS(ns, 'svg');
-    strip.classList.add('border-strip');
-    const pitch = extras.initials.tileLineHeight * 1000 - 6;
-    strip.setAttribute('viewBox', '-615 -240 1080 ' + (pitch * keys.length + 480));
-    strip.setAttribute('font-size', '1000');
-    strip.setAttribute('fill', 'currentColor');
-    strip.setAttribute('font-family',font);
-    strip.style.fontPalette = palette;
-    Array.from(keys).forEach((k,i)=>{
-      const tile = document.createElementNS(ns,'text');
-      tile.setAttribute('y',String(453 + i * pitch));
-      tile.textContent = k;
-      strip.append(tile);
-    });
-    art.append(strip,strip.cloneNode(true));
-  }
-  function addChoice(field,name,values) {
-    const wrapper = make('div');
-    const label = make('label', name);
-    label.htmlFor = 'choose-' + field;
-    const wrap = make('div',undefined,'select-wrap');
-    const select = make('select');
-    select.id = label.htmlFor;
-    for (const [key, title] of values) select.add(new Option(title, String(key)));
-    select.value = state[collection][field];
-    select.onchange = () => {
-      state[collection][field] = select.value;
-      if (field === 'category') {
-        state.ink.variant = '1';
-        options();
-        $(label.htmlFor).focus({preventScroll:true});
-      } else updateArt();
-    };
-    wrap.append(select);
-    wrapper.append(label,wrap);
-    panel.append(wrapper);
-  }
-  function options() {
-    const data = extras[collection];
-    panel.replaceChildren();
-    if (collection === 'initials') {
-      addChoice('letter','Letter',Array.from(data.keys,k=>[k,k]));
-      addChoice('form','Form',data.variants.map(({feature,name},i)=>[i, name + (feature ? ' · ' + feature : '')]));
-      addChoice('border','Border',Object.entries(borders).map(([k,[name]])=>[k,name]));
-    } else if (collection === 'flourishes') {
-      addChoice('mark','Ornament', data.items.map(({key,name})=>[key,name + ' · ' + key]));
-    } else {
-      addChoice('category','Ink mark',data.categories.map(({key,name})=>[key,name + ' · ' + key]));
-      const item = data.categories.find(o => o.key === state.ink.category);
-      addChoice('variant','Variation',Array.from({length:item.count},(_,i)=>[i+1, (i+1) + ' of ' + item.count]));
-    }
-    if (data.palettes) {
-      const values = data.palettes.map((name,i)=>[i,name]);
-      values.push(['mono','Single color']);
-      addChoice('palette','Palette',values);
-      const note = make('span','Color support varies by browser.','small palette-note');
-      panel.append(note);
-    }
-    if (collection === 'ink') {
-      const mirror = make('label',undefined,'mirror');
-      const check = make('input');
-      check.type = 'checkbox';
-      check.id = 'mirror';
-      check.checked = state.ink.mirror;
-      check.onchange = () => { state.ink.mirror = check.checked; updateArt(); };
-      mirror.append(check,document.createTextNode('Mirror the mark'));
-      panel.append(mirror);
-    }
-    updateArt();
-  }
-  function placeArt() {
-    if (!boxData) return;
-    const [initial, maximum] = boxData;
-    // Small drops appear beyond some flourishes early in the range.
-    const t = Math.min(1, amount * (collection === 'flourishes' ? 4.5 : 3));
-    const [l,b,r,h] = initial.map((v,i)=>v+(maximum[i]-v)*t);
-    // The short riser bows out early, especially on D and P.
-    const margin = (collection === 'initials' ? .09 : .12) * Math.max(r-l,h-b);
-    const values = [l-margin,-h-margin,r-l+2*margin,h-b+2*margin];
-    canvas.setAttribute('viewBox',values.map(v=>Math.round(v*10000)/10).join(' '));
-  }
-  function updateArt() {
-    const s = state[collection], data = extras[collection];
-    const color = s.palette !== 'mono';
-    const font = color ? data.family : data.mono;
-    let key, text, feature = 'normal', palette = 'normal', tiles = '';
-    if (collection === 'initials') {
-      const form = data.variants[s.form];
-      key = s.letter;
-      boxData = [data.boxes[key][s.form],data.maxBoxes[key][s.form]];
-      if (form.feature) feature = '"' + form.feature + '" 1';
-      if (s.palette === '1') palette = '--reverse';
-      text = 'Type ' + key + ' in ' + font + (form.feature ? ' and enable ' + form.feature : '') + '.';
-      tiles = borders[s.border][1];
-      if (tiles) text += ' Set the border one tile per line at 90 pt with 32 pt leading.';
-    } else if (collection === 'flourishes') {
-      const item = data.items.find(i=>i.key===s.mark);
-      key = item.key;
-      boxData = [item.box, item.maxBox];
-      text = 'Type ' + key + ' in ' + font + '. ' + (key.toUpperCase() !== key.toLowerCase() ? 'The keys are case sensitive.' : 'Leave room above and below the line.');
-    } else {
-      const item = data.categories.find(i=>i.key === s.category);
-      const n = Number(s.variant);
-      const cp = item.pua + n - 1 + (s.mirror ? 16 : 0);
-      const [l,b,r,h] = item.boxes[n-1];
-      const box = s.mirror ? [-r,b,-l,h] : [l,b,r,h];
-      boxData = [box,box];
-      key = String.fromCodePoint(cp);
-      if (color && s.palette !== '0') palette = '--ink' + s.palette;
-      text = 'Type ' + (s.mirror ? item.key.toUpperCase() : item.key) + ' in ' + font +
-        (n > 1 ? ' and enable ss' + String(n).padStart(2,'0') : '') +
-        ', or paste ' + unicode(cp) + '. Ink marks take up no width.';
-    }
-    toCopy = key;
-    $('copy-border').hidden = !tiles;
-    $('recipe').textContent = text;
-    $('alt-ornament').textContent = panel.querySelector('select').selectedOptions[0].textContent + ' in ' + font +
-      (tiles ? ' with a border of ' + borders[s.border][0].toLowerCase() : '');
-    $('copy-result').textContent = '';
-    if (!artShown) return;
-    symbol.style.fontFeatureSettings = feature;
-    symbol.style.fontPalette = palette;
-    symbol.style.fontFamily = '"' + font + '"';
-    showBorder(tiles, font, palette);
-    symbol.textContent = key + (collection === 'ink' ? '\u00a0' : '');
-    placeArt();
-    if (art.dataset.font !== font) {
-      art.dataset.font = font;
-      art.classList.remove('loaded');
-      load(font).then(() => {
-        if (art.dataset.font === font) art.classList.add('loaded');
-      }).catch(() => {
-        if (art.dataset.font === font) $('copy-result').textContent = 'The preview could not load. Try the printable key map.';
-      });
-    }
-  }
-  const switches = document.querySelectorAll('[data-collection]');
-  switches.forEach(btn => {
-    btn.onclick = () => {
-      collection = btn.dataset.collection;
-      switches.forEach(b=>b.setAttribute('aria-pressed',String(b === btn)));
-      options();
-    };
-  });
-  options();
-  watch(art.parentElement, () => {artShown = true; updateArt();});
   const letter = [
     ['Dear friends,',0],
     ['we agreed at dinner',.03],
@@ -494,8 +264,7 @@
       area.select();
     }
   }
-  $('copy-key').onclick = () => copy(toCopy,'copy-result');
-  $('copy-border').onclick = () => copy(Array.from(borders[state.initials.border][1]).join('\n'),'copy-result');
+  PromilleViewer({load, checkMarks, copy, make, unicode, family});
   $('copy-css').onclick = () => copy($('technique').querySelector('code').textContent,'css-result');
 
   // The presets include a half-thousandth. Arrow keys use a coarser step
@@ -523,8 +292,6 @@
       if (!preset) select.options[0].text = 'Custom · ' + formatted;
     }
     placeTitle();
-    fitGrid();
-    if (artShown && collection !== 'ink') placeArt();
     window.dispatchEvent(new CustomEvent('promille:level', {detail:{amount,running}}));
   }
   function playbackLabel() {

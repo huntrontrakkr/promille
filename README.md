@@ -8,13 +8,17 @@ Seven handwriting styles. A single variable axis, `BLAC`, moves the pen from a s
 
 ## A night in ink
 
-Turn the [seven pieces of stationery](https://huntrontrakkr.github.io/promille/#specimens) from the opening toast to the last page. Change the hand with the slider, drop ink on the paper and save a PNG. The opening word and the toast follow the pen strokes used to draw the letters.
+Swipe through the [seven pieces of stationery](https://huntrontrakkr.github.io/promille/#specimens) from the opening toast to the last page. Change the hand with the slider, drop ink on the paper and save a PNG. Choose a thumbnail or use the arrow keys to change sheets. A splash can spill over the edge of a print. The PNG includes the ink that lands on the sheet.
 
 [The chronicle](https://huntrontrakkr.github.io/promille/?print=chronicle#rack) pairs a painted N with seven border tiles. Enlarge the page to see the penwork. In [Textura Initials](https://huntrontrakkr.github.io/promille/#ornaments), choose a letter, change the border and copy its keys, one per line.
 
-In the [ink studio](https://huntrontrakkr.github.io/promille/#studio), try a dry nib on copy paper, then flood it and replay the ink soaking in. Each of the seven words has a plain outline and twelve proofs made with the original ink filter. Your own text uses textures sampled from those proofs. Hatching and CMYK are visual effects. All editing and PNG export happen in the browser.
+In the [ink studio](https://huntrontrakkr.github.io/promille/#studio), try a dry nib on copy paper, then flood it and replay the ink soaking in. Each of the seven words has a plain outline and twelve proofs made with the original ink filter. Your own text uses textures sampled from those proofs. All editing and PNG export happen in the browser.
 
 The [type tester](https://huntrontrakkr.github.io/promille/#tester) compares all seven hands on the same words. Try the invitation, supper and morning-after samples for different lines in each hand.
+
+The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows all 332 shared characters on their own and in context. Switch on Points and move over a stroke to see the TrueType control points. The same viewer holds the initials, [flourishes](https://huntrontrakkr.github.io/promille/#flourishes) and [inkblots](https://huntrontrakkr.github.io/promille/#inkblots).
+
+[How Promille was made](https://huntrontrakkr.github.io/promille/#methods) follows a stroke from its hand tracing through the simulation of the writing hand to the drying ink.
 
 ## The collection
 

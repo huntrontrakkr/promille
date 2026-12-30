@@ -168,7 +168,7 @@
       const empty = new Float32Array(size*2);
       return {counts:piece.counts, steps:piece.levels.map(a => a ? unpack(a,2,size) : empty)};
     });
-    const supports = tracks.map((track, level) => {
+    const supports = tracks.map(track => {
       let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
       function include(x,y) {
         left = Math.min(left,x); top = Math.min(top,y);
@@ -177,26 +177,8 @@
       for (let k=0; k<track.length; k+=5) {
         include(track[k+1],track[k+2]); include(track[k+3],track[k+4]);
       }
-      for (const [,,id,[a,b,c,d],offsets] of model.stamps) {
-        const [x,y] = offsets[level];
-        const {steps,counts} = drops[id];
-        const coords = steps[level];
-        // A droplet can collapse to a single point far outside the drawing.
-        // Reserve space for a contour at each end of its first visible interval.
-        let u = 0;
-        for (const count of counts) {
-          const end = u+2*count;
-          let live = false;
-          for (let k=Math.max(0,level-1); k<=Math.min(steps.length-1,level+1) && !live; k++) {
-            const q = steps[k];
-            for (let r=u+2; r<end; r+=2)
-              if (q[r] !== q[u] || q[r+1] !== q[u+1]) { live = true; break; }
-          }
-          if (live) for(let z=u; z<end; z+=2)
-            include(x+a*coords[z]+c*coords[z+1],y-b*coords[z]-d*coords[z+1]);
-          u=end;
-        }
-      }
+      // Only the nib track sets the size. Detached drops may travel
+      // across the text beyond the edge of the nominal drawing area.
       return [left,top,right-left,bottom-top];
     });
     return level => {
@@ -302,7 +284,11 @@
       let box;
       if (name === 'band') {
         const [x,y,w,h] = flourish.bounds;
-        box = [x-w*.018,y-h*.056,w*1.036,h*1.112];
+        // The backing canvas has three times the width and five times
+        // the height of its layout box, leaving room for flying ink.
+        box = [x + w/2, y + h/2, w*1.036*3, w*1.036*5/3.3];
+        box[0] -= box[2]/2;
+        box[1] -= box[3]/2;
       } else if (name === 'cheers') box = [18,-1400,3580,1875];
       else box = opt.viewBox || [58,-1410,4878,1440.8];
       const [x,y,w,h] = box, scale = Math.min(width/w,height/h);

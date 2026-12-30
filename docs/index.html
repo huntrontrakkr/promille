@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="methods.css">
+  <link rel="stylesheet" href="viewer.css">
   <noscript>
     <style>
       .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, .animated, .masthead nav {display:none}
@@ -41,6 +42,10 @@
   <script defer src="specimen-data.js"></script>
   <script defer src="marks.js"></script>
   <script defer src="grid-data.js"></script>
+  <script defer src="page-turn.js"></script>
+  <script defer src="outlines.js"></script>
+  <script defer src="viewer-data.js"></script>
+  <script defer src="viewer.js"></script>
   <script defer src="site.js"></script>
   <script defer src="penmotion.js"></script>
   <script defer src="assets/pen/promille.js"></script>
@@ -48,13 +53,11 @@
   <script defer src="assets/pen/band.js"></script>
   <script defer src="wetink.js"></script>
   <script defer src="press.js"></script>
-  <script defer src="print.js"></script>
   <script defer src="prints.js"></script>
   <script defer src="positions.js"></script>
   <script defer src="sheets.js"></script>
   <script defer src="folio.js"></script>
   <script defer src="studio.js"></script>
-  <script defer src="assets/pen/arris-t.js"></script>
   <script defer src="methods.js"></script>
 </head>
 <body id="top">
@@ -63,7 +66,7 @@
     <header class="shell masthead">
       <a class="brand" href="#top" aria-label="Promille home"><img src="assets/permille.svg" alt="" width="41" height="40"><span>Promille</span></a>
       <nav id="navigation" aria-label="Main">
-        <a href="#specimens">Specimens</a><a href="#studio">Ink studio</a><a href="#tester">Type tester</a><a href="#ornaments">Ornaments</a><a href="#methods">Methods</a>
+        <a href="#specimens">Specimens</a><a href="#studio">Ink studio</a><a href="#tester">Type tester</a><a href="#characters">Glyphs</a><a href="#methods">Methods</a>
       </nav>
       <a class="pill light" href="#download">Download fonts</a>
       <button class="menu" id="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
@@ -105,20 +108,27 @@
     <section id="specimens" class="folio" aria-labelledby="folio-heading">
       <div class="shell heading">
         <h2 id="folio-heading">A night in ink</h2>
-        <p>Seven souvenirs from New Year’s Eve. Pick a piece of paper, then tap it to spill some ink.</p>
+        <p>Seven souvenirs from New Year’s Eve. Swipe through the stack or tap the paper to spill some ink.</p>
       </div>
-      <div id="print-space"><div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div></div>
+      <div class="shell folio-desk">
+        <div id="print-space"><div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div></div>
+        <div id="positions" role="group" aria-label="Pick a specimen"></div>
+      </div>
       <dialog id="enlargement" aria-label="Enlarged specimen">
         <div class="zoom-bar">
+          <div class="turn">
+            <button type="button" id="zoom-previous" class="arrow back" aria-label="Previous specimen"></button>
+            <button type="button" id="zoom-next" class="arrow" aria-label="Next specimen"></button>
+          </div>
           <span id="zoom-title" aria-live="polite"></span>
           <button type="button" id="zoom-close" autofocus>Close <span aria-hidden="true">×</span></button>
         </div>
       </dialog>
       <div class="shell folio-tools">
         <div class="turn">
-          <button type="button" id="previous" aria-label="Previous specimen">Previous</button>
-          <div id="positions" role="group" aria-label="Pick a specimen"></div>
-          <button type="button" id="next" aria-label="Next specimen">Next</button>
+          <button type="button" id="previous" class="arrow back" aria-label="Previous specimen"></button>
+          <span id="folio-count" aria-hidden="true"></span>
+          <button type="button" id="next" class="arrow" aria-label="Next specimen"></button>
         </div>
         <div class="plate-caption" aria-live="polite" aria-atomic="true">
           <h3 id="print-title"></h3><span id="print-font"></span>
@@ -138,7 +148,7 @@
       <div class="shell section">
         <div class="heading">
           <h2 id="studio-heading">Ink studio</h2>
-          <p>Flood the nib, change the paper and watch the ink soak in. Tap the sheet to add a splash. <a class="filter-link" href="#ink-filter">How the ink filter was trained</a></p>
+          <p>Flood the nib and watch the ink soak in. Swipe to change samples or tap to add a splash. <a class="filter-link" href="#ink-filter">How the ink filter was trained</a></p>
         </div>
         <div class="ink-desk">
           <div class="sheet-column">
@@ -182,10 +192,6 @@
               <label for="stock">Paper</label>
               <div class="select-wrap"><select id="stock">
                 <option value="writing">Writing paper</option><option value="hard">Hard paper</option><option value="copy">Copy paper</option>
-              </select></div>
-              <label for="effect">Finish</label>
-              <div class="select-wrap"><select id="effect">
-                <option value="soak">Ink wash</option><option value="hatch">Hatching</option><option value="cmyk">CMYK print</option>
               </select></div>
             </div>
             <div class="inkpots">
@@ -239,32 +245,67 @@
       <noscript>
         <p>Promille brings together Executive, Spencerian, Italic, Italic Corsiva, Textura Book, Textura Colophon and Arris. Enable JavaScript for the live tester or <a href="#download">download the fonts</a> directly.</p>
       </noscript>
-      <details id="characters" class="characters">
-        <summary>Explore all 332 shared characters</summary>
-        <div class="glyph-tools">
-          <label for="glyph-face">Writing style</label><div class="select-wrap"><select id="glyph-face"></select></div>
-          <p id="glyph-info" class="small" aria-live="polite">Select a character to see its Unicode value.</p>
-        </div>
-        <div id="glyphs"></div>
-      </details>
     </section>
     <section class="extras" id="ornaments" aria-labelledby="extras-heading">
-      <div class="shell section">
+      <span id="flourishes"></span><span id="inkblots"></span>
+      <div class="shell section" id="characters">
         <div class="heading">
-          <h2 id="extras-heading">The finishing touches</h2>
-          <p>Frame a painted letter with border tiles, close a paragraph with a flourish, or leave an ink stain between the lines.</p>
+          <h2 id="extras-heading">Letters &amp; ornaments</h2>
+          <p>Inspect a letter alone or in a word. Swipe the sheet to change collections.</p>
         </div>
-        <div class="tools-switch" role="group" aria-label="Choose a companion family">
-          <button type="button" data-collection="initials" aria-pressed="true">Textura Initials</button>
-          <button type="button" data-collection="flourishes" aria-pressed="false">Flourishes</button>
-          <button type="button" data-collection="ink" aria-pressed="false">Ink</button>
+        <div class="tools-switch" role="group" aria-label="Choose a collection">
+          <button type="button" data-collection="letters" aria-pressed="true">Letters<sup>332</sup></button>
+          <button type="button" data-collection="initials" aria-pressed="false"><span>Textura </span>Initials<sup>26</sup></button>
+          <button type="button" data-collection="flourishes" aria-pressed="false">Flourishes<sup>22</sup></button>
+          <button type="button" data-collection="ink" aria-pressed="false">Inkblots<sup>106</sup></button>
         </div>
         <noscript><p><a href="keys.html">See the initials, flourishes and ink marks on the printable key map</a>.</p></noscript>
-        <div class="bench">
-          <div class="artboard" id="artboard"><span id="ornament" aria-hidden="true"></span><span class="sr" id="alt-ornament"></span></div>
+        <div class="bench" data-page="letters">
+          <div class="drawing">
+            <div class="artboard" id="artboard" tabindex="0" role="group" aria-label="Drawing. Use the arrow keys to step through characters." aria-describedby="alt-ornament">
+              <div id="drawing-page" aria-hidden="true">
+                <div id="letter-proof">
+                  <svg id="letter-view" class="writing"><g id="guide-lines"></g><g id="letter-ink"><path id="sober-path"></path><path id="glyph-path"></path><text id="glyph-text" font-size="1000"></text></g></svg>
+                  <canvas id="nodes"></canvas>
+                </div>
+                <span id="ornament" hidden></span>
+              </div>
+              <span class="sr" id="alt-ornament"></span>
+            </div>
+            <div class="drawing-caption">
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="art-name">Capital P</h3>
+                <p id="glyph-info"></p>
+              </div>
+              <div class="turn">
+                <button type="button" id="glyph-prev" class="arrow back" aria-label="Previous character"></button>
+                <button type="button" id="glyph-next" class="arrow" aria-label="Next character"></button>
+              </div>
+            </div>
+          </div>
           <div class="options">
-            <div id="extra-options"></div>
-            <p id="recipe" aria-live="polite"></p>
+            <div id="letter-options">
+              <div class="glyph-tools">
+                <label>Writing style<span class="select-wrap"><select id="glyph-face"></select></span></label>
+                <label>Find a character<input id="find-character" type="text" placeholder="Type or paste" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16"></label>
+              </div>
+              <div class="proof-mode" role="group" aria-label="Letter view">
+                <button type="button" data-mode="single" aria-pressed="true">Single letter</button>
+                <button type="button" data-mode="word" aria-pressed="false">In context</button>
+              </div>
+              <div class="guide-choices">
+                <label><input id="guides" type="checkbox" checked>Guides</label>
+                <label><input id="points" type="checkbox">Points</label>
+                <label><input id="sober" type="checkbox">Sober behind</label>
+              </div>
+              <div id="glyph-groups" role="group" aria-label="Character sets"></div>
+              <div id="glyphs" class="key-grid" role="group" aria-label="Writing characters"></div>
+            </div>
+            <div id="companion-options" hidden>
+              <div id="extra-options"></div>
+              <div id="marks" class="key-grid" role="group" aria-label="Available designs"></div>
+            </div>
+            <p id="recipe"></p>
             <div class="options-bottom">
               <button class="under" id="copy-key" type="button">Copy character</button>
               <button class="under" id="copy-border" type="button" hidden>Copy border</button>
@@ -301,121 +342,13 @@
       <details id="methods">
         <summary id="methods-title">How Promille was made</summary>
         <div class="method-pages">
-          <nav class="method-index" aria-label="In this article">
-            <a href="#copybook">Seven hands</a>
-            <a href="#hand-model">The simulation</a>
-            <a href="#handwriting">The studies</a>
-            <a href="#ink-filter">The ink filter</a>
-            <a href="#the-spill">The spill</a>
-          </nav>
-          <section class="method-row trace-story" aria-labelledby="trace-heading">
-            <div class="trace-start">
-              <p class="cap">I &nbsp; The strokes</p>
-              <h3 id="trace-heading">The hidden upstroke</h3>
-              <p>At the foot of a Spencerian <i>k</i>, the pen turns and climbs back up through its own ink. Only when a hairline peels away to the right can you tell that the pen has been over the same ground twice.</p>
-            </div>
-            <figure class="trace-proof">
-              <figcaption class="cap">Spencerian &nbsp;·&nbsp; After plate 5</figcaption>
-              <svg id="pen-journey" viewBox="0 0 552 425" role="img" aria-label="A Spencerian k. Its upstroke retraces the foot of the long downstroke, then curves away to the right. A small loop is left open at the waist.">
-                <path d="M0 302H552M0 396H552" stroke="#bfa37d" stroke-opacity=".66"/>
-                <path id="k-outline" class="k-ink" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M444.6,22.8 448.1,23.4 451.3,24.8 453.9,27.2 455.6,30.3 456.3,33.8 456.4,39.1 455.5,44.3 453.9,49.3 451.4,55 447.7,62.1 442.4,71.3 437.7,78.7 431.4,87.3 418.5,103.1 409.1,115.9 405,120.6 399.5,126.3 381.4,143.2 365.7,158.8 348.7,176.8 323,201.1 305.6,216.2 300.6,219.9 288.9,227.7 262.2,249.6 249.1,262.8 237.7,273.9 233,279.2 230.3,282.7 227.5,287.2 218.9,303.7 219,304.1 237.5,287.6 248.3,278.5 259.5,269.8 270.3,262.2 281.6,255.1 296.3,247.1 308.4,241.6 312.6,240.2 316.1,239.4 319.6,239.1 324,239.3 328.3,240.4 330.7,241.4 334.5,243.8 336.4,245.5 339.1,249.1 340.2,251.5 341.5,255.7 342.3,260 342.4,263.6 342.2,266.2 341,270.5 337.1,280.3 334.2,285.8 328,293.3 322.7,298 308.2,306.5 295.2,315.7 287.5,320.1 280.1,322.9 264.7,327 258.5,327.7 245.3,327.7 243.7,328.4 232.2,338 227,342.9 219.6,350.5 213,358.8 206.9,367.5 203.1,374.5 200.2,382.8 199.9,384.5 200.3,387.1 203.5,393.5 204.8,394.6 207.4,394.9 214.2,392.9 219.1,390.8 223.8,388.4 245.3,376.2 269.5,359.8 277.3,354 281.7,351.1 283.4,350.9 284.9,351.8 285.7,353.4 285.6,354.3 284.8,355.8 273,365.1 264,370.7 246.3,382.4 238.6,386.8 226.9,393 221.3,395.7 215.6,398 211.4,399.4 207.9,400.1 205.2,400.2 202.7,399.5 200.5,398 199.3,396.7 195.5,388.7 194.8,385.3 195.7,380.1 198.3,372.6 201.9,365.5 209.8,353.7 218.2,342.3 223.3,336.2 233,325.8 233,325.2 230.5,321.5 229.8,319 229.7,316.3 230.4,312.9 231.3,310.4 233.1,307.3 234.7,305.2 236.6,303.4 238.8,301.9 242.1,300.7 243.9,300.5 246.5,300.9 248.2,301.5 250.4,302.9 252.7,305.5 254.1,309.7 253.9,314.1 252.1,319.1 252.8,319.5 259.8,318.7 265.7,316.9 280.3,310.5 290.3,304.7 298.8,298.5 300.8,296.7 303.1,294 309,284.1 317,273.5 320.9,266.6 326.2,259.5 328.2,254.6 328.7,251.2 327.5,248.8 325.5,247.2 323.9,246.4 321.3,245.7 319.6,245.6 314.3,246.2 305.1,249.4 295.4,253.6 286,258.6 276.2,264.5 265.9,271.5 255.4,279.5 236.5,295.5 208.4,321.2 200.8,329.9 187.8,341.9 176.6,354.4 168.1,363.4 161.7,369.5 152.9,376.9 137,394.8 133,398.2 131.3,398.1 130.2,396.8 130,396 130.6,394.3 132.6,391.5 143.1,379.4 155.6,365.8 163,357 168,350.7 181.7,332.3 192.5,318.2 195.2,312.7 197.9,303.3 199.4,299.2 198.9,298.8 192.5,301.8 185.1,306.6 171.2,317.5 159.6,328.4 154.8,332.4 137.5,344.7 123.5,354.1 113.8,361.8 105.2,367.9 101.7,370.6 100.1,371.4 99.3,371.4 97.8,370.6 97.4,369.8 97.4,368.1 100.6,365.1 110.6,357.8 118.1,351.6 133.6,339.8 153.6,325.2 166.6,314.5 186.7,298.6 191.8,295.1 201.1,289.8 205.4,286.7 207.4,285 214.1,278 229.8,265 241.7,254.4 248.1,248.3 255.2,240.4 271.8,219.7 283.6,202.1 296.1,186 308.2,166.4 318.6,152.1 326.3,140.3 339.3,121.3 357.9,96.6 364.1,89 393.1,58 404.7,47.1 415.3,37.7 422.5,32.6 427.9,28.1 431,26.2 433.4,25.3 439.4,23.5 442,23ZM242.5,310.5 241.7,310.5 239.6,312 237.8,314.9 237.3,317.4 237.9,318.9 238.6,319.3 239.3,319.1 241.2,316.2 242.3,313ZM445.4,29.7 441.8,29.9 433.4,32.5 426.3,37.8 419.6,42.1 397.9,61.5 379.6,79.5 374.8,84.7 371.1,89.7 353.1,116 341.6,129.4 337.9,134.4 333.5,141 324.6,155.3 312.3,171.5 300,191.9 289,208 286.1,213.4 283.4,219.7 289.3,215.9 299.7,211 303.5,208.8 320.1,195.5 344.7,172.6 360.6,156 378.3,138.6 395.1,123 401.4,116.7 407.3,110.1 423.8,89.3 429.5,81.4 439.5,65.8 445.8,54.1 447.6,50.1 449,45.9 449.9,41.6 450.1,38 449.8,34.5 449,32 447.8,30.6Z"/>
-                <path id="k-route" fill="none" d="M99.7,369.1 103.4,366.1 112.6,359.5 119.6,353.7 153.9,329.1 158.4,325.4 169.2,315.8 186.9,302 192.6,298.2 203,292.9 207.3,290 221.5,277.2 244,259 285,224.6 291.1,220.4 302.5,213.8 308.9,209 321.9,198 333.1,187.3 346.8,174.6 363.8,156.8 379.7,141 395,126.8 404.1,117.7 409.9,110.8 418.4,99.7 428.4,87.2 433.1,80.7 439.3,71.3 445.5,60.7 449.5,52.5 451.8,46.5 452.7,42.9 453.2,39.7 453.3,36.5 453.1,33.9 452.6,31.8 451.7,29.8 450.7,28.6 449,27.3 447.5,26.7 445.9,26.4 442.7,26.3 440.1,26.8 433.4,28.8 430.6,30.2 424.8,34.9 418.9,38.7 412.4,44.2 395.9,59.4 376.1,79.7 371.4,84.8 363.8,94.5 350.3,113.1 340.7,125.2 335.4,132.6 330,140.6 321.6,153.6 312.7,165.6 309.6,169.9 300.5,185.1 297.6,189.6 286.5,204.6 284,208.7 276,222.5 272.1,228.3 268,233.9 261.2,242.2 253.6,250.5 245.6,258.4 228.5,274.5 224.7,278.3 221.2,282.3 216.6,288.3 212.3,295.1 208.9,301.7 202.8,315.3 200.7,318.9 197.9,322.8 194.4,326.8 184.6,337.4 172.4,352.3 164.3,361.6 156.9,369.3 146,379.5 142.6,383 132.3,396 147.1,379.2 160.1,365 172.3,352.2 184,340.5 201.9,323.5 229.5,298.2 243.2,286.2 255.2,276.4 266.3,268 277.4,260.6 289,253.9 300.5,248.2 309.4,244.5 312.4,243.5 315.5,242.7 318.7,242.3 321.4,242.4 324,242.8 326.6,243.6 329,244.8 331.1,246.4 332.8,248.5 333.8,250.3 334.5,252.4 334.7,254.5 334.7,257.7 334.3,261.4 333.9,263.5 333.1,265.5 330.2,270.6 326.2,278.8 325.3,280.2 319.5,287.1 312.9,294.1 307,299.6 299.9,305.2 291.5,311 286.5,314 281.2,316.5 272.1,319.8 264.5,322.3 258.7,323.3 252.3,323.7 240,323.6 237.9,323.3 236.4,322.7 235.1,321.7 234,320 233.5,318.4 233.5,316.3 234.1,313.7 235.2,311.3 236.8,309.1 238.3,307.6 240.5,306.1 242,305.6 243.1,305.4 244.2,305.5 245.7,306.1 247.3,307.4 248.2,309.3 248.4,311.4 248,314.1 246.8,317.1 245.2,319.8 242.7,322.7 228.8,335.9 221.8,343.3 215.3,351.1 208.6,360.2 203.1,368.7 201.4,372 199.7,375.9 198.1,380.5 197.4,383.6 197.3,385.8 197.8,387.8 201.7,395.5 202.8,396.6 204.2,397.3 206.3,397.6 208.5,397.4 212.1,396.4 216.6,394.8 221,392.9 225.8,390.5 238.5,383.6 246.3,379 252.6,374.9 262.3,368.2 271.3,362.4 282.8,353.7"/>
-                <defs>
-                  <clipPath id="letter-clip">
-                    <use href="#k-outline" clip-rule="evenodd"/>
-                  </clipPath>
-                </defs>
-                <polygon id="k-unfold" data-widths="49 50 51 51 51 54 59 63 65 66 66 63 59 55 52 51 51 54 59 65 71 75 76 77 78 79 81 82 83 85 86 87 89 90 91 93 94 95 95 90 79 70 66 64 61 61 60 60 60 59 58 57 57 56 55 54 54 54 54 54 54 54 54 52 48 45 44 45 47 50 52 53 53 52 53 55 58 62 66 68 68 68 67 65 63 62 61 61 60 59 57 55 52 49 48 51 60 67 72 74 78 79 76 69 63 62 64 67 68 67 65 63 62 62 63 66 69 73 76 81 88 96 104 112 116 116 113 110 109 112 115 118 123 135 153 174 191 197 194 182 164 147 137 128 116 107 100 95 88 83 77 69 60 51 43 39 40 46 55 55 55 55 55 55 55 54 54 54 54 54 54 54 54 54 53 53 53 53 53 53 53 53 53 52 52 52 52 52 52 52 52 53 55 58 60 62 65 73 89 118 153 182 201 210 212 207 186 152 127 118 118 120 118 112 104 96 89 84 82 80 78 76 78 89 106 116 109 98 91 84 77 72 65 59 56 54 53 52 51 50 51 52 53 53 53 54 56 57 58 58 58 59 61 63 64 62 58" fill="currentColor" clip-path="url(#letter-clip)" display="none"/>
-                <g id="k-point" display="none">
-                  <circle r="10" fill="#891832" stroke="#fffaee" stroke-width="3"/>
-                  <circle r="17" fill="none" stroke="#891832" stroke-width="1.5"/>
-                </g>
-              </svg>
-              <div class="trace-control" hidden>
-                <button id="trace-play" type="button" class="under">Follow the pen</button>
-                <input type="range" id="trace-position" aria-label="Position along the stroke of the k" min="0" max="1000" step="1" value="665">
-              </div>
-              <p class="method-caption" id="trace-stage">The pen turns at the foot and retraces the stem.</p>
-            </figure>
+          <section class="method-row" id="hand-model" aria-labelledby="motion-heading" tabindex="-1">
             <div class="method-copy">
-              <p>A physical model of a writing hand was built for Promille. To set it in motion, the path of the pen had to be recovered, right down to those invisible turns.</p>
-              <p>For this <i>k</i>, the turns and crossings were traced by hand over an <a href="https://archive.org/details/compendium-of-spencerian-or-semi-angular-penmanship">engraved copybook from 1866</a>. Between them, the centre and width of the stroke were measured from the ink.</p>
-              <p>The first tracing had a black knot at the waist. The width of two overlapping strokes had been assigned to one. The upstroke was redrawn, and the pen was allowed a little clockwise curl before descending into the leg. Just enough paper was left inside the curl to keep its eye open.</p>
-            </div>
-          </section>
-          <section id="copybook" class="copy-story" aria-labelledby="copy-heading" tabindex="-1">
-            <h4 id="copy-heading">One word, seven hands</h4>
-            <p>An engraved alphabet, a manuscript page and a handful of hurried notes each offered different clues to the movement of the pen. Seven hands were reconstructed from such evidence. The word <i>clock</i> is set at 0.00% throughout.</p>
-            <ol class="hand-ledger" role="list">
-              <li>
-                <div><span class="cap">Mons &nbsp;·&nbsp; 1269</span>Textura Book</div>
-                <img src="assets/methods/clock-textura-book.webp" width="603" height="271" loading="lazy" alt="clock">
-                <p>In the small writing of an <a href="https://searcharchives.bl.uk/catalog/032-001983538">English scribe in Mons</a>, neighbouring curves were made to share a stroke. Look for the join between the <i>o</i> and the second <i>c</i>.</p>
-              </li>
-              <li>
-                <div><span class="cap">Same page &nbsp;·&nbsp; 1269</span>Textura Colophon</div>
-                <img src="assets/methods/clock-textura-colophon.webp" width="700" height="273" loading="lazy" alt="clock">
-                <p>In the larger inscription on the same page, the curves were written separately. The body of a small letter was measured at about 3.8 nib widths here, against 3.3 in the text above.</p>
-              </li>
-              <li>
-                <div><span class="cap">Italy &nbsp;·&nbsp; 1520s</span>Italic</div>
-                <img src="assets/methods/clock-italic.webp" width="641" height="395" loading="lazy" alt="clock">
-                <p>Capitals modelled on <a href="https://archive.org/details/laoperinadiludou00arri">Arrighi’s <i>Operina</i></a> were paired with a school italic inspired by Tom Gourdie. The broad nib is held at 45°. Follow the change of width around the <i>o</i>.</p>
-              </li>
-              <li>
-                <div><span class="cap">Rome &nbsp;·&nbsp; 1579</span>Italic Corsiva</div>
-                <img src="assets/methods/clock-corsiva.webp" width="691" height="402" loading="lazy" alt="clock">
-                <p>The italic was tipped to 20° from the upright. A turn of the wrist gives the <i>o</i> its full, round foot, a detail taken from <a href="https://archive.org/details/ilperfettocancel00cres">Cresci’s writing manual</a>.</p>
-              </li>
-              <li>
-                <div><span class="cap">America &nbsp;·&nbsp; 1866</span>Spencerian</div>
-                <img src="assets/methods/clock-bold-commercial.webp" width="1020" height="482" loading="lazy" alt="clock">
-                <p>The Bold Commercial alphabet was engraved in joined groups. Each letter was cut free at the hairline. The swelling of the strokes was used to infer where pressure had spread the two tines of the steel nib.</p>
-              </li>
-              <li>
-                <div><span class="cap">America &nbsp;·&nbsp; 1961–65</span>Executive</div>
-                <img src="assets/methods/clock-executive.webp" width="609" height="264" loading="lazy" alt="clock">
-                <p>Three sets of handwritten notes were studied for their habits. The loops are clipped short. The crossbar of a <i>t</i> can run into the next letter. These habits were combined in a fast fountain-pen hand.</p>
-              </li>
-              <li>
-                <div><span class="cap">Present day</span>Arris</div>
-                <img src="assets/methods/clock-arris.webp" width="906" height="286" loading="lazy" alt="clock">
-                <p>Arris began as a typeface. Its construction lines were put into writing order, with stems pulled down and bowls swept anticlockwise. A broad nib was sent around the curves.</p>
-              </li>
-            </ol>
-          </section>
-          <section class="motion-story" id="hand-model" aria-labelledby="motion-heading" tabindex="-1">
-            <p class="cap">II &nbsp; The simulation</p>
-            <h3 id="motion-heading">Ninety milliseconds late</h3>
-            <div class="method-columns">
-              <div class="method-copy">
-                <p>Each stroke was given a timetable. The pen gathers speed on a straight, slows into a loop and stops at a sharp reversal. Even the approach through the air was simulated. The nib can be travelling at speed when it first touches down.</p>
-                <p>The mechanics of the hand were concentrated at the pen tip. A mass of 150 grams was used to represent the inertia of the moving hand. The pull of the muscles was modelled with springs and the resistance of the muscles with dampers. The harder the nib is pressed into the paper, the more it drags.</p>
-              </div>
-              <div class="method-copy">
-                <p>The position of the pen was calculated 2,500 times a second. Two signals guide it. The first anticipates how much force the next movement will take. The second corrects for the difference between the intended stroke and the one actually being written.</p>
-                <p>That correction arrives late. At 0.00%, the hand is working from a position and speed already 90 milliseconds old. By the time a slip at the top of a loop is felt, the nib may be halfway down the other side. At 0.50%, the delay is about 130 milliseconds. The corrective pull is stronger, too, and can send the pen wide again.</p>
-              </div>
-            </div>
-          </section>
-          <section class="method-row pause-story" aria-labelledby="pause-heading">
-            <div class="method-copy">
-              <h4 id="pause-heading">When the hand stops, the ink keeps moving</h4>
-              <p>In the downstroke of this Arris <i>t</i> at 0.23%, the hand was given a deceptively difficult instruction. Hold still for 156 milliseconds.</p>
-              <p>In the middle 93 milliseconds of that pause, the nib crept a tenth of a millimetre back up the page. The pool of ink at its tip more than tripled.</p>
-              <p>To turn the stroke into type, one edge of the broad nib was followed down the stroke and the other back up. That little bulge in the outline is a record of time.</p>
-            </div>
-            <figure class="pause-proof" hidden>
-              <canvas id="pause-stroke" width="620" height="340" role="img" aria-label="An Arris t and an enlarged detail of its downstroke. The nib moves back up slightly while the hand is meant to be still."></canvas>
-              <figcaption><span>Promille Arris &nbsp;·&nbsp; 0.23%</span><button type="button" class="under" id="pause-replay">Replay stroke</button></figcaption>
-              <p class="method-caption">The red line marks the edge of the nib during the pause, enlarged five times.</p>
-            </figure>
-          </section>
-          <section id="handwriting" class="method-row hand-story" aria-labelledby="hand-study" tabindex="-1">
-            <div class="study-start">
-              <p class="cap">III &nbsp; The evidence</p>
-              <h3 id="hand-study">Four lowercase <i>l</i>’s</h3>
-              <p>In <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">a 2009 study by Phillips, Ogeil and Müller</a>, twenty people were asked to write four cursive <i>l</i>’s on a tablet. Then vodka and orange juice were served and the exercise was repeated. The peak blood alcohol concentration was 0.048%.</p>
+              <h3 id="motion-heading">Reconstructing the hand</h3>
+              <p id="copybook" tabindex="-1">Over several months, strokes were traced by hand from a <a href="https://searcharchives.bl.uk/catalog/032-001983538">1269 manuscript</a>, manuals by <a href="https://archive.org/details/laoperinadiludou00arri">Arrighi</a> and <a href="https://archive.org/details/ilperfettocancel00cres">Cresci</a>, an <a href="https://archive.org/details/compendium-of-spencerian-or-semi-angular-penmanship">1866 copybook</a> and modern handwriting. Each letter was encoded as a sequence of position vectors.</p>
+              <p>Stroke length was calculated along each path. Pen-specific rules were applied to reconstruct speed, nib angle and pressure. In Spencerian, pressure was inferred from the engraved line width.</p>
+              <p>Each path was replayed in a custom engine. In the physical model of the hand, inertia, muscle stiffness and nib drag were evaluated 2,500 times per second. Corrections lagged by 90–130 ms.</p>
+              <p id="handwriting" tabindex="-1">Variation in <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">letter size</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">fine tremor</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">slower sway</a> was modelled separately. In one study, twenty participants wrote four cursive <i>l</i>’s before and after vodka and orange juice. By 0.20%, the model is largely conjecture. It was extended to 0.50% for typographic reasons.</p>
             </div>
             <figure class="loop-proof">
               <figcaption class="cap">Promille Spencerian</figcaption>
@@ -441,35 +374,16 @@
                 <button type="button" data-loop="0.35" aria-pressed="false">0.35%</button>
                 <button type="button" data-loop="0.50" aria-pressed="false">0.50%</button>
               </div>
-              <p class="method-caption" id="loop-caption" aria-live="polite">The same exercise, set in type at the study’s peak of 0.048%. Both rows are the same point size.</p>
+              <p class="method-caption" id="loop-caption" aria-live="polite">The four-loop exercise, set in type at the study’s peak of 0.048%. Both lines are the same size.</p>
             </figure>
+          </section>
+          <section id="ink-filter" class="method-row" aria-labelledby="filter-heading" tabindex="-1">
             <div class="method-copy">
-              <p>On the second pass a stronger rhythm was recorded in the motion of the pen, about four beats a second. That beat was carried into the simulation as a slow sway. The hand’s much finer tremor was allowed to diminish, following <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">a separate finding by Lakie and colleagues</a>.</p>
-              <p>In <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">an experiment by Tiplady and colleagues</a>, volunteers were asked to mark out ten centimetres with their writing hand hidden behind a screen. After a drink, at an estimated average of 0.077%, the distances marked grew by 7 to 10%. Written words grew by a similar amount. Signatures got taller but stayed about the same length.</p>
-              <p>In Promille, that error in judging distance was put into the plan itself. A loop can grow before a single tremor reaches the nib.</p>
-            </div>
-          </section>
-          <section class="variation-story" aria-labelledby="variance-heading">
-            <h4 id="variance-heading">How far can a letter go?</h4>
-            <div class="method-columns">
-              <div class="method-copy">
-                <p>The letters were written over and over. A late squeeze of the pen could put the thick part of a downstroke too near the foot. A roll of the wrist could lift one corner of the nib. A misplaced dot could miss its <i>i</i> altogether.</p>
-                <p>Random variation was introduced at several speeds. The harder the hand had to work, the more noise crept into the force it applied. Slower changes in posture were allowed to carry the writing off the line.</p>
-                <p>Even the angle of the broad nib was allowed to wander. The standard deviation of that angle was set to 1° at zero, 6° at 0.20% and 13.5° at the far end of the dial.</p>
-              </div>
-              <div class="method-copy">
-                <p>Each alternate was given its own sequence of small accidents. The same sequence was replayed at different strengths, on the writer’s own clock. Even when the hand slowed, a slip would still fall in much the same place.</p>
-                <p>Corresponding points on the outlines were paired. As the dial turns, the font blends the drawings between those points. As you type, different versions of a repeated letter are substituted in turn.</p>
-                <p>The studies supplied a few points low on the scale. By about <strong>0.20%</strong>, the drawing is largely conjecture. The full simulation was run all the way to <strong>0.50%</strong> (5‰) to see how much of a hand could survive the loss of control. A blood alcohol level cannot be read from the writing.</p>
-              </div>
-            </div>
-          </section>
-          <section id="ink-filter" class="filter-story" aria-labelledby="filter-heading" tabindex="-1">
-            <p class="cap">IV &nbsp; The paper</p>
-            <h3 id="filter-heading">How the ink filter was trained</h3>
-            <div class="method-columns">
-              <p>Once a stroke has been turned into type, its history is lost. A broad patch of ink could have been left by a hard squeeze, a long pause or two strokes crossing. The outline alone can’t tell which fibres of the paper got wet.</p>
-              <p>Two versions of each of 1,077 virtual sheets were kept. First, the clean footprint of a broad, pointed or fountain pen was saved. Then the spread of ink through virtual paper was simulated in cells five micrometres across. The sheet was recorded half a second after the pen lifted, then again at one, two and three seconds.</p>
+              <h3 id="filter-heading">How the ink filter was trained</h3>
+              <p>On the downstroke of an Arris <i>t</i> at 0.23%, the hand was instructed to “hold still.” In 93 ms the nib drifted 0.107 mm. The ink pool more than tripled.</p>
+              <p>Ink spread and drying were simulated on 1,077 virtual sheets at five micrometres per cell. A four-level neural network (U-Net) was trained to predict the stain from the nib’s footprint, edge distances and 13 settings for the pen, ink, paper, time and scale.</p>
+              <p>Two smaller networks were used to judge texture at different scales. The grain returned.</p>
+              <p id="the-spill" tabindex="-1">For custom lettering, texture and drying patterns are sampled from the 84 <a href="#studio">pre-rendered ink proofs</a>.</p>
             </div>
             <figure class="ink-lessons">
               <figcaption>
@@ -498,79 +412,7 @@
                   <figcaption>Final filter</figcaption>
                 </figure>
               </div>
-              <p class="method-caption" id="ink-detail" aria-live="polite">Look at the pale stroke at the foot of the&nbsp;o. The filter learns where to put the grain. The individual specks fall in different places.</p>
-            </figure>
-            <div class="method-row network-story">
-              <div class="method-copy">
-                <h4>From a hairline to a whole stroke</h4>
-                <p>The filter was given three maps. One shows where the nib touched. The others measure how far a point lies inside the stroke or how close it sits outside. A fine line and the edge of a deep pool can be told apart this way.</p>
-                <p>A four-level neural network called a U-Net was trained on square patches of these maps. On the way down, blocks of four pixels are averaged into one. More of the stroke can be taken in at once. On the way back up, details saved at each matching scale are added back in, right down to the edge of the nib.</p>
-                <p>Thirteen numbers describe the pen, ink supply, paper, concentration of solids, drying time and scale of the picture. At every level, the response of each channel is scaled and shifted by those settings. The same network can be given a dry pen on hard paper or a flooded one on copy paper.</p>
-              </div>
-              <figure class="network-proof">
-                <figcaption class="cap">The four levels of the U-Net</figcaption>
-                <svg viewBox="0 0 500 456" role="img" aria-label="The width of a training patch falls from 128 pixels to 64, 32 and 16, then rises to 32, 64 and 128. The respective levels have 16, 32, 64 and 96 channels. Details are carried across between levels of the same size.">
-                  <defs>
-                    <marker id="net-end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                      <path fill="#821b34" d="M0 0 7 3.5 0 7 1.8 3.5Z"/>
-                    </marker>
-                  </defs>
-                  <g class="net-labels">
-                    <text x="62" y="32">Input</text><text x="438" y="32">Output</text>
-                  </g>
-                  <g stroke="#821b34" stroke-width="2.2" fill="none" marker-end="url(#net-end)">
-                    <path d="M65 116 Q66 143 78 163"/>
-                    <path d="M101 226 Q111 253 129 270"/>
-                    <path d="M171 317 Q193 341 217 349"/>
-                    <path d="M279 350 Q307 341 325 319"/>
-                    <path d="M367 274 Q390 253 398 230"/>
-                    <path d="M421 167 Q434 143 435 121"/>
-                    <g stroke-dasharray="5 5" stroke-width="1.8">
-                      <path d="M106 82H393"/>
-                      <path d="M126 194H374"/>
-                      <path d="M186 293H314"/>
-                    </g>
-                  </g>
-                  <g class="net-pixels" fill="currentColor">
-                    <text x="62" y="91">128</text><text x="438" y="91">128</text>
-                    <text x="88" y="202">64</text><text x="412" y="202">64</text>
-                    <text x="149" y="302">32</text><text x="351" y="302">32</text>
-                    <text x="250" y="368">16</text>
-                  </g>
-                  <g class="net-labels">
-                    <text x="250" y="66">16 channels</text>
-                    <text x="250" y="178">32 channels</text>
-                    <text x="250" y="277">64 channels</text>
-                    <text x="250" y="419">96 channels</text>
-                  </g>
-                </svg>
-                <p class="method-caption">Each blue number gives the width in pixels. The dotted lines carry detail across the U. The final filter has 374,913 learned parameters.</p>
-              </figure>
-            </div>
-            <h4>Where the grain went</h4>
-            <div class="method-columns">
-              <div class="method-copy">
-                <p>After 20,000 training steps the pools were convincing. The paper looked like silk. A dark fleck might belong on either side of a hairline, and the safest prediction was a little grey on both sides.</p>
-                <p>Four fields of random noise were added. Each patch was drawn twice, and the variation between the two drawings was scored along with their resemblance to the simulation. The right amount of variation came back as soft, shapeless blotches.</p>
-              </div>
-              <div class="method-copy">
-                <p>Two smaller networks were trained to tell simulated ink from the filter’s attempts, one at full size and one at half size. At first they could barely beat a coin toss. Most of the patches they were judging were blank paper.</p>
-                <p>After that, only patches containing ink were judged. With 4,000 steps of this adversarial training, the ragged edge of the stroke returned.</p>
-              </div>
-            </div>
-            <p class="ink-test">On 194 sheets set aside for testing, the smooth model still won the pixel-by-pixel comparison. On the 185 sheets with strokes wide enough to measure the grain, it reproduced a median of just 30% of the simulated fine texture. The final filter reached 101%. A perfectly plausible speck still counts as an error if it lands one pixel to the left.</p>
-            <p class="studio-connection">A second version was fine-tuned for the sharp corners of the two Textura hands. The 84 proofs in the <a href="#studio">ink&nbsp;studio</a> were prepared in advance, with seven words, three papers and four ink levels. When you type, the grain and the drying patterns are sampled from those proofs.</p>
-          </section>
-          <section id="the-spill" class="method-row drop-story" tabindex="-1" aria-labelledby="splash-heading">
-            <div class="method-copy">
-              <p class="cap">V &nbsp; The spill</p>
-              <h3 id="splash-heading">Half a microlitre</h3>
-              <p>For this splash, the impact of a single drop of ink on paper was simulated at six metres a second. Nineteen fingers formed along the rim and three beads were thrown clear. On this ink-resistant sheet, the tips drained back towards the centre, leaving faint tracks.</p>
-              <p>After 12 minutes and 43 seconds, the stain was captured and traced in fourteen layers. In Promille Ink Color the drop was assigned to the lowercase <i>s</i>. The cursor is left in place, so you can keep writing straight through the spill.</p>
-            </div>
-            <figure class="drop-proof" hidden>
-              <div id="drop-field" role="img" aria-label="A broad pool of claret ink with a dark rim and a fine spray of satellite droplets."></div>
-              <figcaption><span>Promille Ink Color &nbsp;·&nbsp; s</span><button type="button" class="under" id="drop-replay">Replay drop</button></figcaption>
+              <p class="method-caption" id="ink-detail" aria-live="polite">At the foot of the <i>o</i>, the grain returns in the final pass.</p>
             </figure>
           </section>
           <button type="button" class="under" id="close-methods" hidden>Close methods</button>

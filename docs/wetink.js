@@ -202,12 +202,16 @@
     const ctx = canvas.getContext('2d');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const marks = [];
+    const bleed = options.bleed === true;
     const limit = Math.max(1, Math.min(32,Math.floor(number(options.maxMarks,20))));
     let dead = false, frame = 0, w = 0, h = 0, next = 0;
+    let left = 0, top = 0, viewW = 0, viewH = 0;
     function repaint(now) {
       if (dead || !decoded || !w || !h) return;
-      ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
-      ctx.clearRect(0,0,w,h);
+      const sx = canvas.width/viewW, sy = canvas.height/viewH;
+      ctx.setTransform(1,0,0,1,0,0);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.setTransform(sx,0,0,sy,left*sx,top*sy);
       let active = false;
       for (const mark of marks) {
         if (!mark.start) mark.start = now;
@@ -222,23 +226,49 @@
       frame = 0;
       repaint(now);
     }
-    function size() {
-      if (dead) return;
+    function measure() {
       w = paper.clientWidth;
       h = paper.clientHeight;
-      if (!w || !h) return;
-      const dpi = Math.min(2,window.devicePixelRatio || 1,4096/w,4096/h,Math.sqrt(3000000/(w*h)));
-      const width = Math.max(1,Math.round(w*dpi)), height = Math.max(1,Math.round(h*dpi));
+      return w && h;
+    }
+    function fit() {
+      // Only extend the sides which can catch ink. All four profiles fit
+      // these radii including rotation, airborne beads and their shadows.
+      let l = 0, t = 0, r = 0, b = 0;
+      if (bleed) for (const mark of marks) {
+        const reach = ((mark.spray ? 1.4 : .85)*mark.size + 1)*w/mark.width + 2;
+        const x = mark.x*w, y = mark.y*h;
+        l = Math.max(l,Math.ceil(reach-x));
+        t = Math.max(t,Math.ceil(reach-y));
+        r = Math.max(r,Math.ceil(reach+x-w));
+        b = Math.max(b,Math.ceil(reach+y-h));
+      }
+      const vw = w+l+r, vh = h+t+b;
+      const dpi = Math.min(2,window.devicePixelRatio || 1,4096/vw,4096/vh,Math.sqrt(3000000/(vw*vh)));
+      const width = Math.max(1,Math.round(vw*dpi)), height = Math.max(1,Math.round(vh*dpi));
+      const shifted = left !== l || top !== t || viewW !== vw || viewH !== vh;
+      if (bleed) {
+        // Percentage offsets follow fractional paper dimensions and zoom.
+        canvas.style.inset = (-100*t/h)+'% auto auto '+(-100*l/w)+'%';
+        canvas.style.width = (100*vw/w)+'%';
+        canvas.style.height = (100*vh/h)+'%';
+      }
+      left = l;
+      top = t;
+      viewW = vw;
+      viewH = vh;
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
-        repaint(performance.now());
+        return true;
       }
+      return shifted;
+    }
+    function size() {
+      if (!dead && measure() && fit()) repaint(performance.now());
     }
     function drop(x, y, style={}) {
-      if (dead || !Number.isFinite(x) || !Number.isFinite(y)) return;
-      size();
-      if (!w || !h) return;
+      if (dead || !Number.isFinite(x) || !Number.isFinite(y) || !measure()) return;
       const ink = pigment(style.color ?? options.color);
       const variant = Math.abs(Math.trunc(number(style.variant,next++))) % profiles.length;
       const record = {
@@ -254,7 +284,8 @@
       let moving = 0;
       for (let i=marks.length-1; i>=0; i--)
         if (!marks[i].done && !marks[i].finish && ++moving>4) marks[i].finish=true;
-      if (decoded && (!frame || record.finish)) repaint(performance.now());
+      const changed = fit();
+      if (decoded && (changed || !frame || record.finish)) repaint(performance.now());
       return variant;
     }
     function stop() {
@@ -265,6 +296,7 @@
       stop();
       marks.length = 0;
       next = 0;
+      if (bleed && !dead && measure()) fit();
       ctx.setTransform(1,0,0,1,0,0);
       ctx.clearRect(0,0,canvas.width,canvas.height);
     }

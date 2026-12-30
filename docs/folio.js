@@ -58,7 +58,9 @@
     flourish=PromillePen.mount($('band'),{scene:'band',level});
     $('band').parentElement.classList.add('moving');
   }
-  const mod=i=>(i+prints.length)%prints.length;
+  const pages=PromillePages;
+  const mod=i=>pages.wrap(i,prints.length);
+  const number=n=>String(n).padStart(2,'0');
   const leaves=prints.map((print,i)=>{
     const preview=new Image();
     preview.alt='';
@@ -71,26 +73,35 @@
     paper.setAttribute('aria-label',print.alt+' Tap to add ink.');
     paper.append(preview);
     rack.append(paper);
-    const dot=document.createElement('button');
-    dot.type='button';
-    dot.title=print.title+' · '+print.face;
-    dot.setAttribute('aria-label',dot.title);
-    $('positions').append(dot);
-    dot.onclick=()=>choose(i);
-    paper.onclick=e=>{
-      if (swiped) return;
-      if(i!==selected) return choose(i);
-      splash(e);
+    const tab=document.createElement('button');
+    tab.type='button';
+    tab.title=print.title+' · '+print.face;
+    tab.setAttribute('aria-label',tab.title);
+    const thumbnail=preview.cloneNode();
+    thumbnail.draggable=false;
+    thumbnail.style.backgroundColor=print.stock;
+    const label=document.createElement('span');
+    label.textContent=print.title;
+    tab.append(thumbnail,label);
+    $('positions').append(tab);
+    tab.onclick=()=>choose(i);
+    tab.onkeydown=e=>{
+      if (e.key==='ArrowDown'||e.key==='ArrowUp') {
+        e.preventDefault();
+        choose(i+(e.key==='ArrowDown'?1:-1));
+      } else if (!turnPage(e)) return;
+      leaves[selected].tab.focus({preventScroll:true});
     };
+    paper.onclick=e=>{if (i===selected) splash(e);};
     paper.onkeydown=e=>{
       if(e.key===' '||e.key==='Enter') { e.preventDefault();splash(); }
     };
-    return {print,paper,preview,dot};
+    return {print,paper,preview,tab};
   });
   function splash(e) {
     const leaf=leaves[selected];
     status();
-    leaf.wet ||= PromilleWetInk.attach(leaf.paper);
+    leaf.wet ||= PromilleWetInk.attach(leaf.paper,{bleed:true});
     sheets.drop(leaf.paper,leaf.wet,e,leaf.print.color);
     $('print-clear').disabled=false;
     $('print-status').textContent=leaf.wet.count+(leaf.wet.count===1?' splash':' splashes')+' on '+leaf.print.title.toLowerCase()+'.';
@@ -161,25 +172,69 @@
     $('print-status').textContent=text;
     $('print-status').className=text?'print-warning':'sr';
   }
+  function storeLeaf(entry) {
+    if (!entry.svg) return;
+    entry.writing?.finish();
+    entry.svg.style.visibility='hidden';
+    entry.preview.hidden=false;
+    if (entry.pen) entry.pen.hidden=true;
+  }
+  let flight, lift;
+  function land() {
+    lift?.cancel();
+    lift=null;
+    if (!flight) return;
+    const {entry,animation}=flight;
+    animation.cancel();
+    entry.paper.classList.remove('leaving');
+    if(entry!==leaves[selected]) storeLeaf(entry);
+    flight=null;
+  }
   function choose(n) {
     const old=selected, focusInRack=rack.contains(document.activeElement);
+    land();
+    const outgoing=leaves[old], sheet=outgoing.paper;
+    const dragged=sheet.style.transform || 'none';
+    sheet.style.transform='';
     selected=mod(n);
+    const changed=old!==selected;
     const leaf=leaves[selected],{print}=leaf;
+    if(changed && inView && !motion.matches) {
+      const sign=mod(selected-old)<=prints.length/2 ? -1 : 1;
+      // Pull the top sheet away, keeping its actual ink and lettering intact.
+      const animation=pages.animate(sheet,[
+        {transform:dragged,opacity:1},
+        {transform:'translate('+sign*52+'%, 4%) rotate('+sign*6+'deg)',opacity:0}
+      ],330);
+      if (animation) {
+        sheet.classList.add('leaving');
+        flight={entry:outgoing,animation};
+        animation.onfinish=()=>{if(flight?.animation===animation)land();};
+      }
+      lift=pages.animate(leaf.paper,[
+        {transform:'translate('+(-sign*2)+'%, 1.5%) rotate('+(-sign*1.8)+'deg) scale(.98)'},
+        {transform:'none'}
+      ],320);
+    }
     leaves.forEach((entry,i)=>{
       const distance=mod(i-selected);
-      const at=Math.max(-2,Math.min(2,distance>3?distance-7:distance));
+      const at=distance>prints.length/2?distance-prints.length:distance;
       entry.paper.dataset.at=at;
       entry.paper.tabIndex=at===0?0:-1;
       entry.paper.setAttribute('aria-hidden',String(at!==0));
-      entry.dot.setAttribute('aria-pressed',String(at===0));
-      if (at!==0 && entry.svg) {
-        entry.writing?.finish();
-        entry.svg.style.visibility='hidden';
-        entry.preview.hidden=false;
-        if (entry.pen) entry.pen.hidden=true;
-      }
+      entry.tab.setAttribute('aria-pressed',String(at===0));
+      entry.tab.tabIndex=at===0?0:-1;
+      if (at!==0 && flight?.entry!==entry) storeLeaf(entry);
     });
-    if (old!==selected) status();
+    if (changed) {
+      status();
+      if (location.hash==='#specimens' || location.hash==='#rack') {
+        const link=new URL(location.href);
+        link.searchParams.set('print',print.id);
+        history.replaceState(history.state,'',link);
+      }
+    }
+    $('folio-count').textContent=number(selected+1)+' / '+number(prints.length);
     $('print-title').textContent=print.title;
     $('print-font').textContent=print.face;
     $('zoom-title').textContent=print.title;
@@ -188,22 +243,25 @@
     pose(leaf);
     if (focusInRack) leaf.paper.focus({preventScroll:true});
   }
-  let swiped=false,start;
-  rack.addEventListener('pointerdown',e=>{
-    swiped=false;start=[e.clientX,e.clientY];
+  pages.swipe(rack,{
+    move(dx,width) {
+      land();
+      const distance=width*Math.tanh(dx/width);
+      leaves[selected].paper.style.transform='translateX('+distance+'px) rotate('+distance/width*7+'deg)';
+    },
+    reset() {
+      const paper=leaves[selected].paper, from=paper.style.transform;
+      paper.style.transform='';
+      if (from) lift=pages.animate(paper,[{transform:from},{transform:'none'}],240);
+    },
+    turn:step=>choose(selected+step)
   });
-  rack.addEventListener('pointerup',e=>{
-    if(!start) return;
-    const dx=e.clientX-start[0],dy=e.clientY-start[1];
-    start=null;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3) {
-      swiped=true;
-      choose(selected+(dx<0?1:-1));
-    }
-  });
-  rack.addEventListener('pointercancel',()=>{start=null;});
   function turnPage(e) {
-    if (e.key==='ArrowLeft'||e.key==='ArrowRight') {e.preventDefault();choose(selected+(e.key==='ArrowLeft'?-1:1));}
+    const next=pages.keyIndex(e.key,selected,prints.length);
+    if (next<0) return false;
+    e.preventDefault();
+    choose(next);
+    return true;
   }
   rack.addEventListener('keydown',turnPage);
   // Move the live print so ink, pen position and the selected axis survive a zoom.
@@ -211,6 +269,7 @@
   if (typeof viewer.showModal==='function') {
     zoom.hidden=false;
     zoom.onclick=()=>{
+      land();
       viewer.append(rack);
       viewer.showModal();
     };
@@ -218,12 +277,13 @@
     viewer.onkeydown=e=>{if (!e.defaultPrevented) turnPage(e);};
     viewer.onclick=e=>{if (e.target===viewer) viewer.close();};
     viewer.onclose=()=>{
+      land();
       $('print-space').append(rack);
       zoom.focus({preventScroll:true});
     };
   }
-  $('previous').onclick=()=>choose(selected-1);
-  $('next').onclick=()=>choose(selected+1);
+  $('zoom-previous').onclick=$('previous').onclick=()=>choose(selected-1);
+  $('zoom-next').onclick=$('next').onclick=()=>choose(selected+1);
   $('write-again').onclick=()=>leaves[0].writing?.replay();
   $('print-clear').onclick=()=>{
     leaves[selected].wet?.clear();
