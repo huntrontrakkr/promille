@@ -144,7 +144,7 @@
   }
   function ink(id) {
     if (store.has(id)) return store.get(id);
-    const src='assets/pages/'+id+'.json'+(id==='parable'?'?v=2':'');
+    const src='assets/pages/'+id+'.json'+(id==='reply'?'?v=1001':id==='parable'?'?v=2':'');
     const request=fetch(src).then(response=>{
       if(!response.ok) throw Error('Unavailable print');
       return response.json();

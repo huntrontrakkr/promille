@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#500c21">
   <title>Promille — Handwriting with a blood alcohol axis</title>
-  <meta name="description" content="Seven variable handwriting styles. Turn up the blood alcohol axis, spill ink on a New Year’s invitation and try the pen on different papers. Free under the SIL Open Font License.">
+  <meta name="description" content="Eight variable handwriting styles. Turn up the blood alcohol axis, spill ink on a New Year’s invitation and try the pen on different papers. Free under the SIL Open Font License.">
   <link rel="canonical" href="https://huntrontrakkr.github.io/promille/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Promille — Handwriting with a blood alcohol axis">
-  <meta property="og:description" content="Seven handwriting styles and three companion families. Try the variable fonts and download the collection.">
+  <meta property="og:description" content="Eight handwriting styles and three companion families. Try the variable fonts and download the collection.">
   <meta property="og:image" content="https://huntrontrakkr.github.io/promille/assets/cover.png">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Promille in a copperplate hand, with pen flourishes on a burgundy background.">
@@ -22,45 +22,45 @@
       setTimeout(()=>document.documentElement.classList.remove('opening'),1500);
     }
   </script>
-  <link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/title.woff2?v=1001" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/evenlode/EvenlodeReading-Roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="evenlode.css">
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="fonts.css?v=1001">
+  <link rel="stylesheet" href="style.css?v=1001">
+  <link rel="stylesheet" href="studio.css?v=1001">
   <link rel="stylesheet" href="methods.css">
-  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="viewer.css?v=1001">
   <link rel="stylesheet" href="pages.css">
   <noscript>
     <style>
-      .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, #pages, .animated, .masthead nav {display:none}
+      .instrument, .tester-controls, .hand-nav, #hand-switch, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, #pages, .animated, .masthead nav {display:none}
       .process {grid-template-columns:1fr}
       .process-intro {max-width:46em}
       .note-intro {display:none}
       .masthead > .pill {grid-column:3}
     </style>
   </noscript>
-  <script defer src="specimen-data.js"></script>
-  <script defer src="marks.js"></script>
-  <script defer src="grid-data.js"></script>
+  <script defer src="specimen-data.js?v=1001"></script>
+  <script defer src="marks.js?v=1001"></script>
+  <script defer src="grid-data.js?v=1001"></script>
   <script defer src="page-turn.js"></script>
-  <script defer src="outlines.js"></script>
-  <script defer src="viewer-data.js"></script>
-  <script defer src="viewer.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="outlines.js?v=1001"></script>
+  <script defer src="viewer-data.js?v=1001"></script>
+  <script defer src="viewer.js?v=1001"></script>
+  <script defer src="site.js?v=1001"></script>
   <script defer src="penmotion.js"></script>
   <script defer src="assets/pen/promille.js"></script>
   <script defer src="assets/pen/cheers.js"></script>
   <script defer src="assets/pen/band.js"></script>
   <script defer src="wetink.js"></script>
-  <script defer src="press.js"></script>
-  <script defer src="prints.js"></script>
-  <script defer src="positions.js"></script>
-  <script defer src="sheets.js"></script>
-  <script defer src="folio.js"></script>
-  <script defer src="page-data.js?v=2"></script>
-  <script defer src="pages.js?v=2"></script>
-  <script defer src="studio.js"></script>
+  <script defer src="press.js?v=1001"></script>
+  <script defer src="prints.js?v=1001"></script>
+  <script defer src="positions.js?v=1001"></script>
+  <script defer src="sheets.js?v=1001"></script>
+  <script defer src="folio.js?v=1001"></script>
+  <script defer src="page-data.js?v=1001"></script>
+  <script defer src="pages.js?v=1001"></script>
+  <script defer src="studio.js?v=1001"></script>
   <script defer src="methods.js"></script>
 </head>
 <body id="top">
@@ -184,11 +184,16 @@
               <option value="salute">Salute · Italic</option>
               <option value="nocturne">Nocturne · Textura Book</option>
               <option value="waltz">Waltz · Arris</option>
+              <option value="to-hold">To hold · Court</option>
             </select></div>
             <div id="custom-ink" hidden>
               <label class="sr" for="ink-line">Your own lettering</label>
               <input type="text" id="ink-line" placeholder="Write a short line…" value="Salute!" maxlength="42" autocomplete="off" spellcheck="false">
               <div class="select-wrap"><select id="ink-hand" aria-label="Handwriting style"></select></div>
+              <div id="court-ink" role="group" aria-label="Court pen strokes" hidden>
+                <label><input type="checkbox" id="court-joins" checked> Joined letters</label>
+                <label><input type="checkbox" id="court-endings" checked> Word endings</label>
+              </div>
               <p id="ink-warning" hidden role="status"></p>
             </div>
             <div class="studio-pickers">
@@ -232,7 +237,7 @@
               <span>The letter<small>Executive</small></span>
             </button>
             <button type="button" data-page="reply" aria-pressed="false">
-              <img src="assets/pages/reply.webp" loading="lazy" width="64" height="98" alt="">
+              <img src="assets/pages/reply.webp?v=1001" loading="lazy" width="64" height="98" alt="">
               <span>The reply<small>Italic Corsiva</small></span>
             </button>
             <button type="button" data-page="parable" aria-pressed="false">
@@ -272,25 +277,33 @@
       </dialog>
     </section>
     <section class="shell section tester" id="tester" aria-labelledby="hands-heading">
-      <div class="heading">
-        <h2 id="hands-heading">Seven hands</h2>
-        <p>Type a line to see it in all seven styles. Move the slider to see where each hand loses its rhythm.</p>
+      <div class="heading tester-heading">
+        <h2 id="hands-heading">Eight hands</h2>
+        <p>Swipe the writing to compare.</p>
+        <div class="hand-nav" role="group" aria-label="Change writing style">
+          <button type="button" id="hand-back" class="arrow back" aria-label="Previous hand"></button>
+          <span id="hand-position" aria-hidden="true">01 / 08</span>
+          <button type="button" id="hand-next" class="arrow" aria-label="Next hand"></button>
+        </div>
       </div>
+      <div id="hand-switch" role="tablist" aria-label="Writing style"></div>
       <div class="tester-controls">
         <div class="entry">
-          <label class="sr" for="custom">Try your own words in all seven styles</label>
+          <label class="sr" for="custom">Type your own words</label>
           <input type="text" id="custom" autocomplete="off" spellcheck="false" maxlength="140" placeholder="Type your own words…" dir="auto">
-          <button type="button" id="reset" aria-label="Restore the original samples">Reset</button>
+          <button type="button" id="reset" aria-label="Restore the original sample">Reset</button>
         </div>
         <div class="select-wrap"><select id="samples" aria-label="Choose a writing sample">
-          <option value="distinct">Individual samples</option>
+          <option value="distinct">Signature lines</option>
           <option value="party">The invitation</option>
           <option value="table">At the table</option>
           <option value="morning">The morning after</option>
           <option value="newyear">New Year’s Eve</option>
           <option value="toasts">Toasts</option>
+          <option value="court">Court joins and endings</option>
           <option value="verse">A few lines</option>
           <option value="accents">Accented letters</option>
+          <option value="punctuation">Punctuation</option>
           <option value="numbers">Dates &amp; figures</option>
           <option value="pangram">Pangram</option>
           <option value="alphabet">Alphabet</option>
@@ -301,7 +314,7 @@
       <p class="support" id="fallback" role="status" hidden></p>
       <div id="hands"></div>
       <noscript>
-        <p>Promille brings together Executive, Spencerian, Italic, Italic Corsiva, Textura Book, Textura Colophon and Arris. Enable JavaScript for the live tester or <a href="#download">download the fonts</a> directly.</p>
+        <p>Promille brings together Executive, Spencerian, Italic, Italic Corsiva, Textura Book, Textura Colophon, Arris and Court. Enable JavaScript for the live tester or <a href="#download">download the fonts</a> directly.</p>
       </noscript>
     </section>
     <section class="extras" id="ornaments" aria-labelledby="extras-heading">
@@ -312,7 +325,7 @@
           <p>Inspect a letter alone or in a word. Swipe the sheet to change collections.</p>
         </div>
         <div class="tools-switch" role="group" aria-label="Choose a collection">
-          <button type="button" data-collection="letters" aria-pressed="true">Letters<sup>332</sup></button>
+          <button type="button" data-collection="letters" aria-pressed="true">Letters<sup id="letter-count">335</sup></button>
           <button type="button" data-collection="initials" aria-pressed="false"><span>Textura </span>Initials<sup>26</sup></button>
           <button type="button" data-collection="flourishes" aria-pressed="false">Flourishes<sup>22</sup></button>
           <button type="button" data-collection="ink" aria-pressed="false">Inkblots<sup>106</sup></button>
@@ -403,10 +416,11 @@
           <section class="method-row" id="hand-model" aria-labelledby="motion-heading" tabindex="-1">
             <div class="method-copy">
               <h3 id="motion-heading">Reconstructing the hand</h3>
-              <p id="copybook" tabindex="-1">Over several months, strokes were traced by hand from a <a href="https://searcharchives.bl.uk/catalog/032-001983538">1269 manuscript</a>, manuals by <a href="https://archive.org/details/laoperinadiludou00arri">Arrighi</a> and <a href="https://archive.org/details/ilperfettocancel00cres">Cresci</a>, an <a href="https://archive.org/details/compendium-of-spencerian-or-semi-angular-penmanship">1866 copybook</a> and modern handwriting. Each letter was encoded as a sequence of position vectors.</p>
-              <p>Stroke length was calculated along each path. Pen-specific rules were applied to reconstruct speed, nib angle and pressure. In Spencerian, pressure was inferred from the engraved line width.</p>
-              <p>Each path was replayed in a custom engine. In the physical model of the hand, inertia, muscle stiffness and nib drag were evaluated 2,500 times per second. Corrections lagged by 90–130 ms.</p>
-              <p id="handwriting" tabindex="-1">Variation in <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">letter size</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">fine tremor</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">slower sway</a> was modelled separately. In one study, twenty participants wrote four cursive <i>l</i>’s before and after vodka and orange juice. By 0.20%, the model is largely conjecture. It was extended to 0.50% for typographic reasons.</p>
+              <p id="copybook" tabindex="-1">Over several months, strokes were traced by hand from a <a href="https://searcharchives.bl.uk/catalog/032-001983538">lectionary copied in Mons in 1269</a>, manuals by <a href="https://archive.org/details/laoperinadiludou00arri">Arrighi</a> and <a href="https://archive.org/details/ilperfettocancel00cres">Cresci</a>, an <a href="https://archive.org/details/compendium-of-spencerian-or-semi-angular-penmanship">1866 copybook</a> and modern handwriting. Court’s narrow counters were studied in English records from 1429 and 1502.</p>
+              <p>Each letter was encoded as position vectors. Speed, nib angle and pressure were inferred from stroke length and pen geometry. In Spencerian, pressure was read from the engraved line width. In Flourishes, fine turns were varied by a stroke model trained on historical penmanship.</p>
+              <p>The strokes were replayed in a physical model of the hand. Inertia, muscle stiffness and nib drag were calculated 2,500 times per second. Corrections lagged by 90–130 ms.</p>
+              <p>Even a steady stroke needs enough points to trace its eventual tremor. Regular spacing compresses well. In one trial, removing points made the Spencerian web font 11.5% larger.</p>
+              <p id="handwriting" tabindex="-1">Variation in <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">letter size</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">fine tremor</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">slower sway</a> was modelled separately. Twenty participants wrote four cursive <i>l</i>’s before and after vodka and orange juice. Beyond 0.20%, the model is largely conjecture. It was extended to 0.50% for typographic reasons.</p>
             </div>
             <figure class="loop-proof">
               <figcaption class="cap">Promille Spencerian</figcaption>
@@ -438,10 +452,10 @@
           <section id="ink-filter" class="method-row" aria-labelledby="filter-heading" tabindex="-1">
             <div class="method-copy">
               <h3 id="filter-heading">How the ink filter was trained</h3>
-              <p>On the downstroke of an Arris <i>t</i> at 0.23%, the hand was instructed to “hold still.” In 93 ms the nib drifted 0.107 mm. The ink pool more than tripled.</p>
-              <p>Ink spread and drying were simulated on 1,077 virtual sheets at five micrometres per cell. A four-level neural network (U-Net) was trained to predict the stain from the nib’s footprint, edge distances and 13 settings for the pen, ink, paper, time and scale.</p>
-              <p>Two smaller networks were used to judge texture at different scales. The grain returned.</p>
-              <p id="the-spill" tabindex="-1">For custom lettering, texture and drying patterns are sampled from the 84 <a href="#studio">pre-rendered ink proofs</a>.</p>
+              <p>At 0.23%, the hand was told to “hold still” on an Arris <i>t</i>. In 93 ms the nib drifted 0.107 mm. The ink pool more than tripled.</p>
+              <p>Ink drying was simulated on 1,077 sheets at five micrometres per cell. A four-level U-Net was trained to predict stains from nib footprints, edge distances and 13 settings.</p>
+              <p>Two smaller networks judged the grain at different scales.</p>
+              <p id="the-spill" tabindex="-1">For custom lettering, textures are sampled from 96 <a href="#studio">pre-rendered ink proofs</a>.</p>
             </div>
             <figure class="ink-lessons">
               <figcaption>
@@ -481,16 +495,44 @@
       <div class="shell">
         <div class="pen-tail"><img class="tailpiece" src="assets/divider.svg" width="146" height="76" alt="" loading="lazy"><canvas id="band" class="animated" aria-hidden="true"></canvas></div>
         <h2 id="downloads-heading">Download Promille</h2>
-        <p>Seven writing styles, three companion families and a guide to the keys. Free for personal and commercial use under the <a href="OFL.txt">SIL Open Font License 1.1</a>.</p>
-        <a class="pill light primary" data-package="all" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-1.000.zip">Get the full collection <span class="weight">ZIP · 120.4 MB</span></a>
+        <p>Eight writing styles, three companion families and a guide to the keys. Free for personal and commercial use under the <a href="OFL.txt">SIL Open Font License 1.1</a>.</p>
+        <a class="pill light primary" data-package="all" href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-1.001.zip">Get the full collection <span class="weight">ZIP · 154.7 MB</span></a>
         <div class="packages">
-          <a data-package="desktop" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-Desktop-1.000.zip">Desktop only <span class="weight">12 TTF · 87.0 MB</span></a>
-          <a data-package="web" href="https://github.com/huntrontrakkr/promille/releases/download/v1.000/Promille-Web-1.000.zip">Web only <span class="weight">12 WOFF2 · 33.5 MB</span></a>
+          <a data-package="desktop" href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-Desktop-1.001.zip">Desktop only <span class="weight">13 TTF · 106.7 MB</span></a>
+          <a data-package="web" href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-Web-1.001.zip">Web only <span class="weight">13 WOFF2 · 48.0 MB</span></a>
         </div>
+        <details class="individuals" id="individual">
+          <summary>Individual fonts</summary>
+          <div class="font-groups">
+            <section>
+              <h3>Writing styles</h3>
+              <ul>
+                <li><span>Executive</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleExecutive.ttf" aria-label="Download Promille Executive TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleExecutive.woff2" aria-label="Download Promille Executive WOFF2">WOFF2</a></li>
+                <li><span>Spencerian</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleSpencerian.ttf" aria-label="Download Promille Spencerian TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleSpencerian.woff2" aria-label="Download Promille Spencerian WOFF2">WOFF2</a></li>
+                <li><span>Italic</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Regular.ttf" aria-label="Download Promille Italic TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Regular.woff2" aria-label="Download Promille Italic WOFF2">WOFF2</a></li>
+                <li><span>Italic Corsiva</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Corsiva.ttf" aria-label="Download Promille Italic Corsiva TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Corsiva.woff2" aria-label="Download Promille Italic Corsiva WOFF2">WOFF2</a></li>
+                <li><span>Textura Book</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaBook.ttf" aria-label="Download Promille Textura Book TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaBook.woff2" aria-label="Download Promille Textura Book WOFF2">WOFF2</a></li>
+                <li><span>Textura Colophon</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaColophon.ttf" aria-label="Download Promille Textura Colophon TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaColophon.woff2" aria-label="Download Promille Textura Colophon WOFF2">WOFF2</a></li>
+                <li><span>Arris</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleArris.ttf" aria-label="Download Promille Arris TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleArris.woff2" aria-label="Download Promille Arris WOFF2">WOFF2</a></li>
+                <li><span>Court</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.ttf" aria-label="Download Promille Court TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.woff2" aria-label="Download Promille Court WOFF2">WOFF2</a></li>
+              </ul>
+            </section>
+            <section>
+              <h3>Companions</h3>
+              <ul>
+                <li><span>Textura Initials</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaInitials.ttf" aria-label="Download Promille Textura Initials TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaInitials.woff2" aria-label="Download Promille Textura Initials WOFF2">WOFF2</a></li>
+                <li><span>Initials Mono</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleInitialsMono.ttf" aria-label="Download Promille Initials Mono TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleInitialsMono.woff2" aria-label="Download Promille Initials Mono WOFF2">WOFF2</a></li>
+                <li><span>Flourishes</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleFlourishes.ttf" aria-label="Download Promille Flourishes TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleFlourishes.woff2" aria-label="Download Promille Flourishes WOFF2">WOFF2</a></li>
+                <li><span>Ink</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleInk.ttf" aria-label="Download Promille Ink TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleInk.woff2" aria-label="Download Promille Ink WOFF2">WOFF2</a></li>
+                <li><span>Ink Color</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleInkColor.ttf" aria-label="Download Promille Ink Color TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleInkColor.woff2" aria-label="Download Promille Ink Color WOFF2">WOFF2</a></li>
+              </ul>
+            </section>
+          </div>
+        </details>
         <p class="footnote">Desktop files include the extra pen controls available for each style. The web editions keep the blood alcohol axis. Both Ink fonts contain fixed marks.</p>
         <footer>
-          <span>Promille 1.000</span>
-          <div><a href="#methods">Inside the pen</a><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.000">Release notes</a><a href="#top">Back to top</a></div>
+          <span>Promille 1.001</span>
+          <div><a href="#methods">Inside the pen</a><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.001">Release notes</a><a href="#top">Back to top</a></div>
         </footer>
         <p class="serif-credit">Set with <a href="assets/evenlode/OFL.txt">Evenlode Reading</a>.</p>
       </div>

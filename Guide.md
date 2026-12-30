@@ -1,4 +1,4 @@
-# A guide to Promille 1.000
+# A guide to Promille 1.001
 
 Write **Happy New Year!** in Promille Executive at 72 pt. In an app with variable font controls, find **Blood alcohol** (`BLAC`) and move it from 0 to 0.10. Compare the two p’s. Now take it up to 0.30 and watch what happens to the baseline.
 
@@ -8,11 +8,50 @@ The axis changes how the simulated hand steers the pen. It affects the strokes, 
 
 ## Desktop
 
-Extract the ZIP before installing. The 12 files that end in `.ttf` are the desktop editions. On Windows, select the files and use **Install**. On macOS, open the files in Font Book and choose **Install**. On Linux, use your font manager or copy the files into `~/.local/share/fonts/`. Reopen your design app if the fonts do not appear immediately.
+Extract the ZIP before installing. The 13 files that end in `.ttf` are the desktop editions. On Windows, select the files and use **Install**. On macOS, open the files in Font Book and choose **Install**. On Linux, use your font manager or copy the files into `~/.local/share/fonts/`. Reopen your design app if the fonts do not appear immediately.
 
 Choose **Promille Italic** for the formal hand. Some apps group **Corsiva** under the same family, while others list **Promille Italic Corsiva** separately. The initial position of the axis may appear as Regular, Corsiva or Sober. Older Windows menus abbreviate some names.
 
-All seven writing styles share 332 characters, including Latin Extended-A, combining marks, figures, the euro, the pound and the per mille sign (‰). Use the character grid in the tester to check an individual letter. Contextual alternates and kerning help the strokes meet. Keep both enabled and begin with zero tracking.
+All eight writing styles share 335 characters, including Latin Extended-A, combining marks, figures, the euro, the pound and the per mille sign (‰). Use the character grid in the tester to check an individual letter. Contextual alternates and kerning help the strokes meet. Keep both enabled and begin with zero tracking.
+
+To see how the two Italic styles connect, set `BLAC` to 0.06 and type *minimum*. Watch the fine stroke rise from the foot of the first **m**. In Corsiva’s *writing*, the **w** and **r** join near the top. Both kinds of joins were lightened in 1.001.
+
+### Punctuation and historical forms
+
+Try `Pax ⁊ lux` and `a⸗men`. All eight hands include the Tironian et (⁊, “and”), the double oblique hyphen (⸗) and dotless j (ȷ). The two signs were adapted to the pen and rhythm of each hand. Type **ĵ** directly or combine **j** with a circumflex. In either case the accent takes the place of the dot.
+
+In **Textura Book** and **Textura Colophon**, typing `&` and `-` gives the historical forms by default. Turn on Stylistic Set 3 (`ss03`) for a conventional ampersand and single hyphen. In **Italic** and **Italic Corsiva**, the same switch changes a double hyphen to a single one. Explicit ⁊ and ⸗ stay as written in every hand.
+
+The Textura hands draw on a [lectionary copied in Mons in 1269](https://searcharchives.bl.uk/catalog/032-001983538). A rising pause mark, the *punctus elevatus*, is used for the comma, colon and semicolon. Modern punctuation and symbols complete the set for present-day writing.
+
+### Promille Court
+
+Set *Regis, deed, folio* in [Court](https://huntrontrakkr.github.io/promille/#court) at 0.08. With discretionary ligatures (`dlig`) enabled, a line travels from the **R** through the eye of the **e** to the **g**. Turn on word endings (`ss03`). The last **d** in *deed* loops forward from its ascender. The final **o** in *folio* keeps its lower corner and sends a fine stroke up through the top.
+
+The narrow wedges of white in *noon* were studied in English court records from 1429 and 1502. The full series of flourished endings is a contemporary extension. Court has 423 characters, including all 335 shared across the family. It has 57 punctuation marks and uses modern forms by default.
+
+| Control | Effect in Court |
+| --- | --- |
+| `liga` | 8 standard ligatures · Th Fl ff fi fl ffi ffl ft |
+| `dlig` | 20 discretionary ligatures · Reg Re Aeg Ae Pr Qu Et &c ſt st ct ch th ll tt oo ee eg er et |
+| `ss01` | Clerk forms |
+| `ss02` | Register capitals |
+| `ss03` | Flourishes on all 26 lowercase letters at word endings, including accented forms |
+| `ss04` | Book forms |
+| `ss05` | Scribal punctuation. The ampersand becomes ⁊. For a double oblique hyphen, use ⸗ or select `cv45` for the hyphen. |
+| `hist` | Contextual long s and round r. Try *sessions* and *order*. |
+| `cv01`–`cv70` | Individual character choices. See **More Court forms** in the tester to compare each with its default. |
+
+The 28 ligatures are case sensitive. Longer joins take precedence. Leave standard ligatures, kerning and contextual alternates enabled. The tester starts Court with both joins and word endings on. Choose **Font defaults** to return to ordinary text. To select the looped **d** or rising **o** on its own, choose `cv50` or `cv60`.
+
+```css
+.decree {
+  font-family: "Promille Court", cursive;
+  font-feature-settings: "dlig" 1, "ss03" 1;
+  font-variation-settings: "BLAC" 0.08;
+  line-height: 1.8;
+}
+```
 
 ### Finding a setting
 
@@ -34,6 +73,7 @@ Numbers in parentheses are the defaults. These controls need an app that exposes
 | Italic and Italic Corsiva | `FLOR` flourish 0–1 (0), `NIBW` nib width 0.4–1.2 (0.8), `PANG` pen angle 20–70 (45) |
 | Textura Book and Textura Colophon | `FLOR` flourish 0–1 (0), `CURS` charter hand 0–1 (0), `NIBW` nib width 1.05–2 (1.2 in Book, 1.05 in Colophon) |
 | Arris | `NIBW` nib width 0.4–1.2 (0.8), `PANG` pen angle 20–70 (45) |
+| Court | `SPLY` splay 0–100 (58). Try *minimum* at each end to see how the small strokes change in reach and slope. |
 | Flourishes | `NIBW` nib width 0.4–1.2 (0.8), `opsz` optical size 9–96 (14) |
 
 Executive and both Initials use `BLAC` alone. Promille Ink and Promille Ink Color are static. See [Companions.md](Companions.md) for the keys and features that select their marks.
@@ -60,13 +100,14 @@ Keep `fonts.css` and the adjacent `fonts` folder together. Load the stylesheet i
 }
 ```
 
-All 10 variable web editions retain `BLAC` from 0 to 0.5 and hold other axes at their defaults. Write the tag in uppercase and use a number without a percent sign. For example, 0.08 on the slider corresponds to `"BLAC" 0.08`. The Italic and Corsiva styles use their own CSS family names with `font-style: normal`.
+All 11 variable web editions retain `BLAC` from 0 to 0.5 and hold other axes at their defaults. Write the tag in uppercase and use a number without a percent sign. For example, 0.08 on the slider corresponds to `"BLAC" 0.08`. The Italic and Corsiva styles use their own CSS family names with `font-style: normal`.
 
 ### Rendering notes
 
 - Start with line spacing of 1.5 to 1.7 for most styles and about 2.1 for Spencerian. Leave overflow visible for swashes. Older Windows apps may use generous line spacing to avoid clipping.
 - A few engines ignore kerning across spaces. When a large capital A or Æ follows a swash, check the space between words. For display work, adjust that space by hand if necessary.
 - Some renderers show a single ink color or the default palette. Use Promille Initials Mono or Promille Ink for predictable single-color output.
+- If the accent helper is needed for Court, keep all active features in the same declaration, for example `font-feature-settings: "ccmp" 0, "dlig" 1, "ss03" 1`.
 - Some WebKit builds position accents incorrectly. For a page using Executive, the following optional helper detects the problem after the face loads. Apply `writing` only to Promille text. The fallback uses precomposed letters and can change the joins next to accents.
 
 ```html

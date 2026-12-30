@@ -2,8 +2,10 @@
 /* Four collections, one drawing surface. Each keeps its own selection. */
 function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   const $ = id => document.getElementById(id);
-  const {alphabet, extras} = PROMILLE;
-  const {words, names, flourishes} = PROMILLE_VIEW;
+  const {alphabet:shared, alphabets={}, extras} = PROMILLE;
+  const {flourishes} = PROMILLE_VIEW;
+  const alphabetFor = face => alphabets[face] || shared;
+  let alphabet, words, names, readings;
   const pages = PromillePages;
   const ns = 'http://www.w3.org/2000/svg';
   const svgPart = (tag, attrs = {}) => {
@@ -22,13 +24,16 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   let collection = fromHash() || 'letters';
   let visible = false, ready = false, amount = +$('level').value, toCopy = '';
   const state = {
-    letters: {key:'P', face:'bold-commercial', mode:'single', group:0},
+    letters: {key:'P', common:'P', face:'bold-commercial', mode:'single', group:0},
     initials: {letter:'P', form:'5', palette:'0', border:'vine'},
     flourishes: {mark:'2'},
     ink: {category:'s', variant:'1', palette:'0', mirror:false}
   };
   const letter = state.letters;
   const isMark = c => /\p{Mark}/u.test(c);
+  const isSpace = c => /\p{Separator}/u.test(c);
+  const spaces = {' ':'Space','\u00a0':'NBSP','\u2002':'En','\u2003':'Em','\u2007':'Fig.',
+    '\u2008':'Punct.','\u2009':'Thin','\u200a':'Hair','\u202f':'NNBSP'};
   const display = c => isMark(c) ? 'o' + c : c;
   const code = c => unicode(c.codePointAt(0));
   const hint = text => { $('copy-result').textContent = text; };
@@ -60,13 +65,18 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
       getKeys()[next]?.focus({preventScroll:true});
     });
   }
-  const groups = [
+  const standardGroups = [
     ['All',()=>true],['A–Z',c=>/[A-Z]/.test(c)],['a–z',c=>/[a-z]/.test(c)],
-    ['Accents',c=>/\p{Letter}/u.test(c) && !/[a-z]/i.test(c)],
-    ['0–9',c=>/[0-9]/.test(c)],['Marks',isMark],
-    ['Symbols',c=>!(/[\p{Letter}\p{Mark}0-9]/u.test(c))]
+    ['Extended',c=>/\p{Letter}/u.test(c) && !/[a-z]/i.test(c)],
+    ['0–9',c=>/\p{Number}/u.test(c)],['Marks',isMark],
+    ['Punctuation',c=>/\p{Punctuation}/u.test(c)],
+    ['Symbols',c=>/[\p{Symbol}\p{Separator}]/u.test(c)]
   ];
-  let cells=[],keys=[],fitData;
+  const courtGroups = [...standardGroups,
+    ['Court only',c=>!shared.includes(c)],
+    ['Scribal',c=>'&,;¶^-⁊⸗⸿⹎⁁⹝\u0305ꝐꝑꝒꝓꝖꝗꝚꝛꝰſȜȝÞþÐð'.includes(c)]
+  ];
+  let cells=[],keys=[],fitData,groups=standardGroups;
   function cellBox(i) {
     const stop = Math.min(3,Math.floor(amount*8)), mix = amount*8-stop;
     const stride = alphabet.length * 3;
@@ -107,8 +117,9 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     pickLetter(valid(letter.key)?letter.key:keys[0].dataset.key);
   }
   function pickLetter(c) {
-    if(!alphabet.includes(c)) return;
+    if(!c || !alphabet.includes(c)) return;
     letter.key=c;
+    if(shared.includes(c)) letter.common=c;
     if (!groups[letter.group][1](c)) return showGroup(0);
     const selected=cells[alphabet.indexOf(c)].button;
     const previous=grid.querySelector('[aria-pressed=true]');
@@ -119,14 +130,17 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     updateLetter();
   }
   function makeGrid() {
+    grid.replaceChildren();
+    $('glyph-groups').replaceChildren();
+    const fragment=document.createDocumentFragment();
     cells=Array.from(alphabet,(c,i)=>{
-      const space = c===' ' || c==='\u00a0';
-      const caption = space ? (c===' '?'Space':'NBSP') : display(c);
+      const space = isSpace(c);
+      const caption = space ? spaces[c] : display(c);
       const button = make('button',space ? caption : undefined,space ? 'space' : 'writing');
       button.type='button';
       button.dataset.key=c;
       button.num=i;
-      button.title=code(c);
+      button.title=code(c)+' · '+names[i];
       button.setAttribute('aria-label',names[i]+' · '+code(c));
       setKey(button,false);
       let svg;
@@ -138,29 +152,50 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
         button.append(svg);
       }
       button.onclick=()=>pickLetter(c);
-      grid.append(button);
+      fragment.append(button);
       return {button,svg};
     });
+    grid.append(fragment);
     for (const [index,[label,valid]] of groups.entries()) {
-      const btn=make('button',label);
+      const btn=make('button',label==='0–9' && letter.face==='court'?'Numbers':label);
       btn.type='button';
       btn.title=label+' · '+Array.from(alphabet).filter(valid).length;
       btn.onclick=()=>showGroup(index);
       $('glyph-groups').append(btn);
     }
-    keyboardGrid(grid,()=>keys,b=>pickLetter(b.dataset.key));
-    grid.addEventListener('scroll',fitCells,{passive:true});
-    new ResizeObserver(()=>{if (visible && collection==='letters') fitCells();}).observe(grid);
   }
+  keyboardGrid(grid,()=>keys,b=>pickLetter(b.dataset.key));
+  grid.addEventListener('scroll',fitCells,{passive:true});
+  new ResizeObserver(()=>{
+    if (!visible || collection!=='letters') return;
+    const selected=grid.querySelector('[aria-pressed=true]');
+    if (selected) revealKey(selected);
+    fitCells();
+  }).observe(grid);
   function findLetter() {
-    const c=Array.from(find.value.normalize('NFC'))[0];
+    const input=find.value.normalize('NFC');
+    const hex=input.match(/^(?:U\+)?([0-9a-f]{4})$/i);
+    if(!hex && /^U\+[0-9a-f]{0,3}$/i.test(input)) {hint('');return;}
+    const c=hex ? String.fromCodePoint(parseInt(hex[1],16)) : Array.from(input)[0];
     if(!c) {hint('');return;}
     if(!alphabet.includes(c)) {
-      hint('This character is outside the shared alphabet.');
+      if(alphabets.court?.includes(c)) {
+        hint('This character is available in Court. ');
+        const jump=make('button','Show in Court','under');
+        jump.type='button';
+        jump.onclick=()=>{
+          letter.face='court';
+          letter.key=c;
+          letter.group=0;
+          showLetters();
+          grid.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+        };
+        $('copy-result').append(jump);
+      } else hint('This character is outside the '+(letter.face==='court'?'Court':'shared')+' alphabet.');
       return;
     }
     pickLetter(c);
-    find.select();
+    if(hex || !/^U$/i.test(input)) find.select();
   }
   find.onfocus=()=>find.select();
   find.oninput=e=>{if(!e.isComposing) findLetter();};
@@ -176,10 +211,25 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   };
   function showLetters() {
     select.value=letter.face;
+    const chars=alphabetFor(letter.face);
+    const rebuild=alphabet!==chars;
+    alphabet=chars;
+    ({words,names,readings={}}=PROMILLE_VIEW.faces?.[letter.face] || PROMILLE_VIEW);
+    groups=letter.face==='court' ? courtGroups : standardGroups;
+    if(!groups[letter.group]) letter.group=0;
+    if(!alphabet.includes(letter.key)) {
+      letter.key=letter.common;
+      if(!groups[letter.group][1](letter.key)) letter.group=0;
+    }
+    $('letter-count').textContent=String(alphabet.length);
+    grid.setAttribute('aria-label',alphabet.length+' characters in '+family(letter.face));
+    $('letter-options').classList.toggle('court',letter.face==='court');
+    find.placeholder='Type or U+…';
+    find.setAttribute('aria-description','Type or paste one character or its Unicode code, such as U+204A.');
     fitData=atob(PROMILLE_GRID[letter.face]);
     const font=family(letter.face);
     grid.style.fontFamily=proof.style.fontFamily=JSON.stringify(font);
-    if(!cells.length) makeGrid();
+    if(rebuild) makeGrid();
     showGroup(letter.group);
     load(font).then(f=>{
       checkMarks(f);
@@ -193,13 +243,15 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   const wordSets=new Map();
   function wordBoxes(face) {
     if (!wordSets.has(face)) {
-      const request=fetch('assets/outlines/'+face+'.words.bin').then(async r=>{
+      const count=alphabetFor(face).length;
+      const request=fetch('assets/outlines/'+face+'.words.bin?v=1001').then(async r=>{
         if (!r.ok) throw Error('Could not load word metrics.');
         const stream=r.body.pipeThrough(new DecompressionStream('deflate'));
         const data=new DataView(await new Response(stream).arrayBuffer());
-        const rows=Array.from({length:alphabet.length},()=>[]);
+        if(data.byteLength!==8*count*21) throw Error('Wrong set of word metrics.');
+        const rows=Array.from({length:count},()=>[]);
         for(let step=0;step<=20;step++) rows.forEach((samples,i)=>{
-          const offset=8*(step*alphabet.length+i);
+          const offset=8*(step*count+i);
           samples.push([0,1,2,3].map(j=>(step?samples[step-1][j]:0)+10*data.getInt16(offset+2*j,true)));
         });
         return rows;
@@ -210,6 +262,28 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   }
   const layer=$('letter-ink'), live=$('glyph-text'), inkPath=$('glyph-path'), ghost=$('sober-path');
   const guides=$('guide-lines'), dots=$('nodes');
+  // These are OpenType choices on the same character. The copy button always
+  // supplies the encoded character, including when a variant is on display.
+  const variant=make('select'), reading=make('label','Court reading'), wrap=make('span',undefined,'select-wrap');
+  variant.id='glyph-reading';
+  reading.id='glyph-reading-label';
+  reading.hidden=true;
+  wrap.append(variant);
+  reading.append(wrap);
+  $('letter-options').append(reading);
+  variant.onchange=()=>drawLetter();
+  let variantKey='';
+  function syncReading() {
+    const list=letter.mode==='word' && readings[letter.key];
+    const key=list ? letter.key : '';
+    if (key===variantKey) return;
+    variantKey=key;
+    reading.hidden=!list;
+    variant.replaceChildren();
+    if (!list) return;
+    variant.add(new Option('As typed',''));
+    for (const [tag,label] of list) variant.add(new Option(label,tag));
+  }
   const lens=make('canvas');
   lens.id='point-lens';
   proof.append(lens);
@@ -354,12 +428,15 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     const w=board.clientWidth,h=board.clientHeight;
     if (!w || !h) return;
     const word=letter.mode==='word', c=letter.key, i=alphabet.indexOf(c);
-    const space=c===' ' || c==='\u00a0';
+    const space=isSpace(c);
     const data=outline?.(amount);
     const points=!word && !space && data && $('points').checked;
     const compare=!word && !space && data && $('sober').checked && amount>0;
     const base=compare ? outline(0) : null;
     const run=word ? words[i] : display(c);
+    const tag=word && variant.value;
+    const ccmp=document.documentElement.classList.contains('composite-marks') ? '"ccmp" 0, ' : '';
+    live.style.fontFeatureSettings=tag ? ccmp+'"'+tag+'" 1' : '';
     live.textContent=word || !data ? run : '';
     let bounds;
     if (word && joined) bounds=mixed(joined[i]);
@@ -388,25 +465,70 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     inkPath.classList.toggle('outline',!!points);
     drawGuides(w,h,x,y,s,data,word);
     plot(w,h,x,y,s,points ? data : null);
-    const detail=word ? 'In context' : data ? 'Advance '+data.advance+' / '+em : family(letter.face);
-    caption.textContent=code(c)+'  ·  '+detail+(points ? '  ·  '+data.points.length.toLocaleString('en-US')+' points':'');
-    $('alt-ornament').textContent=names[i]+' in '+family(letter.face)+(word?', shown in '+run:'')+'.';
+    const detail=word ? 'In context'+(tag?'  ·  '+tag:'') : data ? 'Advance '+data.advance+' / '+em : family(letter.face);
+    caption.textContent=code(c)+'  ·  '+detail;
+    $('alt-ornament').textContent=names[i]+' in '+family(letter.face)+(word?', shown in '+run:'')+
+      (tag?', '+variant.selectedOptions[0].textContent:'')+'.';
   }
+  const courtNotes={
+    ',':'A virgule is a rising pen stroke. In Court you can use it in place of a comma.',
+    ';':'Compare two strokes in a punctus elevatus from 1330 with one continuous gesture in an example from 1439.',
+    '¶':'Compare the fine return from a C in 1403 with the two tall stems of a paragraph mark in 1475.',
+    '^':'A scribe could show where to insert words with a low point or two short strokes below the line.',
+    '&':'Court gives the ampersand a second reading, the Tironian et.',
+    '\u0305':'A folded stroke over a letter marked a contraction in a record from 1439.',
+    '-':'The hyphen can rise in one stroke or two.',
+    '⁊':'The Tironian et means “and”. In Court you can also set & with cv43.',
+    '⸗':'The double oblique hyphen marks a word break. Compare the single stroke at U+2E5D.',
+    '⹝':'The single oblique hyphen rises to the right. Compare the double stroke at U+2E17.',
+    '⸿':'This C-shaped paragraph mark follows an example from 1403. Compare the two readings of ¶.',
+    '⹎':'This punctus elevatus follows an example from 1390. Compare the three readings of the semicolon.',
+    '⁁':'A small point below the line marks an insertion. Compare the two readings of the caret.',
+    'ꝑ':'A stroke through the stem lets a single p stand for per.',
+    'ꝓ':'The flourish on this p can stand for pro.',
+    'ꝛ':'With historical forms enabled, r takes this shape after o, b or p.',
+    'ſ':'With historical forms enabled, s takes this long form before a lowercase letter.'
+  };
   function letterSettings() {
-    const word=letter.mode==='word', c=letter.key, space=!c.trim();
+    const word=letter.mode==='word', c=letter.key, space=isSpace(c), court=letter.face==='court';
+    const recipe=$('recipe'), noteForSign=court && courtNotes[c];
+    syncReading();
     const supported=typeof PromilleOutlines!=='undefined' && 'DecompressionStream' in window;
     $('guides').disabled=!supported || (!word && space);
     $('points').disabled=$('sober').disabled=!supported || word || space;
     for (const button of document.querySelectorAll('[data-mode]')) pressed(button,button.dataset.mode===letter.mode);
     let note='';
-    if (word) note='Set as a single run in '+family(letter.face)+', with contextual forms enabled.';
+    if (word && court) note=noteForSign || 'Shown with Court’s default forms.';
+    else if (word) note='Set as a single run in '+family(letter.face)+', with contextual forms enabled.';
     else if (space) note='The dashed lines mark the width of the space.';
     else if (isMark(c)) note='Shown on a lowercase o. Only the combining mark is copied.';
     else if (!supported) note='This browser displays the live type without point or guide overlays.';
     else if ($('points').checked) note='Move or tap to magnify. Blue dots lie on the curve. Gold squares control its shape.';
     else if ($('sober').checked) note='The gold outline marks the same letter at 0.00%.';
+    else if (noteForSign) note=noteForSign;
+    else if (letter.face.startsWith('textura-') && '&⁊'.includes(c)) note='The Tironian et means “and”. Type & for this form in Textura. Choose ss03 for an ampersand.';
+    else if (letter.face.startsWith('textura-') && ',:;'.includes(c)) note='In Textura the comma, colon and semicolon share a medieval pause mark, the punctus elevatus.';
+    else if (c==='⁊') note='The Tironian et means “and”. Its cross stroke distinguishes it from a seven.';
+    else if (c==='⸗') note='The double oblique hyphen marks a word break at the end of a line. This sign stays double with ss03.';
+    else if ((letter.face.startsWith('textura-') || ['italic','corsiva'].includes(letter.face)) && '-‐‑'.includes(c)) note='In this hand a typed hyphen gives two rising strokes. Choose ss03 for a single hyphen.';
+    else if (c==='ȷ') note='Dotless j. Compare it with j and with the stem of ĵ, where the circumflex replaces the dot.';
     else note='Use the slider to change the stroke, or choose Points to inspect the curves.';
-    $('recipe').textContent=note;
+    recipe.textContent=note;
+    if (word && court) {
+      const tester=make('a','Try joins (dlig) and word endings (ss03) in the Court tester.');
+      tester.href='#court';
+      recipe.append(' ',tester);
+    } else if (readings[c]) {
+      const compare=make('button','Compare readings in context','under');
+      compare.type='button';
+      compare.onclick=()=>{
+        document.querySelector('[data-mode=word]').click();
+        const sticky=getComputedStyle(drawing).position==='sticky';
+        variant.focus({preventScroll:sticky});
+        if(sticky) reading.scrollIntoView({block:'start'});
+      };
+      recipe.append(' ',compare);
+    }
     return supported;
   }
   function updateLetter() {
@@ -681,6 +803,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   $('glyph-prev').onclick=()=>stepKey(-1);
   $('glyph-next').onclick=()=>stepKey(1);
   board.onkeydown=e=>{
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
     if(currentPlot && collection==='letters' && e.shiftKey && e.key.startsWith('Arrow')) {
       e.preventDefault();
       const axis=e.key==='ArrowUp'||e.key==='ArrowDown'?1:0;
@@ -691,7 +814,10 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
       e.preventDefault();
       stepKey(e.key==='ArrowRight'?1:-1);
-    } else if(e.key.length===1 && collection==='letters' && alphabet.includes(e.key) && !e.metaKey && !e.ctrlKey) {
+    } else if((e.key==='Home'||e.key==='End') && collection==='letters' && keys.length) {
+      e.preventDefault();
+      pickLetter(keys[e.key==='Home'?0:keys.length-1].dataset.key);
+    } else if(e.key.length===1 && collection==='letters' && alphabet?.includes(e.key)) {
       e.preventDefault();
       pickLetter(e.key);
     }

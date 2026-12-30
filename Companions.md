@@ -1,6 +1,6 @@
 # Promille companions
 
-**Wade Hunter · Version 1.000**
+**Wade Hunter · Version 1.001**
 
 Begin a paragraph with a painted capital, end it with a pen flourish, or let a drop of ink land on a word. Select just the character you want to decorate and change its font.
 

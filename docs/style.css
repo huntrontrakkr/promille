@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/title.woff2") format("woff2");
+  src: url("assets/title.woff2?v=1001") format("woff2");
 }
 :root {
   --wine: #500c21;
@@ -129,7 +129,7 @@ select {appearance: none; -webkit-appearance: none; width: 100%; border: 1px sol
 select:hover {border-color: var(--wine)}
 .scale-control output {flex: none; width: 3.2em; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap}
 .support {padding-top: 1em; color: var(--wine); overflow-wrap: anywhere}
-.hand {padding: 28px 0 20px; border-bottom: 1px solid var(--line); contain: layout style}
+.hand {padding: 0 0 12px; border-bottom: 1px solid var(--line); contain: layout style}
 .hand-top {display: flex; align-items: baseline; gap: 22px; margin-bottom: .4rem}
 .hand-top h3 {font: 400 clamp(25px, 2.15vw, 36px)/1.2 var(--serif); color: var(--wine); letter-spacing: -.04em}
 .hand-top p {color: var(--faint); font-size: .95rem}
@@ -141,6 +141,95 @@ select:hover {border-color: var(--wine)}
 .composite-marks .writing {font-feature-settings:"ccmp" 0}
 .proof {font-size: var(--size); line-height: calc(var(--leading,1.35) + var(--level) * 1.4); padding: .09em 6% .23em; overflow-wrap: anywhere; white-space: pre-wrap; text-align: center; min-height: 1.45em; text-wrap: balance; color: #271715}
 .proof:not(.loaded), #note:not(.loaded), #ornament:not(.loaded) {visibility: hidden}
+#court .proof {font-feature-settings:var(--court-options);letter-spacing:0}
+.composite-marks #court .proof {font-feature-settings:var(--court-options), "ccmp" 0}
+.court-tools {color:var(--wine);display:flex;align-items:baseline;justify-content:center;gap:.6rem 1.8rem;flex-wrap:wrap;font:400 .95rem/1.45 var(--sans)}
+.court-options {display:flex;align-items:center;gap:.1em 1.35em;flex-wrap:wrap;justify-content:center}
+.court-options label {display:flex;align-items:center;gap:.55em;min-height:44px;cursor:pointer}
+.court-options input {width:1.06rem;height:1.06rem;accent-color:var(--wine);cursor:pointer;margin:0}
+.court-options button:disabled {color:var(--faint);text-decoration:none;opacity:.8}
+.court-more {text-align:center}
+.court-more:not([open]) > :not(summary), .individuals:not([open]) > .font-groups {display:none}
+.court-more[open] {flex-basis:100%;border-block:1px solid var(--line);padding:.45em 0 1.25em}
+.court-more > summary {cursor:pointer;min-height:44px;padding-block:0;font-size:1.17rem;line-height:1.3;gap:.5em}
+.court-more[open] summary {font-weight:550}
+.court-variant {display:flex;justify-content:center;align-items:center;gap:.6rem 1em;margin:.65em auto;flex-wrap:wrap}
+.court-variant .select-wrap {max-width:100%;text-align:left}
+.court-variant select {padding:.5em 2.2em .5em .8em;min-height:44px;border:1px solid var(--line);font:inherit;max-width:100%;text-overflow:ellipsis}
+.court-pair {display:flex;align-items:center;color:var(--ink);font:normal clamp(42px,4.5vw,70px)/1.72 serif;font-feature-settings:"calt" 0;font-variation-settings:"BLAC" var(--level)}
+.court-pair span {min-width:1.85em;text-align:center}
+.court-pair span+span {color:var(--wine);border-left:1px solid var(--line)}
+.court-tip {max-width:47em;margin:1em auto 0;color:var(--faint);text-wrap:balance;line-height:1.52}
+@media(max-width:680px){
+  .court-tools {gap:0;justify-content:flex-start;font-size:.92rem}
+  .court-options {justify-content:flex-start;column-gap:1em}
+  .court-tools > .court-options:first-child {flex-basis:100%}
+  .court-tools > .court-options + .court-options {margin-right:auto;padding-right:1em}
+  .court-more {text-align:left}
+  .court-variant {justify-content:flex-start;flex-direction:column;align-items:stretch}
+  .court-variant select {width:100%;font-size:1rem}
+  .court-pair {justify-content:center}
+  .court-options button {min-height:44px}
+}
+/* A shared proof area for the eight writing hands. */
+#tester {padding-block:clamp(43px,5.3vw,84px)}
+.tester-heading {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem 2.1rem;margin-bottom:clamp(18px,2.5vw,36px)}
+#tester .tester-heading p {width:auto;max-width:23em}
+.hand-nav {display:flex;align-items:center;justify-content:flex-end;gap:.45em;color:var(--wine);font:400 1rem var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#hand-position {white-space:nowrap}
+#hand-switch {display:flex;align-items:stretch;justify-content:space-between;gap:.25em;border-top:1px solid var(--wine)}
+#hand-switch button {min-width:46px;min-height:56px;padding:.55em .32em;border-bottom:3px solid transparent;line-height:1.13;font:400 clamp(1.03rem,1.54vw,1.35rem)/1.15 var(--serif);color:var(--faint)}
+#hand-switch button[aria-selected=true] {color:var(--wine);border-color:currentColor}
+#hand-switch button:hover {color:var(--wine);background:#6a162509}
+#hand-switch button:focus-visible {outline-offset:-2px}
+#tester .tester-controls {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:.6rem}
+.hand-field {position:relative;display:grid;align-items:center;min-height:clamp(168px,17vw,248px);touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.hand-field:active {cursor:grabbing}
+.hand-field .proof {min-width:0;padding:.28em 3%}
+.hand-field .proof:not(.loaded) {height:0;min-height:0;overflow:hidden;padding:0}
+.hand-field .loading {inset:50% 0 auto;transform:translateY(-50%)}
+.hand-top {border-top:1px solid var(--line);padding-top:.6rem}
+#court .court-tools {padding:.4rem 0}
+@media (max-width:1060px) {
+  #hand-switch button {font-size:1rem;padding-inline:.2em}
+  .tester-heading p {font-size:1.03rem;width:auto}
+}
+@media (max-width:900px) {
+  #hand-switch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  #hand-switch button {min-height:44px;border-bottom-width:2px}
+  #hand-switch button:nth-child(-n+4) {box-shadow:0 1px var(--line)}
+  #hand-switch button[aria-selected=true] {background:var(--wine);color:var(--light);border-color:var(--wine)}
+  .tester-heading {grid-template-columns:1fr auto;gap:.25rem .65rem}
+  .tester-heading p {grid-column:1/-1;grid-row:2;max-width:none}
+  #tester .hand-top p {max-width:none}
+}
+@media (max-width:670px) {
+  .tester-heading h2 {font-size:clamp(31px,8.3vw,48px)}
+  .hand-nav {gap:0;font-size:.925rem}
+  #tester .tester-heading p {font-size:1.125rem;line-height:1.34}
+  #hand-switch button {font-size:clamp(.85rem,3.76vw,1rem);padding:.4em .12em;text-wrap:balance}
+  #tester .tester-controls {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.45rem 1rem;padding-block:.35rem .6rem}
+  #tester .entry {grid-column:1/-1}
+  #custom {height:44px;font-size:1rem}
+  #samples {min-height:44px;padding:.45em 1.5em .45em .4em}
+  #tester .tester-controls .select-wrap::after {right:9px}
+  #tester .scale-control {gap:.6em;font-size:.9rem}
+  #tester .scale-control input {min-width:0}
+  .hand-field {min-height:152px}
+  .hand-field .proof {padding:.35em 1%}
+  #tester .hand-top {gap:.3rem .75rem;padding-top:.3rem}
+  #tester .hand-top p {font-size:.9rem}
+}
+@media (max-width:520px) {
+  #tester .scale-control label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media (max-width:365px) {
+  #hand-position {display:none}
+  #tester .hand-top {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  #tester .hand-top h3 {font-size:1.12rem}
+  #tester .hand-top select {max-width:41vw;font-size:.85rem;padding-right:22px;text-align:right}
+  #tester .hand-top .select-wrap {margin-left:auto;align-self:center}
+}
 .hand.error .proof {visibility:visible; font: 1rem var(--sans); color: var(--faint)}
 summary {display: flex; align-items: center; justify-content: space-between; gap: 1em; list-style: none; padding-block: 22px; color: var(--wine); font: 400 clamp(24px, 2.2vw, 36px)/1.25 var(--serif); letter-spacing: -.025em}
 summary::-webkit-details-marker {display:none}
@@ -182,6 +271,17 @@ pre {padding: 18px; background: var(--pale); margin: 0 0 1em; white-space: pre-w
 .weight {font-size: .875rem; font-variant-numeric: tabular-nums; opacity: .86; white-space: nowrap}
 .packages {display: flex; gap: 1.85em; justify-content: center; flex-wrap: wrap; margin: .9em 0 2em}
 .packages .weight {color: var(--gold); opacity: 1; margin-left: .4em}
+.individuals {max-width: 48rem; margin: 0 auto 2rem; border-block: 1px solid #f1c68455; text-align: left}
+.individuals > summary {justify-content: center; color: var(--light); font-size: 1.35rem; padding-block: 14px; gap: .7em}
+.individuals > summary::after {color: var(--gold); width: .7em}
+.font-groups {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap: clamp(1rem,4vw,3.5rem); padding-block: .75rem 1.35rem}
+.font-groups h3 {font: italic 400 1.35rem/1.4 var(--serif); color: var(--gold); margin-bottom: .4em}
+.font-groups ul {list-style: none; padding: 0; margin: 0}
+.font-groups li {display: grid; align-items: center; grid-template-columns: 1fr auto auto; border-top: 1px solid #f1c68438; min-height: 46px; column-gap: .45rem}
+.font-groups li span {line-height: 1.15; overflow-wrap: anywhere}
+.font-groups a {display: grid; place-items: center; font: 400 .875rem/1.2 var(--sans); min-width: 44px; min-height: 44px; color: var(--gold); text-underline-offset: .22em}
+.font-groups a:focus-visible {outline-offset: 0}
+.font-groups a:hover,.individuals > summary:hover {color: white}
 .downloads .footnote {color: #ead0bc; max-width: 39em; font-size: .9375rem}
 footer {border-top: 1px solid var(--rule); margin-top: clamp(64px,7vw,118px); padding: 32px 0 42px; display: flex; justify-content: space-between; align-items: center; gap: 1em}
 footer a {text-decoration: none}
@@ -255,7 +355,7 @@ footer a {text-decoration: none}
   .hand-top {display: grid; grid-template-columns: minmax(0,1fr) auto}
   .hand-top select {max-width: 43vw; padding: 8px 25px 8px 0; font-size: .9375rem}
   .hand-top .select-wrap:after {right: 6px}
-  .hand {padding: 21px 0 17px}
+  .hand {padding: 0 0 10px}
   .proof {padding: .34em 5%}
   .letter {padding-block: 29px}
   .letter figcaption {margin-bottom: 1em; letter-spacing: .08em}

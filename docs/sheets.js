@@ -21,7 +21,7 @@ const PromilleSheets = (() => {
   const family = key=>'Promille '+faces[key].label;
   async function embed(key) {
     const serif = key==='Roman'||key==='Italic';
-    const src = serif?'assets/evenlode/EvenlodeReading-'+key+'.woff2':'fonts/'+faces[key].stem+'.woff2';
+    const src = serif?'assets/evenlode/EvenlodeReading-'+key+'.woff2':'fonts/'+faces[key].stem+'.woff2?v=1001';
     const name = serif?'Evenlode Reading':family(key);
     return `@font-face{font-family:"${name}";font-style:${key==='Italic'?'italic':'normal'};src:url("${await encoded(src)}") format("woff2")}`;
   }
@@ -74,7 +74,7 @@ const PromilleSheets = (() => {
     svg.innerHTML=print.draw();
     for(const el of svg.querySelectorAll('text[data-face]')) {
       el.setAttribute('font-family',family(el.dataset.face));
-      if (el.dataset.feature) el.style.fontFeatureSettings='"'+el.dataset.feature+'" 1';
+      if (el.dataset.feature) el.style.fontFeatureSettings=el.dataset.feature.split(/\s+/).map(tag=>'"'+tag+'" 1').join(',');
     }
     place(svg,print.id,level);
     return svg;
@@ -107,7 +107,7 @@ const PromilleSheets = (() => {
     svg.prepend(defs);
     return raster(new XMLSerializer().serializeToString(svg),width,height);
   }
-  async function mask(face,input,blac) {
+  async function mask(face,input,blac,features='') {
     const text=document.createElementNS('http://www.w3.org/2000/svg','text');
     text.setAttribute('x','190');text.setAttribute('y','456');
     text.setAttribute('font-size','160');
@@ -116,7 +116,7 @@ const PromilleSheets = (() => {
     text.style.whiteSpace='pre';
     text.textContent=input;
     const [style]=await Promise.all([embed(face),document.fonts.load('160px "'+family(face)+'"',input)]);
-    if (promilleNeedsComposites(family(face))) text.style.fontFeatureSettings='"ccmp" 0';
+    text.style.fontFeatureSettings=[features,promilleNeedsComposites(family(face))?'"ccmp" 0':''].filter(Boolean).join(',') || 'normal';
     const run=new XMLSerializer().serializeToString(text);
     // Find the true ink bounds including marks, swashes and off-baseline strokes.
     const view=document.createElementNS(text.namespaceURI,'svg');

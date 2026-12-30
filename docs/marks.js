@@ -1,4 +1,4 @@
-// Call after loading any one of the seven Promille text faces.
+// Call after loading any Promille text face.
 // A few renderers report the right bounds for a mark but paint it at baseline.
 // Compare actual ink with the reported upper bound, without checking the user agent.
 // No pixel data is retained or sent anywhere.

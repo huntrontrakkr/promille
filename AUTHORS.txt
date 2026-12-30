@@ -1,4 +1,4 @@
-Promille 1.000
+Promille 1.001
 Design and font development by Wade Hunter
 
 Copyright 2026 The Promille Project Authors (https://github.com/huntrontrakkr/promille)
@@ -11,6 +11,10 @@ Arris credit and license are retained.
 Promille Spencerian draws on engraved nineteenth-century Spencerian
 copybook plates. The italic styles draw on Italian writing masters,
 including Ludovico degli Arrighi and Giovan Francesco Cresci.
+
+Promille Court draws on English court hands, including records from
+1429 and 1502. The full set of word endings and modern punctuation
+were drawn for Promille.
 
 The lettering, initials, pen ornaments and ink marks on the specimen
 page are drawn from Promille. The web wordmark uses a subset of

@@ -1,7 +1,12 @@
 /* Promille · finished ink plates and a lightweight texture sampler for custom lettering. */
 (() => {
   'use strict';
-  const extra = ['cheers','tomorrow','salute','nocturne','waltz'];
+  // The order within each texture sheet is the order of its 12-row samples.
+  const charts = new Map([
+    ['transfer', ['midnight','finis']],
+    ['extra-transfer', ['cheers','tomorrow','salute','nocturne','waltz']],
+    ['court-transfer', ['to-hold']]
+  ].flatMap(([name,words])=>words.map((word,index)=>[word,{file:name+'.webp',index}])));
   const papers = ['hard','writing','copy'];
   const supplies = ['normal','flooded','lean','dry','plain'];
   // 33 samples of 128 absorption curves measured from the finished plates.
@@ -24,13 +29,13 @@
 
   // Transfer measured edge densities and grain to a new alpha mask. The original
   // plates use direct renders. Custom text uses this sampled approximation.
-  function transfer(source, chart, word, paper, ink) {
+  function transfer(source, chart, index, paper, ink) {
     const {data:p,width:w,height:h} = source;
     const count = w*h, stride = w+1;
     const density = new Float32Array((h+1)*stride);
     const dist = new Float32Array(count);
     const grade = papers.indexOf(paper);
-    const offset = (word==='finis' ? 12 : Math.max(0,extra.indexOf(word))*12) + 4*grade + (supplies.indexOf(ink)%4);
+    const offset = index*12 + 4*grade + (supplies.indexOf(ink)%4);
     const row = 128*48*offset;
     const inside = i => p[i*4+3]>=128;
     // Distance to the other side of a stroke, and a summed-area table for nib width.
@@ -125,17 +130,17 @@
       const id=++epoch;
       const next={...state,...opts};
       const {word,paper,ink}=next;
-      if (!['midnight','finis',...extra].includes(word) || !papers.includes(paper) || !supplies.includes(ink)) throw new Error('Unknown plate, paper or ink.');
+      if (!charts.has(word) || !papers.includes(paper) || !supplies.includes(ink)) throw new Error('Unknown plate, paper or ink.');
       const key=word+'-'+(ink==='plain' ? 'plain' : paper+'-'+ink);
       if (source) {
-        const name=extra.includes(word)?'extra-transfer.webp':'transfer.webp';
+        const {file:name,index}=charts.get(word);
         if (!textures.has(name)) textures.set(name,image(base+name).catch(e=>{textures.delete(name);throw e;}));
         const chart=await textures.get(name);
         if (id!==epoch) return;
-        apply(transfer(read(source),chart.data,word,paper,ink));
+        apply(transfer(read(source),chart.data,index,paper,ink));
         current=null;
       } else if (key!==current) {
-        const plate=await image(base+key+'.webp');
+        const plate=await image(base+key+'.webp?v=1001');
         if (id!==epoch) return;
         apply(plate);
         current=key;

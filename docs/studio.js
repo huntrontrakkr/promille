@@ -8,19 +8,24 @@
   const press=createPromilleInk(view), wet=PromilleWetInk.attach(paper,{bleed:true});
   const bar=$('drying'), play=$('soak'), field=$('ink-line'), face=$('ink-hand');
   const live=$('ink-moving'), writing=live.querySelector('text');
-  const hands=[...document.querySelectorAll('#hands .hand')].map(el=>el.id);
+  const court=$('court-ink'), joins=$('court-joins'), endings=$('court-endings');
   const proofs={
     midnight:['corsiva',.06],finis:['textura-colophon',.02],cheers:['bold-commercial',0],
-    tomorrow:['executive',.1],salute:['italic',.08],nocturne:['textura-book',.04],waltz:['arris',.14]
+    tomorrow:['executive',.1],salute:['italic',.08],nocturne:['textura-book',.04],waltz:['arris',.14],
+    'to-hold':['court',.06]
   };
+  const proofText=key=>key[0].toUpperCase()+key.slice(1).replaceAll('-',' ');
   const sampleFor=Object.fromEntries(Object.entries(proofs).map(([key,[hand]])=>[hand,key]));
+  const hands=Object.keys(PROMILLE.faces).filter(key=>sampleFor[key]);
   hands.forEach(id=>face.add(new Option(PROMILLE.faces[id].label,id)));
   face.value='corsiva';
   let word='midnight', color='#6a112c', gesture, ticker, pending=0, timer;
   let seen=false, visible=false, stopped=false, staged=false, level=+$('level').value;
   let lastCustom, lastAmount, lastFace;
   let maskQueue=Promise.resolve();
-  const known=new Set([...PROMILLE.alphabet,' ','\u00a0']);
+  function features(style) {
+    return style==='court'?'"dlig" '+Number(joins.checked)+', "ss03" '+Number(endings.checked):'';
+  }
   function notice(text) {
     status.hidden=!text;
     status.textContent=text;
@@ -91,6 +96,7 @@
     for (const el of [play,bar,$('save-paper')]) el.disabled=!on;
   }
   function schedule(auto=false,delay=0) {
+    court.hidden=face.value!=='court';
     if(!seen) return;
     const epoch=++pending;
     clearTimeout(timer);
@@ -117,18 +123,21 @@
       }
       let ok;
       if(custom) {
+        const known=new Set([...(PROMILLE.alphabets?.[style]||PROMILLE.alphabet),' ','\u00a0']);
+        const settings=features(style);
         const fallback=[...new Set([...text].filter(c=>!known.has(c)))];
         $('ink-warning').hidden=!fallback.length;
         $('ink-warning').textContent=fallback.length?'Another font may supply '+fallback.join(' '):'';
-        if(!lastCustom || lastAmount!==blac || lastFace!==style || lastCustom.text!==text) {
+        if(!lastCustom || lastAmount!==blac || lastFace!==style || lastCustom.text!==text || lastCustom.settings!==settings) {
           // Some font loaders cannot decode the same embedded face twice at
           // once. Only rasterize the newest entry after its predecessor ends.
-          const next=maskQueue.then(()=>id===pending?sheet.mask(style,text,blac):null);
+          const next=maskQueue.then(()=>id===pending?sheet.mask(style,text,blac,settings):null);
           maskQueue=next.then(()=>{},()=>{});
           const source=await next;
           if(id!==pending) return;
-          writing.style.fontFeatureSettings=promilleNeedsComposites(sheet.family(style))?'"ccmp" 0':'normal';
-          lastCustom={source,text};
+          const marks=promilleNeedsComposites(sheet.family(style))?'"ccmp" 0':'';
+          writing.style.fontFeatureSettings=[settings,marks].filter(Boolean).join(',')||'normal';
+          lastCustom={source,text,settings};
           lastAmount=blac;lastFace=style;
         }
         ok=await press.fromCanvas(lastCustom.source,options);
@@ -142,8 +151,8 @@
       const message=custom?(ink==='plain'?'Your text at the current slider setting.':'Your text uses the slider and a texture sampled from this hand’s ink proofs.') :
         PROMILLE.faces[hand].label+' at '+value.toFixed(2)+'%. '+
         (ink==='plain'?'The unfiltered outline.':'Rendered with the original ink filter.');
-      $('paper-info').textContent=message;
-      paper.setAttribute('aria-label',(custom?text:word[0].toUpperCase()+word.slice(1))+'. '+message+' Add an ink splash.');
+      $('paper-info').textContent=message+(custom && style==='court'?' Try “Regis” for a join or “deed” for a final loop.':'');
+      paper.setAttribute('aria-label',(custom?text:proofText(word))+'. '+message+' Add an ink splash.');
       if(auto && !motion.matches && visible && !document.hidden) animate();
       else display(1);
     } catch {
@@ -200,8 +209,9 @@
   }
   $('try-hand').onclick=()=>{
     const selected=$('plate').value;
-    field.value=selected[0].toUpperCase()+selected.slice(1);
+    field.value=proofText(selected);
     face.value=proofs[selected][0];
+    if(face.value==='court') joins.checked=endings.checked=true;
     document.querySelector('[data-word="custom"]').click();
   };
   $('plate').onchange=()=>{
@@ -218,6 +228,7 @@
   bar.oninput=()=>{halt();display(+bar.value/100);};
   for (const id of ['stock','supply']) $(id).onchange=()=>schedule(true);
   face.onchange=()=>schedule();
+  court.onchange=()=>schedule();
   field.oninput=()=>schedule(false,190);
   addEventListener('promille:level',event=>{
     level=event.detail.amount;

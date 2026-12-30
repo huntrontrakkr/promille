@@ -88,7 +88,7 @@
     const preview=new Image();
     preview.alt='';
     preview.loading='lazy';
-    preview.src='assets/prints/'+print.id+'.webp';
+    preview.src='assets/prints/'+print.id+'.webp'+(['resolution','supper','charter'].includes(print.id)?'?v=1001':'');
     const paper=document.createElement('div');
     paper.className='print';
     paper.style.background=print.stock;

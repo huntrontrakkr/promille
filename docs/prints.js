@@ -1,4 +1,4 @@
-/* Seven original pieces of stationery. Coordinates are on a 1000 × 625 sheet. */
+/* Eight original pieces of stationery. Coordinates are on a 1000 × 625 sheet. */
 const PROMILLE_PRINTS = (() => {
   const loop = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
   function type(text,x,y,size,fill,tracking=0,italic=false) {
@@ -135,6 +135,52 @@ const PROMILLE_PRINTS = (() => {
         glint(660,538,17,red)+glint(629,538,7,blue)+glint(691,538,7,blue);
     }
   };
+  const charter = {
+    id:'charter',title:'The decree',face:'Court',
+    alt:'The Court of Misrule. Be it decreed. No vow made at midnight shall bind its maker at dawn. A red wax seal hangs from a green ribbon.',
+    color:'#59251d',stock:'#f7e8be',
+    draw:()=>{
+      const body='#31251c',cinnabar='#912f23',gilt='#ac7833',green='#1a5041';
+      const cut='data-feature="dlig ss03"';
+      // The small variations around the edge recur on each imprint of the seal.
+      const wax=loop(144,i=>{
+        const a=i*Math.PI/72, r=133+2.5*Math.sin(9*a)+1.8*Math.cos(15*a)+1.5*Math.cos(26*a)+3.5*Math.sin(4*a);
+        return (i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2);
+      })+'Z';
+      const seal=()=>{
+        const relief=(ink,shine)=>
+          dot(0,0,114,'none',ink,3.4)+dot(0,0,108,'none',ink,1.5)+dot(0,0,86,'none',ink,3.2)+
+          loop(40,i=>'<g transform="rotate('+i*9+')">'+(i%5===0?glint(0,97,8,shine):dot(0,97,2.7,ink))+'</g>')+
+          '<path fill="'+ink+'" d="M-57 -29 Q-42 -13 -32 -22 Q-21 -34 -27 -48 Q-12 -24 0 -59 Q12 -24 27 -48 Q21 -34 32 -22 Q42 -13 57 -29 L45 0 Q0 -12 -45 0Z"/>'+
+          path('M-44 7 Q0 -3 44 7 M-42 14 Q0 5 42 14',ink,3.6)+glint(0,-61,11,shine)+
+          dot(-58,-31,5,ink)+dot(58,-31,5,ink)+dot(27,-48,5,ink)+dot(-27,-48,5,ink)+
+          loop(3,i=>glint((i-1)*29,35+(1-Math.abs(i-1))*10,i===1?20:11,ink));
+        return '<g transform="translate(807 351) rotate(-9)">'+
+          '<path d="'+wax+'" transform="translate(4 9)" fill="#532511" opacity=".24"/>'+
+          '<path d="'+wax+'" transform="translate(0 5)" fill="#62241a"/>'+
+          '<path d="'+wax+'" fill="url(#charterWax)" stroke="#7d2a1d" stroke-width="2.4"/>'+
+          '<g transform="translate(-1 -2)">'+relief('#de6942','#e67c4c')+'</g>'+relief('#7b2319','#702519')+'</g>';
+      };
+      const stream='<path d="M-31 -8H31V576L0 549L-31 576Z" fill="'+green+'"/>'+
+        path('M-24 -8V568 M24 -8V568 M-19 -8V564 M19 -8V564','#c6a35f',1.8)+
+        loop(18,i=>path('M-12 '+(i*31+8)+'l12 -11 12 11 -12 11Z','#ae9757',1.35));
+      const sprig='<g stroke-linecap="round">'+path('M0 0Q48 -3 107 1M0 0Q27 -9 20 -18Q14 -24 11 -18Q8 -14 16 -13M20 -2Q33 16 45 13Q54 10 47 5',cinnabar,1.8)+
+        glint(66,0,8,gilt)+dot(80,0,2.7,cinnabar)+dot(113,1,2.8,gilt)+'</g>';
+      return '<defs><radialGradient id="charterWax" cx=".35" cy=".28" r=".79"><stop offset="0" stop-color="#c3482b"/><stop offset=".77" stop-color="#a73423"/><stop offset="1" stop-color="#8f251a"/></radialGradient></defs>'+
+        box(26,25,948,575,'none',gilt,1.5)+box(33,32,934,561,'none',cinnabar,1.35)+
+        path('M57 50V575 M63 50V575',gilt,1.25)+glint(60,58,12,cinnabar)+glint(60,566,12,cinnabar)+
+        type('COURT OF MISRULE',363,109,29,cinnabar,4.5)+
+        '<g transform="translate(189 99) scale(-.72 .72)">'+sprig+'</g>'+
+        '<g transform="translate(531 99) scale(.72)">'+sprig+'</g>'+
+        hand('court','Be it decreed',82,139,563,151,body,cut)+
+        hand('court','No vow made at midnight',87,320,544,83,body,cut)+
+        hand('court','shall bind its maker at dawn.',87,412,544,80,body,cut)+
+        path('M115 541H204 M515 541H605',gilt,1.8)+glint(105,541,7,cinnabar)+glint(615,541,7,cinnabar)+
+        type('31 · XII · MMXXVI',360,550,24,cinnabar,3.6)+
+        '<g transform="translate(754 0) rotate(-8)">'+stream+'</g>'+
+        '<g transform="translate(863 0) rotate(9)">'+stream+'</g>'+seal();
+    }
+  };
   const vow = {
     id:'resolution',title:'The resolution',face:'Italic Corsiva',
     alt:'A postcard. My only resolution is to write more letters. Yours, until midnight.',
@@ -176,5 +222,5 @@ const PROMILLE_PRINTS = (() => {
         corners(glint(49,54,14,light)+glint(108,72,6,lilac)+dot(75,33,2.5,light)+dot(39,103,3,light));
     }
   };
-  return [toast,ticket,menu,tab,page,vow,last];
+  return [toast,ticket,menu,tab,page,charter,vow,last];
 })();

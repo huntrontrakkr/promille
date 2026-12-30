@@ -2,10 +2,10 @@
 const PromilleOutlines = (() => {
   'use strict';
   const cache = new Map(), f = Math.fround;
-  const faces = ['executive','bold-commercial','italic','corsiva','textura-book','textura-colophon','arris'];
+  const faces = ['executive','bold-commercial','italic','corsiva','textura-book','textura-colophon','arris','court'];
 
   function get(face, part) {
-    const url = 'assets/outlines/' + face + '.' + part + '.bin';
+    const url = 'assets/outlines/' + face + '.' + part + '.bin?v=1001';
     if (!cache.has(url)) {
       cache.set(url, fetch(url).then(async response => {
         if (!response.ok) throw Error('Could not load outline data');
