@@ -686,7 +686,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
-    if(!entries[0].isIntersecting&&playing)pause();
+    if(!entries[entries.length-1].isIntersecting&&playing)pause();
   }).observe(tester);
   const pairs=$('test-pair');
   function offerPairs(row) {
@@ -897,17 +897,33 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     chooseHand(next,e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
     current().tab.focus({preventScroll:true});
   });
+  // A sticky proof has different coordinates when approached from below.
+  // Anchor to the hand selector so both the sample and its tools are visible.
+  function revealHand() {
+    handSwitch.scrollIntoView({block:'start'});
+  }
   chooseHand(active);
+  // WebKit can finish its native fragment scroll after the first frame.
+  if(linked()>=0)window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(linked()===active)revealHand();
+  })),{once:true});
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     const a=e.target.closest('a[href^="#"]');
-    if(a&&handKeys.includes(a.hash.slice(1)))chooseHand(handKeys.indexOf(a.hash.slice(1)));
+    if(!a||!handKeys.includes(a.hash.slice(1)))return;
+    if(a.closest('#recipe'))mode(2);
+    if(a.hash===location.hash){
+      e.preventDefault();
+      current().ensure();
+      revealHand();
+      current().tab.focus({preventScroll:true});
+    }
   });
   window.addEventListener('hashchange',()=>{
     const i=linked();
     if(i<0){if(location.hash==='#tester')current().ensure();return}
     chooseHand(i);
-    current().panel.scrollIntoView({block:'start'});
+    revealHand();
   });
   $('test-edit').onclick=()=>{
     const e=current().proof;
@@ -927,7 +943,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     $('samples').value='joins';setText();
     const field=current().field.getBoundingClientRect();
     if(field.bottom<=$('instrument').getBoundingClientRect().bottom+42)
-      current().panel.scrollIntoView({block:'start'});
+      revealHand();
   };
   $('test-defaults').onclick=()=>{
     const row=current();

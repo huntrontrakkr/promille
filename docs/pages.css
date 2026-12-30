@@ -61,36 +61,38 @@ html:has(#transcript[open]) {overflow:hidden}
 #page-text {font:400 clamp(20px,1.8vw,23px)/1.4 var(--serif);text-wrap:pretty}
 #page-text p {margin-top:.92em}
 #page-text p:last-child {margin-top:.22em}
-@media (max-height:800px) and (min-width:921px) {
-  .page-index {top:143px}
-  #page-picker button {padding-block:12px}
-  #page-picker img {width:min(16%,7svh)}
-  .page-index>p {margin-block:.68em .9em}
-  .page-actions {margin-top:7px}
+@media (min-width:921px) and (max-height:930px) {
+  .page-index {top:125px}
+  .page-index>p {margin-block:.56em .85em}
+  #page-picker button {padding-block:9px}
+  #page-picker img {width:min(15%,6svh)}
+  .page-actions {margin-top:9px}
 }
-@media (max-height:655px) { .page-index {position:static} }
+@media (min-width:921px) and (max-height:740px) {
+  .page-index {position:static}
+}
 @media (max-width:920px) {
   .page-desk {display:block;max-width:755px}
   .page-index {position:static}
   .page-index h2 {font-size:clamp(42px,7vw,60px)}
   .page-index>p {margin-block:.65em 1.1em;text-wrap:pretty}
-  #page-picker {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  #page-picker button {justify-content:center;gap:15px;padding-block:16px}
+  #page-picker {display:grid;grid-template-columns:1fr .91fr 1.08fr 1.32fr;gap:8px}
+  #page-picker button {justify-content:center;gap:9px;padding:14px 0}
   #page-picker button+button {border:0}
-  #page-picker img {width:42px}
-  #page-picker span {font-size:23px}
-  #page-picker small {font-size:14px}
+  #page-picker img {width:36px}
+  #page-picker span {font-size:21px}
+  #page-picker small {font-size:13px}
   .page-actions {margin-block:4px 21px}
   .page-turns {padding-top:1.15em}
 }
 @media (max-width:670px) {
   .page-desk {width:92%;padding-block:45px 34px}
   .page-index {padding-inline:1.5vw}
-  #page-picker {gap:0}
-  #page-picker button {flex-direction:column;gap:11px;padding:15px 0 10px;text-align:center}
+  #page-picker {grid-template-columns:1fr .86fr 1.02fr 1.12fr;gap:0}
+  #page-picker button {flex-direction:column;justify-content:flex-start;gap:10px;padding:15px 0 12px;text-align:center}
   #page-picker img {width:auto;height:67px}
-  #page-picker span {font-size:clamp(18px,5.3vw,24px)}
-  #page-picker small {display:none}
+  #page-picker span {font-size:clamp(15px,4.4vw,23px)}
+  #page-picker small {font-size:clamp(11px,2.9vw,14px);margin-top:.25em;line-height:1.25;text-wrap:balance}
   #page-picker [aria-pressed=true]::after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:currentColor}
   .page-actions {margin-block:5px 16px}
   .page-actions button {font-size:.96rem}

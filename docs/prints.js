@@ -137,7 +137,7 @@ const PROMILLE_PRINTS = (() => {
   };
   const charter = {
     id:'charter',title:'The decree',face:'Court',
-    alt:'The Court of Misrule. Be it decreed. No vow made at midnight shall bind its maker at dawn. A red wax seal hangs from a green ribbon.',
+    alt:'By order of the Court of Misrule. No vow made at midnight shall bind its maker at dawn. A red wax seal hangs from a green ribbon.',
     color:'#59251d',stock:'#f7e8be',
     draw:()=>{
       const body='#31251c',cinnabar='#912f23',gilt='#ac7833',green='#1a5041';
@@ -169,12 +169,14 @@ const PROMILLE_PRINTS = (() => {
       return '<defs><radialGradient id="charterWax" cx=".35" cy=".28" r=".79"><stop offset="0" stop-color="#c3482b"/><stop offset=".77" stop-color="#a73423"/><stop offset="1" stop-color="#8f251a"/></radialGradient></defs>'+
         box(26,25,948,575,'none',gilt,1.5)+box(33,32,934,561,'none',cinnabar,1.35)+
         path('M57 50V575 M63 50V575',gilt,1.25)+glint(60,58,12,cinnabar)+glint(60,566,12,cinnabar)+
-        type('COURT OF MISRULE',363,109,29,cinnabar,4.5)+
-        '<g transform="translate(189 99) scale(-.72 .72)">'+sprig+'</g>'+
-        '<g transform="translate(531 99) scale(.72)">'+sprig+'</g>'+
-        hand('court','Be it decreed',82,139,563,151,body,cut)+
-        hand('court','No vow made at midnight',87,320,544,83,body,cut)+
-        hand('court','shall bind its maker at dawn.',87,412,544,80,body,cut)+
+        type('BY ORDER OF THE',360,94,26,cinnabar,5)+
+        '<g transform="translate(203 85) scale(-.85 .85)">'+sprig+'</g>'+
+        '<g transform="translate(517 85) scale(.85)">'+sprig+'</g>'+
+        hand('court','Court',109,115,510,178,body,cut)+
+        type('OF MISRULE',363,337,28,cinnabar,6)+
+        path('M115 327H225 M498 327H608',gilt,1.45)+glint(112,327,7,cinnabar)+glint(612,327,7,cinnabar)+
+        hand('court','No vow made at midnight',87,363,544,68,body,cut)+
+        hand('court','shall bind its maker at dawn.',87,441,544,65,body,cut)+
         path('M115 541H204 M515 541H605',gilt,1.8)+glint(105,541,7,cinnabar)+glint(615,541,7,cinnabar)+
         type('31 · XII · MMXXVI',360,550,24,cinnabar,3.6)+
         '<g transform="translate(754 0) rotate(-8)">'+stream+'</g>'+
@@ -222,5 +224,5 @@ const PROMILLE_PRINTS = (() => {
         corners(glint(49,54,14,light)+glint(108,72,6,lilac)+dot(75,33,2.5,light)+dot(39,103,3,light));
     }
   };
-  return [toast,ticket,menu,tab,page,charter,vow,last];
+  return [toast,charter,ticket,menu,tab,page,vow,last];
 })();

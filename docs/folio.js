@@ -75,7 +75,7 @@
   }
   new ResizeObserver(shine).observe(surround);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;shine();}).observe(surround);
+    new IntersectionObserver(entries=>{heroVisible=entries[entries.length-1].isIntersecting;shine();}).observe(surround);
   }
   if (hasPen('band')) {
     flourish=PromillePen.mount($('band'),{scene:'band',level});
@@ -84,13 +84,36 @@
   const pages=PromillePages;
   const mod=i=>pages.wrap(i,prints.length);
   const number=n=>String(n).padStart(2,'0');
+  const printStyles={
+    cheers:['bold-commercial','Spencerian'],
+    charter:['court','Court'],
+    ticket:['arris','Arris'],
+    supper:['italic','Italic'],
+    receipt:['executive','Executive'],
+    chronicle:['textura-book','Book'],
+    resolution:['corsiva','Corsiva'],
+    midnight:['textura-colophon','Colophon']
+  };
+  function setPaths(print) {
+    const [key]=printStyles[print.id], family=PROMILLE.faces[key].label;
+    $('print-test').href='#'+key;
+    $('print-ink').dataset.inkFace=key;
+    $('print-letters').dataset.letterFace=key;
+    $('print-download').href='#download-'+key;
+    $('print-test').setAttribute('aria-label','Type tester for '+family);
+    $('print-ink').setAttribute('aria-label','Ink proof in '+family);
+    $('print-letters').setAttribute('aria-label','Letters in '+family);
+    $('print-download').setAttribute('aria-label','Download '+family);
+    document.querySelector('.print-paths').setAttribute('aria-label','Explore '+family);
+  }
   const leaves=prints.map((print,i)=>{
     const preview=new Image();
     preview.alt='';
     preview.loading='lazy';
-    preview.src='assets/prints/'+print.id+'.webp'+(['resolution','supper','charter'].includes(print.id)?'?v=1001':'');
+    preview.src='assets/prints/'+print.id+'.webp'+(print.id==='charter'?'?v=1001b':['resolution','supper'].includes(print.id)?'?v=1001':'');
     const paper=document.createElement('div');
     paper.className='print';
+    paper.dataset.print=print.id;
     paper.style.background=print.stock;
     paper.setAttribute('role','button');
     paper.setAttribute('aria-label',print.alt+' Tap to add ink.');
@@ -103,9 +126,16 @@
     const thumbnail=preview.cloneNode();
     thumbnail.draggable=false;
     thumbnail.style.backgroundColor=print.stock;
-    const label=document.createElement('span');
+    const [key,short]=printStyles[print.id];
+    const label=document.createElement('span'),name=document.createElement('small');
     label.textContent=print.title;
-    tab.append(thumbnail,label);
+    name.textContent=PROMILLE.faces[key].label;
+    const abbreviated=document.createElement('b');
+    abbreviated.textContent=short;
+    label.append(name);
+    tab.append(abbreviated);
+    tab.dataset.print=print.id;
+    tab.prepend(thumbnail,label);
     $('positions').append(tab);
     tab.onclick=()=>choose(i);
     tab.onkeydown=e=>{
@@ -124,7 +154,7 @@
   function splash(e) {
     const leaf=leaves[selected];
     status();
-    leaf.wet ||= PromilleWetInk.attach(leaf.paper,{bleed:true});
+    leaf.wet ||= PromilleWetInk.attach(leaf.paper,{bleed:true,trim:true});
     sheets.drop(leaf.paper,leaf.wet,e,leaf.print.color);
     $('print-clear').disabled=false;
     $('print-status').textContent=leaf.wet.count+(leaf.wet.count===1?' splash':' splashes')+' on '+leaf.print.title.toLowerCase()+'.';
@@ -271,6 +301,7 @@
         history.replaceState(history.state,'',link);
       }
     }
+    setPaths(print);
     $('folio-count').textContent=number(selected+1)+' / '+number(prints.length);
     $('print-title').textContent=print.title;
     $('print-font').textContent=print.face;
@@ -350,8 +381,25 @@
       button.textContent='Save PNG';
     }
   };
-  const requested=new URLSearchParams(location.search).get('print');
-  choose(Math.max(0,prints.findIndex(p=>p.id===requested)));
+  function requestedPrint() {
+    const id=new URLSearchParams(location.search).get('print');
+    return Math.max(0,prints.findIndex(p=>p.id===id));
+  }
+  $('meet-court').addEventListener('click',e=>{
+    if (e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    e.preventDefault();
+    const link=new URL(location.href);
+    link.searchParams.set('print','charter');
+    link.hash='rack';
+    if (link.href!==location.href) history.pushState(history.state,'',link);
+    choose(prints.findIndex(p=>p.id==='charter'));
+    rack.scrollIntoView({block:'center',behavior:'instant'});
+    leaves[selected].paper.focus({preventScroll:true});
+  });
+  addEventListener('popstate',()=>{
+    if (location.hash==='#rack'||location.hash==='#specimens') choose(requestedPrint());
+  });
+  choose(requestedPrint());
   if('IntersectionObserver' in window) {
     new IntersectionObserver(entries=>{
       const entry=entries[entries.length-1];
@@ -369,7 +417,7 @@
     if ($('band').getBoundingClientRect().top<innerHeight+90) flourish?.setLevel(level);
   });
   if (flourish && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e])=>{if(e.isIntersecting)flourish.setLevel(level);},{rootMargin:'80px'}).observe($('band'));
+    new IntersectionObserver(entries=>{if(entries[entries.length-1].isIntersecting)flourish.setLevel(level);},{rootMargin:'80px'}).observe($('band'));
   }
   motion.addEventListener?.('change',()=>choose(selected));
 })();

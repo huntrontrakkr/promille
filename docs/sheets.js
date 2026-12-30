@@ -147,10 +147,25 @@ const PromilleSheets = (() => {
   }
   function drop(surface,wet,e,color) {
     const b=surface.getBoundingClientRect();
-    const pointer=e && e.detail;
-    const x=pointer ? (e.clientX-b.left)/b.width : (.1+Math.random()*.8);
-    const y=pointer ? (e.clientY-b.top)/b.height : (.13+Math.random()*.74);
-    wet.drop(x*surface.clientWidth,y*surface.clientHeight,
+    const pointer=e && (e.detail || e.pointerType || e.clientX || e.clientY);
+    let x=pointer ? (e.clientX-b.left)/b.width : (.1+Math.random()*.8);
+    let y=pointer ? (e.clientY-b.top)/b.height : (.13+Math.random()*.74);
+    // Map a moving sheet back to paper coordinates. Measuring the displacement
+    // from the transformed centre also cancels page zoom and translation.
+    const transform=pointer && getComputedStyle(surface).transform;
+    if (transform && transform!=='none' && window.DOMMatrixReadOnly) {
+      const m=new DOMMatrixReadOnly(transform);
+      const det=m.a*m.d-m.b*m.c;
+      const w=surface.clientWidth,h=surface.clientHeight;
+      if (det && w && h) {
+        const dx=(x-.5)*(Math.abs(m.a)*w+Math.abs(m.c)*h);
+        const dy=(y-.5)*(Math.abs(m.b)*w+Math.abs(m.d)*h);
+        x=.5+(m.d*dx-m.c*dy)/(det*w);
+        y=.5+(m.a*dy-m.b*dx)/(det*h);
+      }
+    }
+    const unit=v=>Math.min(1,Math.max(0,v));
+    wet.drop(unit(x)*surface.clientWidth,unit(y)*surface.clientHeight,
       {color,size:Math.min(174,surface.clientWidth*(.095+Math.random()*.132))});
   }
   return {make,place,paint,render,mask,save,drop,canvas,family};

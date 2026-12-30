@@ -179,13 +179,13 @@
   if('IntersectionObserver' in window) {
     // On a phone the slider and Save can both be visible below the paper.
     // Keep the print current for as long as any studio control is in reach.
-    new IntersectionObserver(([e])=>{
-      visible=e.isIntersecting;
+    new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].isIntersecting;
       if (!visible) settle();
       else if (seen && word==='custom' && level!==lastAmount) schedule();
     }).observe($('studio'));
-    new IntersectionObserver(([e])=>{
-      if (e.isIntersecting && !seen) enter();
+    new IntersectionObserver(entries=>{
+      if (entries[entries.length-1].isIntersecting && !seen) enter();
     },{threshold:.17}).observe(paper);
   } else enter();
   for (const button of document.querySelectorAll('[data-ink]')) {
@@ -207,6 +207,13 @@
       schedule(word!=='custom');
     };
   }
+  $('print-ink').addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey) return;
+    const id=sampleFor[event.currentTarget.dataset.inkFace];
+    if (!id) return;
+    $('plate').value=id;
+    document.querySelector('[data-word="proof"]').click();
+  });
   $('try-hand').onclick=()=>{
     const selected=$('plate').value;
     field.value=proofText(selected);

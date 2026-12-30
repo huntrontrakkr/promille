@@ -908,7 +908,9 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   }).observe(dial);
   showPage(collection);
   if('IntersectionObserver' in window) {
-    new IntersectionObserver(([e])=>enter(e.isIntersecting),{rootMargin:'180px'}).observe($('characters'));
+    // A fragment jump can queue the original and final position together.
+    new IntersectionObserver(entries=>enter(entries[entries.length-1].isIntersecting),
+      {rootMargin:'180px'}).observe($('characters'));
   } else enter(true);
   addEventListener('promille:level',e=>{amount=e.detail.amount;redraw();});
 }

@@ -27,10 +27,10 @@
   <link rel="stylesheet" href="evenlode.css">
   <link rel="stylesheet" href="fonts.css?v=1001">
   <link rel="stylesheet" href="style.css?v=1001a">
-  <link rel="stylesheet" href="studio.css?v=1001">
+  <link rel="stylesheet" href="studio.css?v=1001b">
   <link rel="stylesheet" href="methods.css">
   <link rel="stylesheet" href="viewer.css?v=1001">
-  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="pages.css?v=1001b">
   <link rel="stylesheet" href="tester.css?v=1001a">
   <noscript>
     <style>
@@ -47,22 +47,22 @@
   <script defer src="page-turn.js"></script>
   <script defer src="outlines.js?v=1001"></script>
   <script defer src="viewer-data.js?v=1001"></script>
-  <script defer src="viewer.js?v=1001"></script>
-  <script defer src="tester.js?v=1001a"></script>
-  <script defer src="site.js?v=1001a"></script>
+  <script defer src="viewer.js?v=1001c"></script>
+  <script defer src="tester.js?v=1001c"></script>
+  <script defer src="site.js?v=1001c"></script>
   <script defer src="penmotion.js"></script>
   <script defer src="assets/pen/promille.js"></script>
   <script defer src="assets/pen/cheers.js"></script>
   <script defer src="assets/pen/band.js"></script>
-  <script defer src="wetink.js"></script>
+  <script defer src="wetink.js?v=1001b"></script>
   <script defer src="press.js?v=1001"></script>
-  <script defer src="prints.js?v=1001"></script>
-  <script defer src="positions.js?v=1001"></script>
-  <script defer src="sheets.js?v=1001"></script>
-  <script defer src="folio.js?v=1001"></script>
-  <script defer src="page-data.js?v=1001"></script>
-  <script defer src="pages.js?v=1001"></script>
-  <script defer src="studio.js?v=1001"></script>
+  <script defer src="prints.js?v=1001b"></script>
+  <script defer src="positions.js?v=1001b"></script>
+  <script defer src="sheets.js?v=1001b"></script>
+  <script defer src="folio.js?v=1001c"></script>
+  <script defer src="page-data.js?v=1001b"></script>
+  <script defer src="pages.js?v=1001c"></script>
+  <script defer src="studio.js?v=1001c"></script>
   <script defer src="methods.js"></script>
 </head>
 <body id="top">
@@ -117,7 +117,7 @@
     <section id="specimens" class="folio" aria-labelledby="folio-heading">
       <div class="shell heading">
         <h2 id="folio-heading">A night in ink</h2>
-        <p>Swipe the cards or tap to spill ink. Then read <a href="#letter">the letters</a> and <a href="#parable">the parable</a>.</p>
+        <p>Swipe the cards or tap to spill ink. Meet Promille Court in <a href="?print=charter#rack" id="meet-court">the decree</a> and <a href="#writ">the writ</a>.</p>
       </div>
       <div class="shell folio-desk">
         <div id="print-space"><div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div></div>
@@ -151,6 +151,12 @@
           </button>
         </div>
       </div>
+      <nav class="shell print-paths" aria-label="Explore this hand">
+        <a href="#tester" id="print-test">Type tester</a>
+        <a href="#studio" id="print-ink">Ink proof</a>
+        <a href="#characters" id="print-letters">Letters</a>
+        <a href="#individual" id="print-download">Download</a>
+      </nav>
       <span class="sr" role="status" id="print-status"></span>
     </section>
     <section id="studio" class="ink-studio wine" aria-labelledby="studio-heading">
@@ -228,7 +234,7 @@
       </div>
     </section>
     <section id="pages" aria-labelledby="pages-title">
-      <span class="page-anchor" id="letter"></span><span class="page-anchor" id="reply"></span><span class="page-anchor" id="parable"></span>
+      <span class="page-anchor" id="letter"></span><span class="page-anchor" id="writ"></span><span class="page-anchor" id="reply"></span><span class="page-anchor" id="parable"></span>
       <div class="shell page-desk">
         <div class="page-index">
           <h2 id="pages-title">Word by word</h2>
@@ -238,12 +244,16 @@
               <img src="assets/pages/letter.webp" loading="lazy" width="64" height="94" alt="">
               <span>The letter<small>Executive</small></span>
             </button>
+            <button type="button" data-page="writ" aria-pressed="false">
+              <img src="assets/pages/writ.webp" loading="lazy" width="64" height="102" alt="">
+              <span>The writ<small>Court</small></span>
+            </button>
             <button type="button" data-page="reply" aria-pressed="false">
               <img src="assets/pages/reply.webp?v=1001" loading="lazy" width="64" height="98" alt="">
               <span>The reply<small>Italic Corsiva</small></span>
             </button>
             <button type="button" data-page="parable" aria-pressed="false">
-              <img src="assets/pages/parable.webp?v=2" loading="lazy" width="64" height="100" alt="">
+              <img src="assets/pages/parable.webp?v=1001b" loading="lazy" width="64" height="100" alt="">
               <span>The parable<small>Textura Book, Colophon &amp; Initials</small></span>
             </button>
           </div>
@@ -557,14 +567,14 @@
             <section>
               <h3>Writing styles</h3>
               <ul>
-                <li><span>Executive</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleExecutive.ttf" aria-label="Download Promille Executive TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleExecutive.woff2" aria-label="Download Promille Executive WOFF2">WOFF2</a></li>
-                <li><span>Spencerian</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleSpencerian.ttf" aria-label="Download Promille Spencerian TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleSpencerian.woff2" aria-label="Download Promille Spencerian WOFF2">WOFF2</a></li>
-                <li><span>Italic</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Regular.ttf" aria-label="Download Promille Italic TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Regular.woff2" aria-label="Download Promille Italic WOFF2">WOFF2</a></li>
-                <li><span>Italic Corsiva</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Corsiva.ttf" aria-label="Download Promille Italic Corsiva TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Corsiva.woff2" aria-label="Download Promille Italic Corsiva WOFF2">WOFF2</a></li>
-                <li><span>Textura Book</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaBook.ttf" aria-label="Download Promille Textura Book TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaBook.woff2" aria-label="Download Promille Textura Book WOFF2">WOFF2</a></li>
-                <li><span>Textura Colophon</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaColophon.ttf" aria-label="Download Promille Textura Colophon TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaColophon.woff2" aria-label="Download Promille Textura Colophon WOFF2">WOFF2</a></li>
-                <li><span>Arris</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleArris.ttf" aria-label="Download Promille Arris TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleArris.woff2" aria-label="Download Promille Arris WOFF2">WOFF2</a></li>
-                <li><span>Court</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.ttf" aria-label="Download Promille Court TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.woff2" aria-label="Download Promille Court WOFF2">WOFF2</a></li>
+                <li id="download-executive"><span>Executive</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleExecutive.ttf" aria-label="Download Promille Executive TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleExecutive.woff2" aria-label="Download Promille Executive WOFF2">WOFF2</a></li>
+                <li id="download-bold-commercial"><span>Spencerian</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleSpencerian.ttf" aria-label="Download Promille Spencerian TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleSpencerian.woff2" aria-label="Download Promille Spencerian WOFF2">WOFF2</a></li>
+                <li id="download-italic"><span>Italic</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Regular.ttf" aria-label="Download Promille Italic TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Regular.woff2" aria-label="Download Promille Italic WOFF2">WOFF2</a></li>
+                <li id="download-corsiva"><span>Italic Corsiva</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Corsiva.ttf" aria-label="Download Promille Italic Corsiva TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleItalic-Corsiva.woff2" aria-label="Download Promille Italic Corsiva WOFF2">WOFF2</a></li>
+                <li id="download-textura-book"><span>Textura Book</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaBook.ttf" aria-label="Download Promille Textura Book TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaBook.woff2" aria-label="Download Promille Textura Book WOFF2">WOFF2</a></li>
+                <li id="download-textura-colophon"><span>Textura Colophon</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaColophon.ttf" aria-label="Download Promille Textura Colophon TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleTexturaColophon.woff2" aria-label="Download Promille Textura Colophon WOFF2">WOFF2</a></li>
+                <li id="download-arris"><span>Arris</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleArris.ttf" aria-label="Download Promille Arris TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleArris.woff2" aria-label="Download Promille Arris WOFF2">WOFF2</a></li>
+                <li id="download-court"><span>Court</span><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.ttf" aria-label="Download Promille Court TTF">TTF</a><a href="https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.woff2" aria-label="Download Promille Court WOFF2">WOFF2</a></li>
               </ul>
             </section>
             <section>

@@ -7,10 +7,11 @@
   const caption=$('word-label'), buttons=[...$('page-picker').children];
   const ids=buttons.map(b=>b.dataset.page), turn=PromillePages;
   const store=new Map();
-  const quote=['The letter','The reply','The parable'];
-  const hands=['Executive','Italic Corsiva','Textura Book, Colophon & Initials'];
+  const quote=buttons.map(b=>b.querySelector('span').firstChild.textContent.trim());
+  const hands=buttons.map(b=>b.querySelector('small').textContent.trim());
   const sheets=PromilleSheets;
-  const colors=['#19375d','#17483e','#2a1e16'];
+  const papers={letter:'#fffae9',writ:'#f8efda',reply:'#e3ebde',parable:'#f2e7ce'};
+  const colors={letter:'#19375d',writ:'#2b211d',reply:'#17483e',parable:'#2a1e16'};
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
   const star=(x,y,r,c)=>`<path fill="${c}" transform="translate(${x} ${y}) scale(${r/12})" d="M0-12Q1.3-1.6 9 0Q1.3 1.6 0 12Q-1.3 1.6-9 0Q-1.3-1.6 0-12"/>`;
   const type=(s,x,y,size,tracking,fill,italic=false)=>`<text font-family="Evenlode Reading" font-size="${size}" letter-spacing="${tracking}" font-style="${italic?'italic':'normal'}" text-anchor="middle" fill="${fill}" x="${x}" y="${y}" style="font-variation-settings:'opsz' 22">${s}</text>`;
@@ -83,21 +84,125 @@
       const data=index===null?'':` data-word-index="${index}" data-blac="${list[index].level}"`;
       return `<g data-glyph="${tag}"${data}>${glyph(tag,x,y,s,blue)}</g>`;
     }).join('');
-    // Fill the rest of each verse with two actual Textura Book characters.
-    function line(tag,x,y,blue) {
-      const scale=sz/1000, [l,,r]=special[tag].box;
-      const span=(r-l)*scale, width=right-x;
-      const count=Math.max(2,Math.ceil(width/(span*(blue ? .68 : .85))));
-      const step=(width-span)/(count-1);
-      return `<g data-glyph="${tag}">${repeat(count,i=>glyph(tag,x-l*scale+i*step,y,scale,blue))}</g>`;
+    // Set an em dash and a tilde in alternating strokes from Textura Book.
+    // Their outlines use the exact BLAC of the word finishing this verse.
+    function line(tag,row,x,y,colour) {
+      const {after,level,ink,sets}=special[tag][row];
+      const [scale,strokes]=sets[box.w];
+      const paths=strokes.map(([i,dx,dy])=>
+        `<path transform="translate(${dx} ${dy}) scale(${scale})" fill="${rubrics[colour]}" d="${ink[i]}"/>`
+      ).join('');
+      return `<g data-glyph="${tag}" data-after="${after}" data-blac="${level}" transform="translate(${x} ${y}) scale(${sz/1000} ${-sz/1000})">${paths}</g>`;
     }
     return `<path d="${ruling}" stroke="#9c592d" stroke-width=".94" opacity=".24"/>`+
-      initials+fillers.map(([x,y])=>line('dash',x,y,1)+line('wave',x,y-sz*.066,0)).join('');
+      initials+fillers.map(([x,y],i)=>line('dash',i,x,y,1)+line('wave',i,x,y,0)).join('');
   }
+  // A mock chancery writ. Two pans hold a hat and a glass, and a folded
+  // foot of parchment carries a pendant seal. All contours are original.
+  function writ(box,crease) {
+    const {w,h}=box, k=w/1000, H=h/k;
+    const ink='#593425', gold='#a66d29', red='#942d2d', pale='#fff2cf';
+    const mirror=s=>s+'<g transform="translate(1000) scale(-1 1)">'+s+'</g>';
+    const petals=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/12})" fill="${gold}">
+      ${repeat(6,i=>`<path transform="rotate(${60*i})" d="M0-1.8C-10-9 3-18 4-9Q5-5 0-1.8Z"/>`)}
+      <circle r="4.2" fill="${pale}"/><circle r="2.6" fill="${red}"/></g>`;
+    // A swelling quill line with a fine crossing stroke.
+    const swash=`<path d="M0 0C65 4 119-11 151-24S204-27 199-16C193 1 151 11 140 0C126-12 148-29 170-26C219-20 219 19 246 11C261 7 258-11 246-10Q239-10 235-5" fill="none" stroke="${red}" stroke-width="1.6"/>
+      <path d="M0 0C65 3 112-8 151-24Q89 7 0 0M170-26C217-23 221 20 246 11C220 25 209-17 170-26" fill="${red}"/>
+      <path d="M-7 5Q74 11 126-6C168-19 196-28 220-21C250-13 247 20 271 15C291 10 291-17 278-18Q269-19 268-10M22-4Q78-3 113-14M104 6Q155-5 175 7C197 21 176 38 160 26Q151 20 157 13" stroke="${gold}" fill="none" stroke-width="1.25"/>
+      <path d="M220-21Q236-25 244-38Q240-20 220-21M181 8Q196 6 207 15Q195 18 181 8M137 0Q123-2 116-17Q130-15 137 0" fill="${gold}"/>
+      <circle cx="278" cy="-18" r="3.8" fill="${gold}"/>`;
+    const side=`<g transform="translate(83 107)">${swash}</g>
+      <path d="M88 117Q164 126 201 110M66 107h8M342 129q17 5 28-6" fill="none" stroke="${gold}" stroke-width="1.3"/>
+      ${star(84,107,7,red)}${petals(359,117,7)}`;
+    const pan=(x,y,object)=>`<g transform="translate(${x} ${y})">
+      <g fill="none" stroke="${ink}" stroke-width="1.55">
+        <circle r="4" fill="${pale}"/><path d="M0 4L-39 69M0 4L39 69M0 4L-3 61" />
+      </g>${object}
+      <path d="M-41 68Q1 73 41 68Q0 99-41 68Z" fill="${gold}" stroke="${ink}" stroke-width="1.75"/>
+      <path d="M-32 72Q0 79 32 72M-27 75Q0 84 22 76" fill="none" stroke="${pale}" stroke-width="1.55"/>
+      ${repeat(7,i=>`<path d="M${-18+i*6} 73l-5 ${~~(7-1.35*Math.abs(i-3))}" stroke="${ink}" stroke-width=".9"/>`)}
+    </g>`;
+    const crown=`<g transform="translate(0 62) rotate(-9)">
+      <path fill="${ink}" d="M-16-23Q-1-28 17-23L15-1Q30-6 28-1C27 7-28 8-29 0Q-29-5-15-3Z"/>
+      <path fill="${red}" d="M-15-9Q0-5 15-9V-3Q0 2-15-3Z"/>
+      <path d="M-14-22Q-1-18 15-22M-11-18L-10-10M-26 0Q0 6 24-1M-15-4Q-2 2 14-4" stroke="${pale}" fill="none" stroke-width="1.1"/>
+    </g>`;
+    const cup=`<path d="M-14 32Q-14 48 0 49Q14 48 14 32ZM0 49V62L-11 66H11L0 62" fill="${pale}" stroke="${ink}" stroke-width="1.8"/>
+      <path d="M-12 36H12Q1 60-12 36" fill="${red}"/><path d="M-14 32Q1 26 14 32M-8 34l5 11" fill="none" stroke="${gold}" stroke-width="1.45"/>`;
+    const scales=`<g transform="translate(0 7)">
+      <g fill="none" stroke="${ink}" stroke-width="1.9" stroke-linejoin="round">
+        <path d="M493 127L497 56H503L507 127L522 138H478Z" fill="${gold}"/>
+        <path d="M499 61L497 126M499 129L489 135" stroke="${pale}" stroke-width="2.6"/>
+        <path d="M482 135H518M476 139H524M469 143H531M489 127H511M492 123H508"/>
+        <path d="M500 17Q493 31 500 36Q507 31 500 17ZM500 34V47" fill="${gold}"/>
+        <path d="M412 49Q431 39 461 48Q488 55 500 39Q512 57 544 55Q574 51 588 63L588 67Q573 58 546 61Q516 66 500 54Q486 63 458 54Q432 44 412 53Z" fill="${gold}"/>
+        <circle cx="500" cy="50" r="7" fill="${pale}"/><circle cx="500" cy="50" r="2.8" fill="${red}"/>
+      </g>
+      ${pan(412,52,crown)}${pan(588,66,cup)}
+      ${star(455,79,6,gold)}${star(545,90,6,gold)}
+    </g>`;
+    const edges=`<g stroke="${gold}" fill="none">
+      <path d="M84 34H43V${H-200}M43 74Q82 62 73 33M53 85V${H-220}" stroke-width="1.15" opacity=".68"/>
+      <path d="M43 79V110M43 44Q57 50 54 64M44 48Q62 46 73 33" stroke-width="2"/>
+      <path d="M41 ${H-213}l-5-8 7-14 7 14-6 8Z" fill="${gold}"/></g>
+      ${petals(43,34,9)}${star(54,66,6,red)}`;
+    const heading=`<g stroke-linecap="round" stroke-linejoin="round">
+      ${mirror(edges+side)}
+      ${scales}
+      ${type('HOTEL ASTOR',191,64,21,3.2,ink)}
+      ${type('31 DECEMBER',809,64,21,3.2,ink)}
+      ${mirror(`<path d="M78 289H473M135 294H439" stroke="${gold}" fill="none" stroke-width="1.25"/>
+          <path d="M98 226l-10-9 10-10 10 10Z" fill="${gold}"/>${star(98,217,6,pale)}${star(466,289,6,red)}`)}
+      ${petals(500,289,10)}</g>`;
+    const rim=repeat(72,i=>{
+      const a=2*Math.PI*i/72, r=86+2*Math.sin(7*a)+2.3*Math.cos(3*a)+1.45*Math.sin(11*a)+1.8*Math.cos(16*a);
+      return (i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2);
+    })+'Z';
+    const stamp=`<g transform="translate(500 -108) rotate(-8)">
+      <defs><linearGradient id="seal-red" x1="0" y1="0" x2=".56" y2="1">
+        <stop stop-color="#d45938"/><stop offset=".18" stop-color="#a8241d"/><stop offset=".52" stop-color="#861411"/>
+        <stop offset=".86" stop-color="#a62114"/><stop offset="1" stop-color="#631210"/></linearGradient>
+        <radialGradient id="seal-intaglio" cx=".62" cy=".67" r=".71">
+          <stop stop-color="#c5321c"/><stop offset=".77" stop-color="#a62213"/><stop offset=".98" stop-color="#721417"/></radialGradient></defs>
+      <path d="${rim}" transform="translate(4 6)" fill="#553016" opacity=".16"/>
+      <path d="${rim}" transform="translate(1 2.5)" fill="#591111"/>
+      <path d="${rim}" fill="url(#seal-red)" stroke="#751115" stroke-width="1.3"/>
+      <circle r="72.5" fill="url(#seal-intaglio)" stroke="#d45133" stroke-width="3"/>
+      <circle r="69.5" fill="none" stroke="#650d0e" stroke-width="2.5"/>
+      ${repeat(44,i=>`<g transform="rotate(${i*(360/44)}) translate(0 61)"><circle r="3.55" fill="#730d0d"/><circle cy="-.65" r="2.4" fill="#d35032"/></g>`)}
+      <circle r="53" fill="none" stroke="#e25b39" stroke-width="1.8"/>
+      <circle r="50.5" fill="none" stroke="#73100e" stroke-width="2.3"/>
+      <g stroke-linejoin="round">
+        <path d="M-26-23Q0-31 26-23L23 12C50 6 48 20 20 24Q-14 29-33 20Q-59 5-23 12Z" fill="#c23b26" stroke="#701011" stroke-width="3.8"/>
+        <path d="M-26-23Q1-17 26-23M-23 4Q0 10 23 4M-23 12Q0 19 23 12M-39 14Q-10 28 37 15" stroke="#7c1311" fill="none" stroke-width="2.6"/>
+        <path d="M-24-23Q-3-30 25-24M-21-17L-19 2M-23 6Q-1 12 23 6M-24 15Q0 21 23 15M-36 18Q-14 29 29 22" stroke="#f4774b" fill="none" stroke-width="2.3"/>
+        ${star(0,-37,6,'#ec7045')}${star(-15,-35,3,'#ec7045')}${star(15,-35,3,'#ec7045')}
+        <path d="M-14 33Q5 39 14 33M-15 34Q2 43 14 34" stroke="#791213" fill="none" stroke-width="1.9"/>
+      </g></g>`;
+    const tag=`<path stroke="${ink}" d="M377-220H424" stroke-width="3"/>
+      <path d="M387-219Q451-161 484-150L458-130Q414-157 387-219Z" fill="#a62c28" stroke="#601e1a" stroke-width="2"/>
+      <path d="M391-216Q430-169 469-145M395-210Q421-168 463-142" fill="none" stroke="#e9b45d" stroke-width="2.4"/>`;
+    const foot=`<g transform="translate(0 ${H})">
+      <path d="M0-155H1000V0H0Z" fill="#b88a4c" opacity=".065"/>
+      <path d="M0-155H1000" stroke="#87522f" opacity=".24" stroke-width="1.7"/>
+      <path d="M0-153H1000" stroke="#fff" opacity=".64" stroke-width="2.4"/>
+      ${mirror(tag)}
+      ${mirror(`<g transform="translate(65 -180) scale(1.045 .94)">${swash}</g>
+        <path d="M88-98H356M126-92H318" fill="none" stroke="${gold}" stroke-width="1.25"/>
+        ${petals(369,-97,7)}${star(71,-97,10,red)}`)}
+      ${type('Given under seal',217,-115,30,.5,ink,true)}
+      ${type('No. 712',783,-115,30,.5,ink,true)}
+      ${stamp}
+    </g>`;
+    return crease(h*.345,-.3)+crease(h*.67,.21)+
+      `<g transform="scale(${k})">${heading}${foot}</g>`;
+  }
+
   function stationery(j,box,special,list) {
-    const {w,h}=box, letter=j===0;
-    const texture=j===2?'#f2e7ce':letter?'#fffae9':'#e3ebde';
-    const tint=j===2?'#ad702f':letter?'#b78047':'#4d7862';
+    const {w,h}=box, id=ids[j], letter=id==='letter';
+    const texture=papers[id];
+    const tint={letter:'#b78047',writ:'#986230',reply:'#4d7862',parable:'#ad702f'}[id];
     const light=`<linearGradient id="leaf-wash" x2=".93" y2=".23">
       <stop stop-color="${tint}" stop-opacity=".16"/><stop offset=".04" stop-color="${tint}" stop-opacity=".04"/>
       <stop offset=".59" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="${tint}" stop-opacity=".08"/></linearGradient>`;
@@ -112,8 +217,8 @@
     return `<defs>${light}${fold}</defs>
       <rect width="100%" height="100%" fill="${texture}"/>
       <rect width="100%" height="100%" fill="url(#leaf-wash)"/>
-      <g fill="${tint}">${repeat(j===2?230:70,()=>`<ellipse opacity="${(.05+noise()*.19).toFixed(2)}" cx="${Math.round(noise()*w)}" cy="${Math.round(noise()*h)}" rx="${(.3+noise()*1.8).toFixed(1)}" ry="${(.2+noise()).toFixed(1)}"/>`)}</g>
-      ${j===2?illumination(box,special,list):crease(h*.335,-.38)+crease(h*.675,.21)+`<g transform="scale(${w/1000})">${letter?hotel():hat()}</g>`}`;
+      <g fill="${tint}">${repeat(id==='parable'||id==='writ'?230:70,()=>`<ellipse opacity="${(.05+noise()*.19).toFixed(2)}" cx="${Math.round(noise()*w)}" cy="${Math.round(noise()*h)}" rx="${(.3+noise()*1.8).toFixed(1)}" ry="${(.2+noise()).toFixed(1)}"/>`)}</g>
+      ${id==='parable'?illumination(box,special,list):id==='writ'?writ(box,crease):crease(h*.335,-.38)+crease(h*.675,.21)+`<g transform="scale(${w/1000})">${letter?hotel():hat()}</g>`}`;
   }
   function story(j) {
     const data=PROMILLE_LEAVES[ids[j]];
@@ -129,10 +234,11 @@
     svg.setAttribute('viewBox',`0 0 ${box.w} ${box.h}`);
     svg.innerHTML=stationery(j,box,print.special,list);
     box.xy.forEach(([x,y,,,,,size=box.sz],i)=>{
-      const scale=size/(j===0?1500:1000);
+      const scale=size/(ids[j]==='letter'?1500:1000);
       const {face,level}=list[i];
       const path=document.createElementNS(svg.namespaceURI,'path');
-      const color=face==='initials-colour'?rubrics[1]:colors[j];
+      const color=face==='initials-colour'?rubrics[1]:
+        face==='court' && i<3?'#8b2024':colors[ids[j]];
       path.setAttribute('transform',`translate(${x} ${y}) scale(${scale} ${-scale})`);
       path.setAttribute('fill',color);
       path.setAttribute('d',paths[i]);
@@ -144,7 +250,7 @@
   }
   function ink(id) {
     if (store.has(id)) return store.get(id);
-    const src='assets/pages/'+id+'.json'+(id==='reply'?'?v=1001':id==='parable'?'?v=2':'');
+    const src='assets/pages/'+id+'.json'+(id==='reply'?'?v=1001':id==='parable'?'?v=1001b':'');
     const request=fetch(src).then(response=>{
       if(!response.ok) throw Error('Unavailable print');
       return response.json();
@@ -222,7 +328,7 @@
     measured=measure();
     const box=dims();
     leaf.style.aspectRatio=box.w+' / '+box.h;
-    leaf.style.backgroundColor=['#fffae9','#e3ebde','#f2e7ce'][current];
+    leaf.style.backgroundColor=papers[ids[current]];
   }
   function updateSave() {
     $('save-page').textContent=saving?'Saving…':'Save PNG';
@@ -235,7 +341,7 @@
     words.replaceChildren();
     words.hidden=true;
     words.tabIndex=-1;
-    words.setAttribute('aria-label',j===2?'The book of the hat, word by word':quote[j]+' word by word');
+    words.setAttribute('aria-label',id==='parable'?'The book of the hat, word by word':quote[j]+' word by word');
     updateSave();
     art.replaceChildren();
     msg.textContent='Opening '+quote[j].toLowerCase()+'…';
@@ -328,7 +434,7 @@
   $('read-page').onclick=()=>{
     const text=$('page-text'), story=sample.data.copy.map(([,p])=>p);
     $('transcript-title').textContent=quote[current];
-    if(current===2)story.splice(0,2,story.slice(0,2).join(' '));
+    if(ids[current]==='parable')story.splice(0,2,story.slice(0,2).join(' '));
     text.replaceChildren(...story.map(s=>{
       const p=document.createElement('p');p.textContent=s;return p;
     }));
@@ -343,7 +449,7 @@
     status.textContent='Preparing '+quote[j].toLowerCase()+'.';
     try {
       const svg=drawing(j,box,list,await ink(id));
-      const surface=await sheets.render(svg,j===2?[]:['Roman','Italic'],2000,2*box.h);
+      const surface=await sheets.render(svg,id==='parable'?[]:['Roman','Italic'],2000,2*box.h);
       await sheets.save(surface,id);
       status.textContent='Saved '+quote[j].toLowerCase()+'.';
     } catch {
@@ -365,8 +471,8 @@
   near=fromHash()>=0||location.hash==='#pages'||!('IntersectionObserver' in window);
   select(current);
   if (!near) {
-    const observe=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting)return;
+    const observe=new IntersectionObserver(entries=>{
+      if(!entries[entries.length-1].isIntersecting)return;
       near=true;
       observe.disconnect();
       present();

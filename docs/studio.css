@@ -57,7 +57,10 @@ footer div {flex-wrap:wrap;justify-content:center}
 .print:not([data-at="0"],.leaving) .promille-wet-ink {visibility:hidden}
 .print > svg, .print > img {display:block;width:100%;height:100%;inset:0;position:absolute;pointer-events:none}
 .print .drawn {position:absolute;width:68%;height:54.4%;top:24.4%;left:16%;pointer-events:none}
-.print svg {font-synthesis:none;overflow:visible}
+/* Clip printer's bleed at the trim. The separate ink canvas can still throw droplets. */
+.print > svg {font-synthesis:none;overflow:hidden;clip-path:inset(0);-webkit-text-size-adjust:none;text-size-adjust:none}
+.print > img {object-fit:fill}
+.print > svg text {-webkit-text-size-adjust:none;text-size-adjust:none}
 .print svg text {font-kerning:normal}
 .print [data-face] {font-variation-settings:"BLAC" var(--level);white-space:pre}
 #positions {display:grid;container-type:inline-size;grid-template-rows:repeat(8,1fr);align-self:stretch;color:var(--wine);border-block:1px solid #74423354}
@@ -66,6 +69,13 @@ footer div {flex-wrap:wrap;justify-content:center}
 #positions img {width:25%;aspect-ratio:8/5;box-shadow:0 1px 3px #4522103b;outline:2px solid transparent;outline-offset:2px;transition:transform .2s}
 #positions button[aria-pressed=true] img {outline-color:currentColor}
 #positions button[aria-pressed=true] span {font-style:italic}
+#positions button span {font-size:clamp(18px,7.7cqw,24px);line-height:1.1}
+#positions small {display:block;margin-top:.1rem;letter-spacing:0;color:#6a4636;font:400 .875rem/1.14 var(--sans)}
+#positions b {display:none}
+.print-paths {border-top:1px solid #74423342;padding-top:.25rem;margin-top:1rem;display:flex;justify-content:flex-end;align-items:center;gap:clamp(24px,3.15vw,50px);color:var(--wine);font:400 clamp(17px,1.4vw,21px)/1.14 var(--serif)}
+.print-paths a {min-height:44px;display:inline-flex;align-items:center;text-decoration-thickness:1px}
+.font-groups li:target {background-color:#f9d98524;outline:5px solid #f9d98524}
+#meet-court {white-space:nowrap}
 #positions button:not([aria-pressed=true]):hover img {transform:translateX(-4%) rotate(-2deg) scale(1.05)}
 #positions button:focus-visible {outline-offset:0}
 .folio-tools {display:flex;align-items:center;gap:clamp(20px,2.8vw,45px);margin-top:clamp(34px,3vw,50px);color:var(--wine)}
@@ -188,7 +198,10 @@ html:has(#enlargement[open]) {overflow:hidden}
 @media(max-width:900px) {
   .folio-desk {grid-template-columns:minmax(0,1fr);gap:clamp(26px,5vw,44px)}
   #positions {grid-template-rows:auto;grid-template-columns:repeat(8,1fr);gap:1.4vw;border:none}
-  #positions button {min-width:0}
+  #positions button {min-width:0;flex-direction:column;justify-content:start;gap:7px;padding-bottom:3px;text-align:center}
+  #positions button b {display:block;font:400 clamp(.875rem,1.95vw,1.075rem)/1.17 var(--serif);letter-spacing:-.016em}
+  #positions button[aria-pressed=true] b {font-style:italic}
+  .print-paths {justify-content:space-between;gap:8px;margin-top:.65rem;font-size:clamp(1rem,3.3vw,1.15rem)}
   #positions button+button {border:none}
   #positions button span {display:none}
   #positions img {width:100%;outline-offset:2px}
@@ -209,8 +222,20 @@ html:has(#enlargement[open]) {overflow:hidden}
   #positions img {outline-offset:1px}
   .plate-caption h3 {font-size:clamp(22px,6.6vw,29px)}
 }
-@media(max-width:465px) {
-  #positions {grid-template-columns:repeat(4,1fr);row-gap:10px}
+@media(max-width:750px) {
+  #positions {grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}
+  #positions button b {font-size:clamp(.875rem,3.9vw,1.1rem)}
+  #positions button img {max-width:108px}
+  .folio-desk {gap:22px}
+}
+@media(max-width:354px) {
+  #positions {column-gap:4px}
+  #positions button b {letter-spacing:-.03em;font-size:.85rem}
+  .print-paths {font-size:.935rem;gap:3px}
+}
+@media(min-width:901px) and (max-width:1079px) {
+  #positions button {gap:10px}
+  #positions button span {font-size:17px}
 }
 @media(max-width:374px) {
   #folio-count {font-size:.8rem}

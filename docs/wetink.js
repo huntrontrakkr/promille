@@ -164,17 +164,24 @@
     }
   }
 
-  function place(ctx, mark, w, h, age) {
+  function place(ctx, mark, w, h, age, airborne = false) {
     const p = profiles[mark.variant];
     const s = mark.size;
     ctx.save();
+    // On a specimen the paper catches the stain. Droplets in flight may
+    // cross the trim, but the settled drawing and the PNG share one frame.
+    if (mark.trim && !airborne) {
+      ctx.beginPath();
+      ctx.rect(0,0,w,h);
+      ctx.clip();
+    }
     ctx.translate(mark.x * w, mark.y * h);
     ctx.scale(w/mark.width, w/mark.width);
     ctx.rotate(mark.rotate);
     ctx.globalAlpha = mark.opacity;
-    ctx.drawImage(mark.stamp,-p.anchor[0]*s,-p.anchor[1]*s,s*p.width/p.span,s*p.height/p.span);
+    if (!airborne) ctx.drawImage(mark.stamp,-p.anchor[0]*s,-p.anchor[1]*s,s*p.width/p.span,s*p.height/p.span);
     ctx.fillStyle = mark.color;
-    if (age < 300) {
+    if (age < 300 && (!mark.trim || airborne)) {
       for (const [x,y,r,t] of p.caps)
         toss(ctx, mark, age, x,y,r,158+t*118,1,1,false);
     }
@@ -183,10 +190,12 @@
         const d = Math.sqrt(x*x+y*y);
         if (d < .19) continue;
         const land = 168 + 280*d + 18 * Math.min(1,r*80);
+        if (mark.trim && airborne!==(age<land)) continue;
         toss(ctx,mark,age,x*1.53,y*1.53,r*1.68,land,Math.sqrt(ratio),alpha,true);
       }
     }
     ctx.restore();
+    if (mark.trim && !airborne && age < 720) place(ctx,mark,w,h,age,true);
   }
 
   function attach(paper, options = {}) {
@@ -272,7 +281,7 @@
       const ink = pigment(style.color ?? options.color);
       const variant = Math.abs(Math.trunc(number(style.variant,next++))) % profiles.length;
       const record = {
-        variant, x:x/w, y:y/h, width:w, ink, color:'rgb('+ink[0]+','+ink[1]+','+ink[2]+')',
+        variant, x:x/w, y:y/h, width:w, trim:options.trim===true, ink, color:'rgb('+ink[0]+','+ink[1]+','+ink[2]+')',
         size:Math.max(5,Math.min(1400,number(style.size,number(options.size,146)))),
         rotate:number(style.angle,Math.random()*360)*Math.PI/180,
         spray:(style.spray ?? options.spray) !== false,

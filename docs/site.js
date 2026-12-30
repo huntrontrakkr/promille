@@ -40,7 +40,7 @@
   const watch = (el, callback, rootMargin = '100px 0px') => {
     if (!('IntersectionObserver' in window)) return callback();
     const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
+      if (entries[entries.length-1].isIntersecting) {
         observer.disconnect();
         callback();
       }
@@ -107,7 +107,11 @@
 
   // The release notes link directly to the per-font files.
   function revealDownloads() {
-    if (location.hash==='#individual') $('individual').open=true;
+    const row=document.getElementById(location.hash.slice(1));
+    if (row && $('individual').contains(row)) {
+      $('individual').open=true;
+      if (row.id!=='individual') requestAnimationFrame(()=>row.scrollIntoView({block:'center'}));
+    }
   }
   revealDownloads();
   window.addEventListener('hashchange',revealDownloads);
