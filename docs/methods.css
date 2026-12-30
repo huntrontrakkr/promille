@@ -1,5 +1,11 @@
 /* The fold below the note */
-.filter-link {display:block; width:fit-content; color:var(--gold); font:1rem/1.4 var(--sans); margin-top:.75em}
+.filter-links {display:flex;align-items:center;flex-wrap:wrap;gap:0 1.2em;margin-top:.34em}
+.filter-link {display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:1rem/1.4 var(--sans)}
+.kit-try {display:flex;align-items:center;gap:.6em .95em;flex-wrap:wrap;margin-top:1em}
+#methods #try-filter {background:var(--wine);color:var(--light);font-family:var(--sans)}
+#methods #try-filter:hover {background:var(--claret)}
+#engine-size {color:var(--faint);font:.89rem/1.3 var(--sans)}
+.kit-files p {font-size:.93em;margin-bottom:.8em}
 #methods {
   --blue:#223763;
   --claret:#821b34;
@@ -162,4 +168,47 @@
 }
 @media (forced-colors:active) {
   .method-switch button[aria-pressed=true] {outline:2px solid Highlight}
+}
+
+/* Channel counts in the published ink predictor. */
+.ink-model {margin:1.3em 0;padding:1em 0;border-block:1px solid var(--line);color:var(--wine)}
+.model-heading {display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.model-heading span:first-child {font:italic clamp(23px,2vw,30px)/1 var(--serif)}
+.model-heading span:last-child {font:400 clamp(.86rem,1.14vw,1rem)/1.22 var(--sans);font-variant-numeric:tabular-nums}
+.ink-model svg {width:min(100%,440px);margin:.88em auto .55em;display:block;overflow:visible}
+.ink-model svg text {text-anchor:middle;fill:var(--wine);font:500 15px var(--sans);letter-spacing:0}
+.ink-model svg .cross {fill:#81401b;font:italic 18px var(--serif)}
+.ink-model .connections {stroke:#632139;stroke-width:1.6;fill:none}
+.ink-model .skip-edge {stroke:#a26728;stroke-width:1.3;stroke-dasharray:4 3}
+.ink-model .layer rect {fill:var(--wine)}
+.ink-model .layer text {fill:#fff4df;font-variant-numeric:tabular-nums}
+.ink-model figcaption {font:italic clamp(16px,1.21vw,19px)/1.3 var(--serif);text-align:center;color:var(--faint);text-wrap:balance}
+@media(min-width:821px){#ink-filter {align-items:start}.ink-lessons {margin-top:.6em}}
+
+/* The same trained models, available separately from the lettering. */
+.filter-kit {
+  border-top:1px solid var(--line);padding:clamp(30px,4vw,62px) 0 1em;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  column-gap:var(--column-gap);row-gap:1em
+}
+#methods .filter-kit h3 {margin-top:0}
+.filter-kit p {max-width:38em}
+.kit-guide,.kit-files div,.get-filter {font:400 1rem/1.4 var(--sans)}
+.kit-guide,.get-filter a {display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.2em}
+.kit-guide {margin-top:.5em}
+.kit-files {align-self:center}
+.kit-files > a,.kit-files div {display:flex;justify-content:space-between;align-items:center;gap:.4em;flex-wrap:wrap}
+.kit-files > a {border-bottom:1px solid var(--line);min-height:58px;padding:.5em 0;text-decoration:none}
+.kit-files > a:first-of-type {border-top:1px solid var(--line)}
+.kit-files > a:hover span,.kit-files > a:focus-visible span {text-decoration:underline}
+.kit-files small {color:var(--faint);font:.85rem/1.3 var(--sans);white-space:nowrap}
+.kit-files div {margin-top:.48em;font-size:.9rem}
+.kit-files div a {min-height:44px;display:flex;align-items:center}
+.downloads .get-filter {margin:0 auto 1.1rem;color:var(--gold)}
+@media(max-width:860px) {
+  .filter-kit {grid-template-columns:1fr}
+  .kit-files > a {font-size:clamp(17px,5vw,21px)}
+}
+@media(max-width:375px) {
+  .kit-files small {font-size:.77rem}
 }

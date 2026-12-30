@@ -18,7 +18,7 @@
     if (node === chapter) title.focus({preventScroll:true});
     else if (node.hasAttribute('tabindex')) node.focus({preventScroll:true});
   };
-  document.querySelectorAll('a[href="#methods"],a[href="#ink-filter"]').forEach(link => {
+  document.querySelectorAll('a[href="#methods"],a[href="#ink-filter"],a[href="#filter-kit"]').forEach(link => {
     link.addEventListener('click', e => {
       if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
       reveal(link.hash);
@@ -54,11 +54,14 @@
     '0.20':'The second loop is about an eighth taller than the last.',
     '0.23':'The second loop is still the tallest. The joins are beginning to wander.',
     '0.35':'The pen reaches further to the right. The four loops still fit on a single line at the original point size.',
-    '0.50':'The second loop is nearly twice as tall as it was at 0.00%.'
+    '0.50':'The second loop is nearly twice as tall as it was at 0.0‰.'
   };
+  const loop=byId('loop-letters');
+  const setLoop=amount=>loop.style.setProperty('--level',PromilleScale.coordinate(+amount));
+  setLoop(byId('loop-settings').querySelector('[aria-pressed=true]').dataset.loop);
   choices(byId('loop-settings'), button => {
     byId('loop-level').textContent = button.textContent;
-    byId('loop-letters').style.setProperty('--level',button.dataset.loop);
+    setLoop(button.dataset.loop);
     byId('loop-caption').textContent = loopCaptions[button.dataset.loop];
   });
 

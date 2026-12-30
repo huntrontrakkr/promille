@@ -2,7 +2,7 @@
 
 # Promille
 
-Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0, 0.08 and 0.30.
+Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0‰, 0.8‰ and 3‰. The dial opens at 0.6‰, the setting called *The Peak* in Spencerian.
 
 **[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-1.001.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.001)
 
@@ -10,7 +10,7 @@ Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen f
 
 The signature and the [opening toast](https://huntrontrakkr.github.io/promille/#specimens) can both be replayed. Swipe through the eight pieces of stationery, choose a thumbnail or use the arrow keys to turn a sheet. Change the hand with the slider, drop ink on the paper and save a PNG. Flying drops can cross the edge. The stain stays on the paper, just as it does in the PNG.
 
-In [the letter](https://huntrontrakkr.github.io/promille/#letter), [the writ](https://huntrontrakkr.github.io/promille/#writ), [the reply](https://huntrontrakkr.github.io/promille/#reply) and [the parable](https://huntrontrakkr.github.io/promille/#parable), each word goes a little further along the axis. The first is at 0.00% and the last at 0.50%, wherever the dial is set. Tap a word for its reading and setting, or open the transcript. The two letters use Executive and Italic Corsiva. In between, the Court of Misrule takes 48 words to order the return of a missing hat.
+In [the letter](https://huntrontrakkr.github.io/promille/#letter), [the writ](https://huntrontrakkr.github.io/promille/#writ), [the reply](https://huntrontrakkr.github.io/promille/#reply) and [the parable](https://huntrontrakkr.github.io/promille/#parable), each word goes a little further along the axis. The first word is at 0‰ and the last at 5‰, wherever the dial is set. Tap a word for its reading and setting, or open the transcript. The two letters use Executive and Italic Corsiva. In between, the Court of Misrule takes 48 words to order the return of a missing hat.
 
 In *The book of the hat*, Textura Initials opens each verse in red or blue. Textura Book supplies the heading, the body and even the ornaments at the ends of the lines. The blue dashes and red tildes are set at the same level as the word they follow. Compare the first row with the last. The last five words are set in Textura Colophon with two more painted initials.
 
@@ -28,7 +28,7 @@ In the [type tester](https://huntrontrakkr.github.io/promille/#tester), edit the
 
 Copy CSS to reuse the settings. Use the desktop font for extra pen axes. The downloadable web editions keep the blood alcohol axis.
 
-The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows all 335 shared characters on their own and in context. Court adds 88 characters for 423 in all. Select **Punctuation** to compare 46 shared marks (57 in Court), including the Tironian et (⁊) and double oblique hyphen (⸗). Switch on Points and move over a stroke to see the TrueType control points. The same viewer holds the initials, [flourishes](https://huntrontrakkr.github.io/promille/#flourishes) and [inkblots](https://huntrontrakkr.github.io/promille/#inkblots).
+The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows all 335 shared characters on their own and in context. Court adds 88 characters for 423 in all. Select **Punctuation** to compare 46 shared marks (57 in Court), including the Tironian et (⁊) and double oblique hyphen (⸗). Switch on the guides to compare a letter with the baseline and the height of its neighbours. The same viewer holds the initials, [flourishes](https://huntrontrakkr.github.io/promille/#flourishes) and [inkblots](https://huntrontrakkr.github.io/promille/#inkblots).
 
 [How Promille was made](https://huntrontrakkr.github.io/promille/#methods) follows a stroke from its hand tracing through the simulation of the writing hand to the drying ink.
 
@@ -63,15 +63,21 @@ Three companion families add **Textura Initials** in color and monochrome, **Flo
 }
 ```
 
+In 1.001, divide the dial reading in per mille by ten for the font setting. At 0.8‰ use `"BLAC" 0.08`. The tester’s **Copy CSS** button does this automatically.
+
 The [font guide](Guide.md) covers the desktop axes, named settings and browser support. The [companion guide](Companions.md) lists keys, alternate forms, color palettes and ready-to-type borders.
 
 This repository contains the [desktop fonts](fonts), [web fonts](docs/fonts) and [specimen site](docs). To preview the site locally from the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. It needs no build step.
 
 ## Ink filter
 
+[Print the New Year’s Eve fireworks](https://huntrontrakkr.github.io/promille/ink-filter/examples/) over Sydney in four inks. Inspect the cyan, magenta, yellow and black plates, then compare the combined print with the photograph. To try another subject, open an image on your device. Processing stays in the browser.
+
 [Promille Ink Filter](ink-filter/) is available separately for [Python](ink-filter/README.md#python) and [JavaScript or TypeScript](ink-filter/browser/README.md). Pass in lettering from any typeface, a drawing or a photograph. The filter runs locally and includes two [8-bit models](ink-filter/MODEL_CARD.md) trained on simulated ink. The colour tools preview CMY, CMYK and RGB layers on screen. A command-line tool, examples and tests are included.
 
-The filter code, examples and both quantized models are covered by the [MIT license](ink-filter/LICENSE).
+[Download the filter](https://github.com/huntrontrakkr/promille/releases/tag/ink-filter-v1.0.0). The filter code and both quantized models are covered by the [MIT license](ink-filter/LICENSE).
+
+The default photograph, [Sydney Harbour Bridge and Opera House, 31 December 2008](https://commons.wikimedia.org/wiki/File:Sydney_habour_bridge_%26_opera_house_fireworks_new_year_eve_2008.jpg), is by Linh_rOm and is licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The sample prints are resized and treated with Promille Ink. [Photo credit and source](docs/ink-filter/examples/sydney-2008.txt).
 
 ## License and credits
 

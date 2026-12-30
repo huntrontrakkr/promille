@@ -55,6 +55,8 @@ The 28 ligatures are case sensitive. Longer joins take precedence. Leave standar
 
 ### Finding a setting
 
+The specimen site shows per mille (‰). For Promille 1.001, divide that reading by ten to set the same amount in the font. For example, 0.6‰ on the dial is 0.06 in the font. The tester makes this conversion when you copy CSS.
+
 | Style | Named positions on the BLAC axis |
 | --- | --- |
 | Executive | 0 Sober, 0.03 One Martini, 0.06 Two Martini, 0.10 Three Martini, 0.20 Drunk, 0.30 Wasted, 0.50 Absolute Mess |
@@ -100,7 +102,7 @@ Keep `fonts.css` and the adjacent `fonts` folder together. Load the stylesheet i
 }
 ```
 
-All 11 variable web editions retain `BLAC` from 0 to 0.5 and hold other axes at their defaults. Write the tag in uppercase and use a number without a percent sign. For example, 0.08 on the slider corresponds to `"BLAC" 0.08`. The Italic and Corsiva styles use their own CSS family names with `font-style: normal`.
+All 11 variable web editions retain `BLAC` from 0 to 0.5 and hold other axes at their defaults. Write the tag in uppercase and use a number without a percent sign. For example, 0.8‰ on the site corresponds to `"BLAC" 0.08`. The Italic and Corsiva styles use their own CSS family names with `font-style: normal`.
 
 ### Rendering notes
 

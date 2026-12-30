@@ -81,7 +81,7 @@
     ).join('');
     // The initials have separate letter, counter, penwork and ink layers.
     const initials=marks.map(([tag,x,y,s,blue,index])=>{
-      const data=index===null?'':` data-word-index="${index}" data-blac="${list[index].level}"`;
+      const data=index===null?'':` data-word-index="${index}" data-blac="${PromilleScale.dial(list[index].level)}"`;
       return `<g data-glyph="${tag}"${data}>${glyph(tag,x,y,s,blue)}</g>`;
     }).join('');
     // Set an em dash and a tilde in alternating strokes from Textura Book.
@@ -92,7 +92,7 @@
       const paths=strokes.map(([i,dx,dy])=>
         `<path transform="translate(${dx} ${dy}) scale(${scale})" fill="${rubrics[colour]}" d="${ink[i]}"/>`
       ).join('');
-      return `<g data-glyph="${tag}" data-after="${after}" data-blac="${level}" transform="translate(${x} ${y}) scale(${sz/1000} ${-sz/1000})">${paths}</g>`;
+      return `<g data-glyph="${tag}" data-after="${after}" data-blac="${PromilleScale.dial(level)}" transform="translate(${x} ${y}) scale(${sz/1000} ${-sz/1000})">${paths}</g>`;
     }
     return `<path d="${ruling}" stroke="#9c592d" stroke-width=".94" opacity=".24"/>`+
       initials+fillers.map(([x,y],i)=>line('dash',i,x,y,1)+line('wave',i,x,y,0)).join('');
@@ -242,7 +242,7 @@
       path.setAttribute('transform',`translate(${x} ${y}) scale(${scale} ${-scale})`);
       path.setAttribute('fill',color);
       path.setAttribute('d',paths[i]);
-      path.dataset.level=level;
+      path.dataset.level=PromilleScale.dial(level);
       path.dataset.face=face;
       svg.append(path);
     });
@@ -268,7 +268,7 @@
   let current=Math.max(0,fromHash()), measured=-1, selected=-1, token=0, near=false;
   let keyboardWord=false, mouseX, mouseY;
   let sample=story(current), ready=false, saving=false;
-  const format=v=>(v.toFixed(3).replace(/0$/,''))+'%';
+  const format=PromilleScale.label;
   const measure=()=>leaf.clientWidth>=670?0:leaf.clientWidth>=455?1:2;
   const dims=()=>sample.data.layouts[measured];
   function clearWord() {
@@ -367,9 +367,11 @@
       msg.append(retry);
     }
   }
+  function selectSign(){PromilleSign.select(ids[current]==='parable'?'textura-book':sample.list[0].face)}
   function select(j,remember=false,returnToTop=false) {
     current=turn.wrap(j,buttons.length);
     sample=story(current);
+    if(remember||fromHash()>=0)selectSign();
     if (remember && (fromHash()>=0 || location.hash==='#pages')) {
       history.replaceState(history.state,'',location.pathname+location.search+'#'+ids[current]);
     }
@@ -386,7 +388,7 @@
   }
   const settle=turn.browse($('leaf-surface'),step=>select(current+step,true),leaf);
   function step(d) {
-    if (!d) return;
+    if (!d) return selectSign();
     select(current+d,true,true);
     settle(Math.sign(d));
   }

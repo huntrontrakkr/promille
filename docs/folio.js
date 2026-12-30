@@ -4,14 +4,14 @@
   const $ = id=>document.getElementById(id);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const rack=$('rack'), sheets=PromilleSheets, prints=PROMILLE_PRINTS;
-  let level=+$('level').value, selected=0, inView=false, pen, flourish;
+  let level=PromilleScale.simulation(+$('level').value), selected=0, inView=false, pen, flourish;
   const hasPen=name=>window.PromillePen?.has?.(name);
   const signature=$('signature'), title=signature.parentElement;
   const replayTitle=$('replay-title');
   let signatureFade;
   function trace(requested=false) {
     if (!hasPen('promille')) return;
-    if (!requested && (motion.matches || level || location.hash && location.hash!=='#top')) return;
+    if (!requested && (motion.matches || location.hash && location.hash!=='#top')) return;
     try {
       pen ||= PromillePen.mount(signature,{scene:'promille',duration:2470,autoplay:false,
         viewBox:[61.5,-1407,4872,1435.5],
@@ -73,7 +73,13 @@
     }
     lastDrop=count;
   }
-  new ResizeObserver(shine).observe(surround);
+  // Attaching the first ink layer installs its own size observer. Do that
+  // outside the current resize notification, including on the opening preset.
+  let shineFrame;
+  new ResizeObserver(()=>{
+    cancelAnimationFrame(shineFrame);
+    shineFrame=requestAnimationFrame(shine);
+  }).observe(surround);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries=>{heroVisible=entries[entries.length-1].isIntersecting;shine();}).observe(surround);
   }
@@ -110,7 +116,7 @@
     const preview=new Image();
     preview.alt='';
     preview.loading='lazy';
-    preview.src='assets/prints/'+print.id+'.webp'+(print.id==='charter'?'?v=1001b':['resolution','supper'].includes(print.id)?'?v=1001':'');
+    preview.src='assets/prints/'+print.id+'.webp'+(print.id==='midnight'?'?v=trim2':print.id==='charter'?'?v=1001b':['resolution','supper'].includes(print.id)?'?v=1001':'');
     const paper=document.createElement('div');
     paper.className='print';
     paper.dataset.print=print.id;
@@ -168,7 +174,7 @@
     sheets.place(svg,print.id,value);
     leaf.preview.hidden=true;
     svg.style.visibility='visible';
-    svg.style.setProperty('--level',value);
+    svg.style.setProperty('--level',PromilleScale.coordinate(value));
   }
   // The recorded stroke was written at zero. Ease this sheet alone from
   // that drawing to its current typeset position, leaving the dial untouched.
@@ -257,7 +263,8 @@
     if(entry!==leaves[selected]) storeLeaf(entry);
     flight=null;
   }
-  function choose(n) {
+  function choose(n,opening=false) {
+    rack.classList.remove('dragging');
     const old=selected, focusInRack=rack.contains(document.activeElement);
     land();
     const outgoing=leaves[old], sheet=outgoing.paper;
@@ -301,6 +308,7 @@
         history.replaceState(history.state,'',link);
       }
     }
+    if(!opening||location.hash==='#specimens'||location.hash==='#rack')PromilleSign.select(printStyles[print.id][0]);
     setPaths(print);
     $('folio-count').textContent=number(selected+1)+' / '+number(prints.length);
     $('print-title').textContent=print.title;
@@ -314,10 +322,12 @@
   pages.swipe(rack,{
     move(dx,width) {
       land();
+      rack.classList.add('dragging');
       const distance=width*Math.tanh(dx/width);
       leaves[selected].paper.style.transform='translateX('+distance+'px) rotate('+distance/width*7+'deg)';
     },
     reset() {
+      rack.classList.remove('dragging');
       const paper=leaves[selected].paper, from=paper.style.transform;
       paper.style.transform='';
       if (from) lift=pages.animate(paper,[{transform:from},{transform:'none'}],240);
@@ -385,21 +395,10 @@
     const id=new URLSearchParams(location.search).get('print');
     return Math.max(0,prints.findIndex(p=>p.id===id));
   }
-  $('meet-court').addEventListener('click',e=>{
-    if (e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey) return;
-    e.preventDefault();
-    const link=new URL(location.href);
-    link.searchParams.set('print','charter');
-    link.hash='rack';
-    if (link.href!==location.href) history.pushState(history.state,'',link);
-    choose(prints.findIndex(p=>p.id==='charter'));
-    rack.scrollIntoView({block:'center',behavior:'instant'});
-    leaves[selected].paper.focus({preventScroll:true});
-  });
   addEventListener('popstate',()=>{
     if (location.hash==='#rack'||location.hash==='#specimens') choose(requestedPrint());
   });
-  choose(requestedPrint());
+  choose(requestedPrint(),true);
   if('IntersectionObserver' in window) {
     new IntersectionObserver(entries=>{
       const entry=entries[entries.length-1];

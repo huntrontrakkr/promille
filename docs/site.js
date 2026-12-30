@@ -102,7 +102,7 @@
     marksChecked = true;
     root.classList.toggle('composite-marks', promilleNeedsComposites(font));
   }
-  const format = n => n.toFixed(4).replace(/(\.\d\d)0+$/, '$1').replace(/(\.\d\d\d)0$/, '$1');
+  const format = PromilleScale.number;
   PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format});
 
   // The release notes link directly to the per-font files.
@@ -127,7 +127,7 @@
   ];
   for (const [message,value] of letter) {
     const line = make('div', message, 'writing');
-    line.style.setProperty('--level',value);
+    line.style.setProperty('--level',PromilleScale.coordinate(value));
     $('note').append(line);
   }
   watch($('method'), () => load(family('executive')).then(font=>{
@@ -167,19 +167,18 @@
   const play = $('play');
   let running = false, direction = 1, lastFrame = 0, timer;
   for (let i = 0; i <= 50; i++) document.querySelector('.ticks').append(make('i'));
-  level.step = '0.0005';
+  level.step = '0.005';
   function setLevel(next) {
     amount = Math.max(0,Math.min(.5,Math.round(next*2000)/2000));
-    const formatted = format(amount);
-    const per = (amount*10).toFixed(formatted.length-3);
-    level.value = amount;
-    level.setAttribute('aria-valuetext',formatted + ' percent, ' + per + ' per mille');
-    $('percent').textContent = formatted + '%';
-    $('permille').textContent = per + '‰';
+    const value = PromilleScale.dial(amount);
+    const formatted = format(value);
+    level.value = value;
+    level.setAttribute('aria-valuetext',formatted+' per mille');
+    $('permille').textContent = formatted+'‰';
     $('instrument').classList.toggle('precise',formatted.length > 4);
     level.style.setProperty('--fill',amount*200 + '%');
-    root.style.setProperty('--level',amount);
-    $('code-level').textContent = String(amount);
+    root.style.setProperty('--level',PromilleScale.coordinate(amount));
+    $('code-level').textContent = String(PromilleScale.coordinate(amount));
     placeTitle();
     window.dispatchEvent(new CustomEvent('promille:level', {detail:{amount,running}}));
   }
@@ -187,7 +186,7 @@
     play.setAttribute('aria-pressed',String(running));
     play.setAttribute('aria-label',(running ? 'Pause' : 'Play') + ' the handwriting changes');
     play.querySelector('span').textContent = running ? 'Pause' : 'Play';
-    $('percent').setAttribute('aria-live',running ? 'off' : 'polite');
+    $('permille').setAttribute('aria-live',running ? 'off' : 'polite');
   }
   function stop() {
     running = false;
@@ -215,7 +214,7 @@
     lastFrame = performance.now();
     timer = requestAnimationFrame(advance);
   };
-  level.oninput = () => { stop(); setLevel(+level.value); };
+  level.oninput = () => { stop(); setLevel(PromilleScale.simulation(+level.value)); };
   level.addEventListener('keydown',event => {
     const keys = {ArrowUp:.005, ArrowRight:.005, ArrowDown:-.005, ArrowLeft:-.005, PageUp:.05, PageDown:-.05, Home:-1, End:1};
     if (Object.hasOwn(keys,event.key)) {
@@ -225,5 +224,5 @@
     }
   });
   document.addEventListener('visibilitychange',()=>{if (document.hidden) stop();});
-  setLevel(0);
+  setLevel(PromilleScale.simulation(PromilleScale.peak));
 })();

@@ -13,6 +13,26 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     arris: ['See you in the morning.', 'Angular strokes from Arris Italic Thin, written separately.', 1.42],
     court: ['A deed in folio', 'An English court hand with narrow counters and long returning strokes.', 1.8]
   };
+  const notes={
+    executive:'The printed capitals and quick, joined lowercase were drawn from notes written between 1961 and 1965. Compare the two p’s in “Happy”.',
+    'bold-commercial':'In the engraved copybook of 1866, pressure survives as line width. Turn the tilt down and follow the hairline into a downstroke.',
+    italic:'Arrighi’s sixteenth-century writing manual informed the capitals. In “minimum”, watch the thin line rise from the foot of each m.',
+    corsiva:'A quicker hand, informed by Cresci’s writing manuals. A turn of the wrist carries the w straight into the r in “writing”.',
+    'textura-book':'A lectionary copied in Mons in 1269 supplied the model. In “book”, the two o’s can share a stroke, saving a little parchment.',
+    'textura-colophon':'The larger inscription in the same 1269 manuscript supplied this heavier hand. The word “Finis” on the last card is set in Colophon.',
+    arris:'The strokes of Arris Italic Thin were separated and given a writing order. Change the pen angle to see a new edge appear on each stroke.',
+    court:'Drawn from English records of 1429 and 1502. Court includes 28 ligatures, 70 character variants and five stylistic sets, with a flourish for every lowercase ending.'
+  };
+  function describeHand(key) {
+    const head=$('record-title');
+    if(!head)return;
+    const count=Array.from(PROMILLE.alphabets?.[key]||alphabet).length;
+    const n=Object.keys(faces[key].axes).length;
+    head.textContent=family(key);
+    $('record-facts').textContent=count+' characters · '+n+' desktop '+(n===1?'axis':'axes');
+    $('record-text').textContent=notes[key];
+    head.closest('aside').hidden=false;
+  }
   const samples = {
     party: ['Table for two, please.', 'The pleasure of your company', 'Supper at eight.', 'Wear your dancing shoes!', 'On the last night of December', 'At the stroke of midnight', 'ADMIT TWO · Grand Ballroom', 'By order of the Queen.'],
     table: ['Put it on my tab.', 'Two glasses, if you please.', 'Olives, bread & salted butter', 'Oysters on ice', 'Good bread and a little wine', 'The house special', 'CHEESE & PEARS', 'A feast for the realm.'],
@@ -377,7 +397,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   const linked=()=>handKeys.indexOf(location.hash.slice(1));
   const limit=(x,min,max)=>Math.max(min,Math.min(x,max));
   const initialSize=()=>Math.round(limit(tester.clientWidth/8.5,28,document.documentElement.clientWidth<680?44:84));
-  const ordinary=()=>({size:initialSize(),level:0,leading:null,tracking:0,word:0,width:100,align:'center',case:'none'});
+  const ordinary=()=>({size:initialSize(),level:PromilleScale.peak,leading:null,tracking:0,word:0,width:100,align:'center',case:'none'});
   const state=ordinary();
   let active=Math.max(0,linked()),customText='',sized=false,playing=false,raf,last,sign=1;
   const rows=[];
@@ -392,9 +412,9 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   const faceOf=row=>row.full&&hasPenEdits(row)?testFont(row.key):family(row.key);
   const cap=c=>c==='\u0305'?'q'+c:c;
   const num=n=>String(Number(n.toFixed(5)));
-  const leading=()=>state.leading??+(specimens[handKeys[active]][2]+state.level*1.4).toFixed(2);
+  const leading=()=>state.leading??+(specimens[handKeys[active]][2]+state.level*.14).toFixed(2);
   const valueList=values=>Object.entries(values).map(([tag,v])=>'"'+tag+'" '+Number(v)).join(', ');
-  const variations=row=>valueList({BLAC:state.level,...row.axes});
+  const variations=row=>valueList({BLAC:PromilleScale.axis(state.level),...row.axes});
   function settings(row,web=true) {
     const values={};
     for(const [tag,c] of row.checks)values[tag]=c.checked;
@@ -459,10 +479,10 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     f.width=state.width+'%';
     // Keep space for downstrokes when leading is tight. Only this surface scrolls.
     const slack=leading()-row.baseLead;
-    const top=Math.max(.06,.12+state.level*1.12-slack*.5);
-    const bottom=Math.max(.09,.19+state.level*.78-slack*.5);
+    const top=Math.max(.06,.12+state.level*.112-slack*.5);
+    const bottom=Math.max(.09,.19+state.level*.078-slack*.5);
     f.paddingBlock=top+'em '+bottom+'em';
-    const inset=(row.key==='bold-commercial'?.22:.05)+state.level*(row.key==='bold-commercial'?1.35:.5);
+    const inset=(row.key==='bold-commercial'?.22:.05)+state.level*(row.key==='bold-commercial'?.135:.05);
     f.paddingInline='min('+(inset+Math.max(0,-state.tracking/1000))+'em, 11%)';
     if(row.pair) {
       row.pair.style.fontFamily=f.fontFamily;
@@ -595,7 +615,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     const track=make('input');track.type='range';track.id=id;
     const number=make('input');number.type='number';number.id=id+'-number';
     number.inputMode=step<1?'decimal':'numeric';
-    const title=unit==='‰'?'thousandths of an em':unit==='%'?'percent':unit==='°'?'degrees':unit;
+    const title=id==='test-level'?'per mille':unit==='‰'?'thousandths of an em':unit==='%'?'percent':unit==='°'?'degrees':unit;
     number.setAttribute('aria-label',label+(title?' in '+title:'')+', exact value');
     for(const el of [track,number]){el.min=min;el.max=max;el.step=step}
     const meter=make('div',undefined,'test-meter');
@@ -607,7 +627,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
       track.style.setProperty('--fill',100*(v-min)/(max-min)+'%');
       track.setAttribute('aria-valuetext',num(v)+(title?' '+title:''));
       if(document.activeElement!==number){
-        number.value=step===.0005?format(v):step===.01?v.toFixed(2):num(v);
+        number.value=id==='test-level'?format(v):step===.01?v.toFixed(2):num(v);
       }
     }
     track.oninput=()=>{write(Number(track.value));display()};
@@ -621,7 +641,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
         const next=+(min+step*Math.round((v-min)/step)).toFixed(5);
         if(next!==read())write(next);
       }
-      number.value=step===.0005?format(read()):step===.01?read().toFixed(2):num(read());
+      number.value=id==='test-level'?format(read()):step===.01?read().toFixed(2):num(read());
       display();
     };
     number.onkeydown=e=>{
@@ -634,11 +654,11 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   }
   const primary=$('test-primary');
   const sizeRail=rail(primary,'size','Size',12,220,1,'px',()=>state.size,v=>{sized=true;state.size=v;paint()});
-  const alcohol=rail(primary,'test-level','Test BAC',0,.5,.0005,'%',()=>state.level,v=>{pause();setTestLevel(v)});
+  const alcohol=rail(primary,'test-level','Test BAC',0,5,.005,'‰',()=>state.level,v=>{pause();setTestLevel(v)});
   const play=$('test-play');
   alcohol.div.append(play.parentElement);
   alcohol.track.addEventListener('keydown',e=>{
-    const keys={ArrowUp:.005,ArrowDown:-.005,ArrowRight:.005,ArrowLeft:-.005,PageUp:.05,PageDown:-.05,Home:-1,End:1};
+    const keys={ArrowUp:.05,ArrowDown:-.05,ArrowRight:.05,ArrowLeft:-.05,PageUp:.5,PageDown:-.5,Home:-5,End:5};
     if(!Object.hasOwn(keys,e.key)||e.shiftKey)return;
     e.preventDefault();pause();setTestLevel(state.level+keys[e.key]);
   });
@@ -651,13 +671,13 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   ];
   const preset=$('test-preset');
   function showPreset() {
-    const match=faces[current().key].points.some(([v])=>v===state.level);
+    const match=Array.from(preset.options).some(o=>o.value===String(state.level));
     preset.value=match?String(state.level):'';
-    if(!match)preset.options[0].text='Custom · '+format(state.level)+'%';
+    preset.options[0].text=match?'Custom':'Custom · '+format(state.level)+'‰';
   }
   preset.onchange=()=>{pause();setTestLevel(+preset.value)};
   function setTestLevel(value) {
-    state.level=limit(Math.round(2000*value)/2000,0,.5);
+    state.level=limit(Math.round(200*value)/200,0,5);
     alcohol.display();measures[0].display();showPreset();paint();
   }
   function playLabel() {
@@ -672,15 +692,15 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     if(!playing)return;
     if(time-last>=48){
       const frame=Math.max(0,Math.min(150,time-last));
-      last=time;setTestLevel(state.level+sign*frame/18000);
+      last=time;setTestLevel(state.level+sign*frame/1800);
       if(state.level===0)sign=1;
-      if(state.level===.5)sign=-1;
+      if(state.level===5)sign=-1;
     }
     raf=requestAnimationFrame(tick);
   }
   play.onclick=()=>{
     if(playing)return pause();
-    if(state.level===.5)sign=-1;
+    if(state.level===5)sign=-1;
     if(state.level===0)sign=1;
     playing=true;playLabel();last=performance.now();raf=requestAnimationFrame(tick);
   };
@@ -719,7 +739,11 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     offerPairs(row);
     preset.replaceChildren(new Option('Custom',''));
     preset.options[0].disabled=true;
-    for(const [v,label] of faces[row.key].points)preset.add(new Option(label+' · '+format(v)+'%',String(v)));
+    const {points,axes}=faces[row.key];
+    const presets=points.map(([v,label])=>[+(v*5/axes.BLAC[2]).toFixed(3),label]);
+    if(!presets.some(([v])=>v===PromilleScale.peak))presets.push([PromilleScale.peak,'The Peak']);
+    for(const [v,label] of presets.sort(([a],[b])=>a-b))
+      preset.add(new Option(label+' · '+format(v)+'‰',String(v)));
     showPreset();
     const rails=$('test-axes');
     for(const el of rails.querySelectorAll('.test-rail'))el.remove();
@@ -861,7 +885,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   }
   handKeys.forEach(configureRow);
 
-  function chooseHand(index,step=0) {
+  function chooseHand(index,step=0,opening=false) {
     if(index<0||index>=rows.length)return;
     const previous=active;
     active=index;
@@ -874,7 +898,11 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     }
     const row=current();
     row.proof.id='custom';
-    if(index!==previous||linked()>=0||location.hash==='#tester')row.ensure();
+    describeHand(row.key);
+    if(!opening||linked()>=0||location.hash==='#tester'){
+      PromilleSign.select(row.key);
+      row.ensure();
+    }
     row.panel.querySelector('.hand-top').append($('fallback'),$('test-loading'));
     $('hand-position').textContent=String(index+1).padStart(2,'0')+' / '+String(rows.length).padStart(2,'0');
     status.textContent=faces[row.key].label+', '+(index+1)+' of '+rows.length;
@@ -902,7 +930,11 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   function revealHand() {
     handSwitch.scrollIntoView({block:'start'});
   }
-  chooseHand(active);
+  chooseHand(active,0,true);
+  // Give native fragment navigation the same target as the hand picker.
+  const measureTabs=()=>tester.style.setProperty('--selector-height',handSwitch.offsetHeight+'px');
+  measureTabs();
+  new ResizeObserver(measureTabs).observe(handSwitch);
   // WebKit can finish its native fragment scroll after the first frame.
   if(linked()>=0)window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(linked()===active)revealHand();
@@ -915,6 +947,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     if(a.hash===location.hash){
       e.preventDefault();
       current().ensure();
+      PromilleSign.select(current().key);
       revealHand();
       current().tab.focus({preventScroll:true});
     }

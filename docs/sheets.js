@@ -71,6 +71,7 @@ const PromilleSheets = (() => {
     svg.setAttribute('viewBox','0 0 1000 625');
     svg.setAttribute('aria-hidden','true');
     // All artwork and lettering here are the fixed designs in prints.js.
+    svg.setAttribute('overflow','hidden');
     svg.innerHTML=print.draw();
     for(const el of svg.querySelectorAll('text[data-face]')) {
       el.setAttribute('font-family',family(el.dataset.face));
@@ -88,7 +89,7 @@ const PromilleSheets = (() => {
     if(svg.querySelector('[font-style="italic"]')) keys.add('Italic');
     for (const el of svg.querySelectorAll('text[data-face]')) {
       keys.add(el.dataset.face);
-      el.style.fontVariationSettings='"BLAC" '+amount;
+      el.style.fontVariationSettings='"BLAC" '+PromilleScale.coordinate(amount);
     }
     const bg=document.createElementNS(svg.namespaceURI,'rect');
     bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill',print.stock);
@@ -112,7 +113,7 @@ const PromilleSheets = (() => {
     text.setAttribute('x','190');text.setAttribute('y','456');
     text.setAttribute('font-size','160');
     text.setAttribute('font-family',family(face));
-    text.style.fontVariationSettings='"BLAC" '+blac;
+    text.style.fontVariationSettings='"BLAC" '+PromilleScale.coordinate(blac);
     text.style.whiteSpace='pre';
     text.textContent=input;
     const [style]=await Promise.all([embed(face),document.fonts.load('160px "'+family(face)+'"',input)]);

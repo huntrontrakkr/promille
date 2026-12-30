@@ -12,7 +12,7 @@ Begin a paragraph with a painted capital, end it with a pen flourish, or let a d
 | A splash in your text color | Promille Ink | `s` |
 | A translucent splash | Promille Ink Color | `s` |
 
-The Initials and Flourishes follow the writing fonts’ `BLAC` axis from 0 to 0.50. The Ink fonts contain individual marks at a fixed shape. Use size, rotation, or a different mark to vary them.
+The Initials and Flourishes follow the writing fonts’ `BLAC` axis from 0 to 0.50 in 1.001. This corresponds to 0‰ to 5‰ on the site. The Ink fonts contain individual marks at a fixed shape. Use size, rotation, or a different mark to vary them.
 
 ## Textura Initials
 

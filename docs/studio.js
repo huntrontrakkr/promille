@@ -20,7 +20,7 @@
   hands.forEach(id=>face.add(new Option(PROMILLE.faces[id].label,id)));
   face.value='corsiva';
   let word='midnight', color='#6a112c', gesture, ticker, pending=0, timer;
-  let seen=false, visible=false, stopped=false, staged=false, level=+$('level').value;
+  let seen=false, visible=false, stopped=false, staged=false, level=PromilleScale.simulation(+$('level').value);
   let lastCustom, lastAmount, lastFace;
   let maskQueue=Promise.resolve();
   function features(style) {
@@ -149,7 +149,7 @@
       paper.dataset.paper=stock;
       const [hand,value]=proofs[reference];
       const message=custom?(ink==='plain'?'Your text at the current slider setting.':'Your text uses the slider and a texture sampled from this hand’s ink proofs.') :
-        PROMILLE.faces[hand].label+' at '+value.toFixed(2)+'%. '+
+        PROMILLE.faces[hand].label+' at '+PromilleScale.label(value)+'. '+
         (ink==='plain'?'The unfiltered outline.':'Rendered with the original ink filter.');
       $('paper-info').textContent=message+(custom && style==='court'?' Try “Regis” for a join or “deed” for a final loop.':'');
       paper.setAttribute('aria-label',(custom?text:proofText(word))+'. '+message+' Add an ink splash.');
@@ -200,6 +200,7 @@
     button.onclick=()=>{
       word=button.dataset.word==='custom'?'custom':$('plate').value;
       selection('[data-word]',button);
+      PromilleSign.select(word==='custom'?face.value:proofs[word][0]);
       $('proofs').hidden=word==='custom';
       $('try-hand').hidden=word==='custom';
       $('custom-ink').hidden=word!=='custom';
@@ -223,6 +224,7 @@
   };
   $('plate').onchange=()=>{
     word=$('plate').value;
+    PromilleSign.select(proofs[word][0]);
     if(!lastCustom) face.value=proofs[word][0];
     schedule(true);
   };
@@ -234,7 +236,7 @@
   };
   bar.oninput=()=>{halt();display(+bar.value/100);};
   for (const id of ['stock','supply']) $(id).onchange=()=>schedule(true);
-  face.onchange=()=>schedule();
+  face.onchange=()=>{PromilleSign.select(face.value);schedule();};
   court.onchange=()=>schedule();
   field.oninput=()=>schedule(false,190);
   addEventListener('promille:level',event=>{

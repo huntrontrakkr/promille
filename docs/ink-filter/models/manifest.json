@@ -1,0 +1,14 @@
+{
+  "original": {
+    "file": "original-int8.onnx",
+    "sha256": "becb65d8236861027e22e10109704df29839d0b445b775a3fdb10f342beb8e6e",
+    "bytes": 399283,
+    "parameters": 374913
+  },
+  "textura": {
+    "file": "textura-int8.onnx",
+    "sha256": "add07412aab6812598938c0e57488f7b06cf00ddb8c3cda9611f98a1b068a1a6",
+    "bytes": 399283,
+    "parameters": 374913
+  }
+}

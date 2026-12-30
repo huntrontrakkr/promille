@@ -2,10 +2,10 @@
 :root {--plum:#340b1d}
 .masthead nav {gap:clamp(22px,2.8vw,46px)}
 h2 {font-variation-settings:"opsz" 36}
-.brand, .tagline, #percent {font-variation-settings:"opsz" 32}
+.brand, .tagline, #permille {font-variation-settings:"opsz" 32}
 .tools-switch button, .hand-top h3, summary {font-variation-settings:"opsz" 26}
-h2, .brand, .tagline, .hand-top h3, .tools-switch button, summary, #percent {letter-spacing:-.01em}
-#percent {font-variant-numeric:lining-nums tabular-nums}
+h2, .brand, .tagline, .hand-top h3, .tools-switch button, summary, #permille {letter-spacing:-.01em}
+#permille {font-variant-numeric:lining-nums tabular-nums}
 @media(min-width:821px) {
   #extras-heading {font-size:clamp(38px,4.7vw,68px)}
 }
@@ -60,6 +60,8 @@ footer div {flex-wrap:wrap;justify-content:center}
 /* Clip printer's bleed at the trim. The separate ink canvas can still throw droplets. */
 .print > svg {font-synthesis:none;overflow:hidden;clip-path:inset(0);-webkit-text-size-adjust:none;text-size-adjust:none}
 .print > img {object-fit:fill}
+/* Only the paper shows on the two resting sheets. Reveal their prints during a swipe. */
+#rack:not(.dragging) .print:not([data-at="0"],.leaving) > img {visibility:hidden}
 .print > svg text {-webkit-text-size-adjust:none;text-size-adjust:none}
 .print svg text {font-kerning:normal}
 .print [data-face] {font-variation-settings:"BLAC" var(--level);white-space:pre}
@@ -75,7 +77,6 @@ footer div {flex-wrap:wrap;justify-content:center}
 .print-paths {border-top:1px solid #74423342;padding-top:.25rem;margin-top:1rem;display:flex;justify-content:flex-end;align-items:center;gap:clamp(24px,3.15vw,50px);color:var(--wine);font:400 clamp(17px,1.4vw,21px)/1.14 var(--serif)}
 .print-paths a {min-height:44px;display:inline-flex;align-items:center;text-decoration-thickness:1px}
 .font-groups li:target {background-color:#f9d98524;outline:5px solid #f9d98524}
-#meet-court {white-space:nowrap}
 #positions button:not([aria-pressed=true]):hover img {transform:translateX(-4%) rotate(-2deg) scale(1.05)}
 #positions button:focus-visible {outline-offset:0}
 .folio-tools {display:flex;align-items:center;gap:clamp(20px,2.8vw,45px);margin-top:clamp(34px,3vw,50px);color:var(--wine)}
@@ -252,8 +253,13 @@ html:has(#enlargement[open]) {overflow:hidden}
   #positions button[aria-pressed=true] {outline:2px solid}
 }
 
-@media(max-width:1010px) {
-  .tick-labels span:nth-child(5) {visibility:hidden}
+.ruler {container-type:inline-size;min-width:0}
+.tick-labels b {font-weight:inherit;white-space:pre}
+@container ((min-width:340px) and (max-width:49rem)) or (max-width:13rem) {
+  .tick-labels b {display:none}
+}
+@container (max-width:339px) {
+  .tick-labels span:not(:first-child,:last-child) {visibility:hidden}
 }
 @media(orientation:landscape) and (max-height:540px) {
   :root {scroll-padding-top:76px}
@@ -261,9 +267,7 @@ html:has(#enlargement[open]) {overflow:hidden}
   .measure {display:block}
   .measure .cap {font-size:.875rem;letter-spacing:.05em;margin-bottom:3px;text-transform:none}
   .measure div {gap:6px;min-height:0}
-  #percent, .precise #percent {font-size:1.5rem}
-  #permille {font-size:.9rem}
-  .precise #permille {display:none}
+  #permille, .precise #permille {font-size:1.5rem}
   .track {height:36px}
   .ticks {bottom:24px}
   .ticks i:nth-child(10n+1) {height:11px}
@@ -280,9 +284,7 @@ html:has(#enlargement[open]) {overflow:hidden}
 @media(orientation:landscape) and (max-width:530px) and (max-height:540px) {
   .dial {grid-template-columns:95px 1fr auto;gap:13px}
   .ruler {margin-inline:0}
-  #permille {display:none}
-  .tick-labels span:last-child {font-size:0}
-  .tick-labels span:last-child::after {content:"0.50";font-size:.875rem}
+  .tick-labels b {display:none}
 }
 /* Leave the whole pen stroke in view on short displays. */
 @media (max-height:800px) and (min-width:821px), (min-aspect-ratio:2/1) {

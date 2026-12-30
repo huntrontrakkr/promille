@@ -22,7 +22,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   const markGrid = $('marks'), panel = $('extra-options');
   const caption = $('glyph-info'), name = $('art-name');
   let collection = fromHash() || 'letters';
-  let visible = false, ready = false, amount = +$('level').value, toCopy = '';
+  let visible = false, ready = false, amount = PromilleScale.simulation(+$('level').value), toCopy = '';
   const state = {
     letters: {key:'P', common:'P', face:'bold-commercial', mode:'single', group:0},
     initials: {letter:'P', form:'5', palette:'0', border:'vine'},
@@ -185,6 +185,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
         jump.type='button';
         jump.onclick=()=>{
           letter.face='court';
+          PromilleSign.select(letter.face);
           letter.key=c;
           letter.group=0;
           showLetters();
@@ -207,6 +208,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   select.value=letter.face;
   select.onchange=()=>{
     letter.face=select.value;
+    PromilleSign.select(letter.face);
     showLetters();
   };
   function showLetters() {
@@ -261,7 +263,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     return wordSets.get(face);
   }
   const layer=$('letter-ink'), live=$('glyph-text'), inkPath=$('glyph-path'), ghost=$('sober-path');
-  const guides=$('guide-lines'), dots=$('nodes');
+  const guides=$('guide-lines');
   // These are OpenType choices on the same character. The copy button always
   // supplies the encoded character, including when a variant is on display.
   const variant=make('select'), reading=make('label','Court reading'), wrap=make('span',undefined,'select-wrap');
@@ -284,9 +286,6 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     variant.add(new Option('As typed',''));
     for (const [tag,label] of list) variant.add(new Option(label,tag));
   }
-  const lens=make('canvas');
-  lens.id='point-lens';
-  proof.append(lens);
   let outline, joined, requestId=0;
   inkPath.setAttribute('transform','scale(1 -1)');
   ghost.setAttribute('transform','scale(1 -1)');
@@ -319,110 +318,6 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     }
   }
 
-  function surface(canvas,w,h) {
-    const dpr=Math.min(devicePixelRatio||1,3);
-    if (canvas.width!==Math.round(w*dpr) || canvas.height!==Math.round(h*dpr)) {
-      canvas.width=Math.round(w*dpr);
-      canvas.height=Math.round(h*dpr);
-    }
-    const ctx=canvas.getContext('2d');
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,w,h);
-    return ctx;
-  }
-  // Batch the nodes into two paths. Some capitals have thousands of points.
-  function nodes(ctx,x,y,scale,points,radius,limit) {
-    const on=new Path2D(),off=new Path2D();
-    for(const [px,py,curve] of points) {
-      const cx=x+scale*px,cy=y-scale*py;
-      if (limit && (limit.x-cx)**2+(limit.y-cy)**2 > limit.rr) continue;
-      if(curve) {
-        on.moveTo(cx+radius,cy);
-        on.arc(cx,cy,radius,0,Math.PI*2);
-      } else {
-        off.rect(cx-radius*.73,cy-radius*.73,radius*1.46,radius*1.46);
-      }
-    }
-    ctx.fillStyle='#ae5b16';ctx.fill(off);
-    ctx.fillStyle='#1b355a';ctx.fill(on);
-  }
-  let focus=[.7,.32], currentPlot, pendingLens;
-  function magnify() {
-    if(!currentPlot || !visible || collection!=='letters') return;
-    const {w,h,x,y,s,points,path}=currentPlot;
-    const ctx=surface(lens,w,h);
-    const px=(focus[0]*w-x)/s,py=(y-focus[1]*h)/s;
-    let i=0,best=Infinity;
-    // Keep the lens on the nearest actual node, even as the slider moves.
-    for (let k=0;k<points.length;k++) {
-      const p=points[k],d=(p[0]-px)**2+(p[1]-py)**2;
-      if (d<best) {best=d;i=k;}
-    }
-    const [u,v]=points[i], cx=x+s*u, cy=y-s*v;
-    const r=Math.min(103,w*.207,h*.22), margin=r+11;
-    const gutter=$('guides').checked && w>445 ? 36 : 0;
-    const left=margin+gutter, right=w-margin-gutter;
-    const candidates=[[left,margin],[right,margin],[left,h-margin],[right,h-margin]];
-    let score=Infinity,mx,my;
-    for (const [a,b] of candidates) {
-      const dist=Math.hypot(cx-a,cy-b);
-      let value=dist/w + (dist<r*1.45 ? 25 : 0);
-      for(const p of points) {
-        if ((x+s*p[0]-a)**2+(y-s*p[1]-b)**2<r*r) value+=5/points.length;
-      }
-      if(value<score) {score=value;mx=a;my=b;}
-    }
-    const lengths=[];
-    for(let k=Math.max(1,i-8);k<Math.min(points.length,i+8);k++){
-      lengths.push(s*Math.hypot(points[k][0]-points[k-1][0],points[k][1]-points[k-1][1]));
-    }
-    lengths.sort((a,b)=>a-b);
-    const gap=lengths[Math.floor(lengths.length/2)] || .5;
-    const zoom=Math.min(70,Math.max(4,Math.round(11/gap))), scale=s*zoom;
-    const dot=Math.max(4,r/zoom);
-    const circle=(a,b,r)=>{ctx.beginPath();ctx.arc(a,b,r,0,2*Math.PI);};
-    ctx.save();
-    ctx.strokeStyle='#a0642b';
-    ctx.fillStyle='#e5b7724a';
-    ctx.lineWidth=1.2;
-    circle(cx,cy,dot);ctx.fill();ctx.stroke();
-    const direction=Math.atan2(my-cy,mx-cx);
-    ctx.beginPath();
-    ctx.moveTo(cx+Math.cos(direction)*dot,cy+Math.sin(direction)*dot);
-    ctx.lineTo(mx,my);
-    ctx.setLineDash([2,4]);ctx.stroke();ctx.setLineDash([]);
-    circle(mx,my,r);
-    ctx.fillStyle='#fffbef';ctx.fill();ctx.stroke();
-    ctx.clip();
-    ctx.save();
-    ctx.translate(mx-scale*u,my+scale*v);
-    ctx.scale(scale,-scale);
-    ctx.lineWidth=1.3/scale;
-    ctx.strokeStyle='#1d3256';ctx.fillStyle='#1d32561c';
-    ctx.fill(path);ctx.stroke(path);
-    ctx.restore();
-    nodes(ctx,mx-scale*u,my+scale*v,scale,points,3.3,{x:mx,y:my,rr:(r+4)**2});
-    ctx.restore();
-  }
-  function pointAt(e) {
-    if(!currentPlot || collection!=='letters') return;
-    const r=board.getBoundingClientRect();
-    focus=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
-    cancelAnimationFrame(pendingLens);
-    pendingLens=requestAnimationFrame(magnify);
-  }
-  board.addEventListener('pointermove',e=>{if(!e.buttons && e.pointerType==='mouse') pointAt(e);});
-  board.addEventListener('click',pointAt);
-  function plot(w,h,x,y,s,data) {
-    const points=data?.points;
-    dots.hidden=lens.hidden=!points?.length;
-    currentPlot=null;
-    if (dots.hidden) return;
-    const radius=Math.max(.68,Math.min(2.65,Math.sqrt(w*h/points.length)*.073));
-    nodes(surface(dots,w,h),x,y,s,points,radius);
-    currentPlot={w,h,x,y,s,points,path:new Path2D(data.path)};
-    magnify();
-  }
   function drawLetter() {
     if (!visible || !ready || collection!=='letters') return;
     const w=board.clientWidth,h=board.clientHeight;
@@ -430,7 +325,6 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     const word=letter.mode==='word', c=letter.key, i=alphabet.indexOf(c);
     const space=isSpace(c);
     const data=outline?.(amount);
-    const points=!word && !space && data && $('points').checked;
     const compare=!word && !space && data && $('sober').checked && amount>0;
     const base=compare ? outline(0) : null;
     const run=word ? words[i] : display(c);
@@ -462,9 +356,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     layer.setAttribute('transform','translate('+x+' '+y+') scale('+s+')');
     ghost.setAttribute('d',base?.path||'');
     inkPath.setAttribute('d',word?'':data?.path||'');
-    inkPath.classList.toggle('outline',!!points);
     drawGuides(w,h,x,y,s,data,word);
-    plot(w,h,x,y,s,points ? data : null);
     const detail=word ? 'In context'+(tag?'  ·  '+tag:'') : data ? 'Advance '+data.advance+' / '+em : family(letter.face);
     caption.textContent=code(c)+'  ·  '+detail;
     $('alt-ornament').textContent=names[i]+' in '+family(letter.face)+(word?', shown in '+run:'')+
@@ -495,16 +387,15 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     syncReading();
     const supported=typeof PromilleOutlines!=='undefined' && 'DecompressionStream' in window;
     $('guides').disabled=!supported || (!word && space);
-    $('points').disabled=$('sober').disabled=!supported || word || space;
+    $('sober').disabled=!supported || word || space;
     for (const button of document.querySelectorAll('[data-mode]')) pressed(button,button.dataset.mode===letter.mode);
     let note='';
     if (word && court) note=noteForSign || 'Shown with Court’s default forms.';
     else if (word) note='Set as a single run in '+family(letter.face)+', with contextual forms enabled.';
     else if (space) note='The dashed lines mark the width of the space.';
     else if (isMark(c)) note='Shown on a lowercase o. Only the combining mark is copied.';
-    else if (!supported) note='This browser displays the live type without point or guide overlays.';
-    else if ($('points').checked) note='Move or tap to magnify. Blue dots lie on the curve. Gold squares control its shape.';
-    else if ($('sober').checked) note='The gold outline marks the same letter at 0.00%.';
+    else if (!supported) note='This browser displays the live type without guides.';
+    else if ($('sober').checked) note='The gold outline marks the same letter at 0.0‰.';
     else if (noteForSign) note=noteForSign;
     else if (letter.face.startsWith('textura-') && '&⁊'.includes(c)) note='The Tironian et means “and”. Type & for this form in Textura. Choose ss03 for an ampersand.';
     else if (letter.face.startsWith('textura-') && ',:;'.includes(c)) note='In Textura the comma, colon and semicolon share a medieval pause mark, the punctus elevatus.';
@@ -512,7 +403,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     else if (c==='⸗') note='The double oblique hyphen marks a word break at the end of a line. This sign stays double with ss03.';
     else if ((letter.face.startsWith('textura-') || ['italic','corsiva'].includes(letter.face)) && '-‐‑'.includes(c)) note='In this hand a typed hyphen gives two rising strokes. Choose ss03 for a single hyphen.';
     else if (c==='ȷ') note='Dotless j. Compare it with j and with the stem of ĵ, where the circumflex replaces the dot.';
-    else note='Use the slider to change the stroke, or choose Points to inspect the curves.';
+    else note='Move the dial to change the stroke, or see how the letter joins its neighbours in context.';
     recipe.textContent=note;
     if (word && court) {
       const tester=make('a','Try joins (dlig) and word endings (ss03) in the Court tester.');
@@ -557,7 +448,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     letter.mode=btn.dataset.mode;
     updateLetter();
   });
-  for(const id of ['points','guides','sober']) $(id).onchange=()=>{
+  for(const id of ['guides','sober']) $(id).onchange=()=>{
     letterSettings();
     drawLetter();
   };
@@ -804,13 +695,6 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   $('glyph-next').onclick=()=>stepKey(1);
   board.onkeydown=e=>{
     if(e.metaKey || e.ctrlKey || e.altKey) return;
-    if(currentPlot && collection==='letters' && e.shiftKey && e.key.startsWith('Arrow')) {
-      e.preventDefault();
-      const axis=e.key==='ArrowUp'||e.key==='ArrowDown'?1:0;
-      focus[axis]=Math.max(0,Math.min(1,focus[axis]+(e.key==='ArrowLeft'||e.key==='ArrowUp'?-.05:.05)));
-      magnify();
-      return;
-    }
     if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
       e.preventDefault();
       stepKey(e.key==='ArrowRight'?1:-1);
@@ -831,6 +715,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     }
     const single=next==='letters';
     collection=next;
+    if(single&&(remember||location.hash===anchors.letters))PromilleSign.select(letter.face);
     requestId++;
     bench.dataset.page=next;
     switchSet.forEach(b=>pressed(b,b.dataset.collection===next));
@@ -868,7 +753,10 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     a.addEventListener('click',e=>{
       if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const page=Object.keys(anchors).find(k=>anchors[k]===a.hash);
-      if (a.dataset.letterFace) letter.face=a.dataset.letterFace;
+      if (a.dataset.letterFace) {
+        letter.face=a.dataset.letterFace;
+        PromilleSign.select(letter.face);
+      }
       showPage(page);
     });
   });

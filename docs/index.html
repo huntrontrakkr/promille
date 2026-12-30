@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#500c21">
-  <title>Promille — Handwriting with a blood alcohol axis</title>
-  <meta name="description" content="Eight variable handwriting styles. Turn up the blood alcohol axis, spill ink on a New Year’s invitation and try the pen on different papers. Free under the SIL Open Font License.">
+  <title>Promille — The higher the proof, the shakier the hand</title>
+  <meta name="description" content="Eight variable hands, one blood alcohol dial. Try the letters at 0.6‰, spill ink on a New Year’s invitation and download the fonts under the SIL Open Font License.">
   <link rel="canonical" href="https://huntrontrakkr.github.io/promille/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Promille — Handwriting with a blood alcohol axis">
+  <meta property="og:title" content="Promille — The higher the proof, the shakier the hand">
   <meta property="og:description" content="Eight handwriting styles and three companion families. Try the variable fonts and download the collection.">
   <meta property="og:image" content="https://huntrontrakkr.github.io/promille/assets/cover.png">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Promille in a copperplate hand, with pen flourishes on a burgundy background.">
   <meta property="og:url" content="https://huntrontrakkr.github.io/promille/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=sign1" type="image/svg+xml">
   <script>
     if ((!location.hash || location.hash==='#top') && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
       document.documentElement.classList.add('opening');
@@ -26,12 +26,12 @@
   <link rel="preload" href="assets/evenlode/EvenlodeReading-Roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="evenlode.css">
   <link rel="stylesheet" href="fonts.css?v=1001">
-  <link rel="stylesheet" href="style.css?v=1001a">
-  <link rel="stylesheet" href="studio.css?v=1001b">
-  <link rel="stylesheet" href="methods.css">
-  <link rel="stylesheet" href="viewer.css?v=1001">
+  <link rel="stylesheet" href="style.css?v=sign1">
+  <link rel="stylesheet" href="studio.css?v=pm1">
+  <link rel="stylesheet" href="methods.css?v=print1">
+  <link rel="stylesheet" href="viewer.css?v=pm1">
   <link rel="stylesheet" href="pages.css?v=1001b">
-  <link rel="stylesheet" href="tester.css?v=1001a">
+  <link rel="stylesheet" href="tester.css?v=pm1">
   <noscript>
     <style>
       .instrument, .tester-controls, .hand-nav, #hand-switch, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, #pages, .animated, .masthead nav {display:none}
@@ -42,34 +42,39 @@
     </style>
   </noscript>
   <script defer src="specimen-data.js?v=1001"></script>
+  <script defer src="scale.js?v=pm1"></script>
+  <script defer src="sign.js?v=sign1"></script>
   <script defer src="marks.js?v=1001"></script>
   <script defer src="grid-data.js?v=1001"></script>
   <script defer src="page-turn.js"></script>
   <script defer src="outlines.js?v=1001"></script>
   <script defer src="viewer-data.js?v=1001"></script>
-  <script defer src="viewer.js?v=1001c"></script>
-  <script defer src="tester.js?v=1001c"></script>
-  <script defer src="site.js?v=1001c"></script>
+  <script defer src="viewer.js?v=sign1"></script>
+  <script defer src="tester.js?v=sign1"></script>
+  <script defer src="site.js?v=pm1"></script>
   <script defer src="penmotion.js"></script>
   <script defer src="assets/pen/promille.js"></script>
   <script defer src="assets/pen/cheers.js"></script>
   <script defer src="assets/pen/band.js"></script>
   <script defer src="wetink.js?v=1001b"></script>
   <script defer src="press.js?v=1001"></script>
-  <script defer src="prints.js?v=1001b"></script>
+  <script defer src="prints.js?v=trim2"></script>
   <script defer src="positions.js?v=1001b"></script>
-  <script defer src="sheets.js?v=1001b"></script>
-  <script defer src="folio.js?v=1001c"></script>
+  <script defer src="sheets.js?v=pm1"></script>
+  <script defer src="folio.js?v=sign1"></script>
   <script defer src="page-data.js?v=1001b"></script>
-  <script defer src="pages.js?v=1001c"></script>
-  <script defer src="studio.js?v=1001c"></script>
-  <script defer src="methods.js"></script>
+  <script defer src="pages.js?v=sign1"></script>
+  <script defer src="studio.js?v=sign1"></script>
+  <script defer src="methods.js?v=pm2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#tester">Skip to the type tester</a>
   <div class="wine introduction">
     <header class="shell masthead">
-      <a class="brand" href="#top" aria-label="Promille home"><img src="assets/permille.svg" alt="" width="41" height="40"><span>Promille</span></a>
+      <div class="brand">
+        <button id="change-mark" type="button" aria-label="Change per mille sign" disabled><img src="assets/permille.svg?v=sign1" alt="" width="34" height="42"></button>
+        <a href="#top" aria-label="Promille home">Promille</a>
+      </div>
       <nav id="navigation" aria-label="Main">
         <a href="#specimens">Specimens</a><a href="#studio">Ink studio</a><a href="#tester">Type tester</a><a href="#characters">Glyphs</a><a href="#methods">Methods</a>
       </nav>
@@ -86,7 +91,7 @@
         <span id="live-title" aria-hidden="true">Promille</span>
         <canvas id="signature" class="animated" aria-hidden="true"></canvas>
       </h1>
-      <p class="tagline">Handwriting with a <em>blood alcohol axis.</em></p>
+      <p class="tagline">The higher the proof, <em>the shakier the hand.</em></p>
       <button type="button" id="replay-title" hidden aria-label="Replay the Promille signature">
         <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M3 9A7 7 0 1 1 4.2 14M3 3.5V9h5.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -98,26 +103,26 @@
     <div class="shell dial">
       <div class="measure">
         <label class="cap" for="level">Blood alcohol</label>
-        <div><output id="percent" for="level">0.00%</output> <span id="permille">0.0‰</span></div>
+        <div><output id="permille" for="level">0.6‰</output></div>
       </div>
       <div class="ruler">
         <div class="track">
           <div class="ticks" aria-hidden="true"></div>
-          <input id="level" type="range" min="0" max="0.5" step="0.001" value="0" aria-describedby="measure-note">
+          <input id="level" type="range" min="0" max="5" step="0.005" value="0.6" aria-valuetext="0.6 per mille" aria-describedby="measure-note">
         </div>
-        <div class="tick-labels" aria-hidden="true"><span>Sober</span><span>0.10</span><span>0.20</span><span>0.30</span><span>0.40</span><span>Absolute mess</span></div>
+        <div class="tick-labels" aria-hidden="true"><span>Sober</span><span>1‰</span><span>2‰</span><span>3‰</span><span>4‰</span><span>5‰<b> · Absolute mess</b></span></div>
       </div>
       <button id="play" class="play" type="button" aria-label="Play the handwriting changes" aria-pressed="false">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="start" d="M5 2.8 17 10 5 17.2Z"/><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><span>Play</span>
       </button>
     </div>
-    <span class="sr" id="measure-note">Move the slider to change the writing throughout the page. This is a type design simulation.</span>
+    <span class="sr" id="measure-note">The page opens at 0.6 per mille, the Spencerian preset called The Peak. This simulated setting controls the page except for the independent type tester and fixed specimens.</span>
   </div>
   <main>
     <section id="specimens" class="folio" aria-labelledby="folio-heading">
       <div class="shell heading">
         <h2 id="folio-heading">A night in ink</h2>
-        <p>Swipe the cards or tap to spill ink. Meet Promille Court in <a href="?print=charter#rack" id="meet-court">the decree</a> and <a href="#writ">the writ</a>.</p>
+        <p>Swipe the cards or tap to spill ink.</p>
       </div>
       <div class="shell folio-desk">
         <div id="print-space"><div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div></div>
@@ -163,7 +168,7 @@
       <div class="shell section">
         <div class="heading">
           <h2 id="studio-heading">Ink studio</h2>
-          <p>Flood the nib and watch the ink soak in. Swipe to change samples or tap to add a splash. <a class="filter-link" href="#ink-filter">How the ink filter was trained</a></p>
+          <p>Flood the nib and watch the ink soak in. Swipe to change samples or tap to add a splash. <span class="filter-links"><a class="filter-link" href="#ink-filter">How the ink filter was trained</a><a class="filter-link" href="#filter-kit">Try it on a photo</a></span></p>
         </div>
         <div class="ink-desk">
           <div class="sheet-column">
@@ -238,7 +243,7 @@
       <div class="shell page-desk">
         <div class="page-index">
           <h2 id="pages-title">Word by word</h2>
-          <p>The pen slips a little more with each word, from 0.00% to 0.50%. Tap a word to read it or swipe to turn the page.</p>
+          <p>The pen slips a little more with each word, from 0.0‰ to 5.0‰. Tap a word to read it or swipe to turn the page.</p>
           <div id="page-picker" role="group" aria-label="Choose a full page">
             <button type="button" data-page="letter" aria-pressed="true">
               <img src="assets/pages/letter.webp" loading="lazy" width="64" height="94" alt="">
@@ -377,6 +382,13 @@
         <p>Promille brings together Executive, Spencerian, Italic, Italic Corsiva, Textura Book, Textura Colophon, Arris and Court. Enable JavaScript for the live tester or <a href="#download">download the fonts</a> directly.</p>
       </noscript>
     </section>
+    <aside class="shell hand-record" aria-labelledby="record-title" hidden>
+      <div>
+        <h3 id="record-title"></h3>
+        <div id="record-facts"></div>
+      </div>
+      <p id="record-text"></p>
+    </aside>
     <section class="extras" id="ornaments" aria-labelledby="extras-heading">
       <span id="flourishes"></span><span id="inkblots"></span>
       <div class="shell section" id="characters">
@@ -397,7 +409,6 @@
               <div id="drawing-page" aria-hidden="true">
                 <div id="letter-proof">
                   <svg id="letter-view" class="writing"><g id="guide-lines"></g><g id="letter-ink"><path id="sober-path"></path><path id="glyph-path"></path><text id="glyph-text" font-size="1000"></text></g></svg>
-                  <canvas id="nodes"></canvas>
                 </div>
                 <span id="ornament" hidden></span>
               </div>
@@ -426,7 +437,6 @@
               </div>
               <div class="guide-choices">
                 <label><input id="guides" type="checkbox" checked>Guides</label>
-                <label><input id="points" type="checkbox">Points</label>
                 <label><input id="sober" type="checkbox">Sober behind</label>
               </div>
               <div id="glyph-groups" role="group" aria-label="Character sets"></div>
@@ -453,13 +463,14 @@
         <p class="note-intro">Compare <i>Dear friends</i> with <i>Happy New Year!</i> Every line of the note is set at the same size.</p>
         <p>Each letter was planned as a sequence of strokes, then written by a simulated hand. As the <code>BLAC</code> setting rises, the hand reacts later, corrects harder and sometimes lifts the nib halfway through a stroke.</p>
         <p>When the hand hesitates, ink pools under the nib. In the <a href="#studio">ink studio</a> you can watch what happens after the pen leaves the page.</p>
-        <p class="small">Promille takes its name from the per mille sign, ‰. The dial runs from 0.00% to 0.50% (5‰). Its upper reaches are an artistic extrapolation.</p>
+        <p class="small">Promille means “per thousand”. The dial opens at 0.6‰, a setting called The Peak in Spencerian.</p>
+        <p class="axis-limit"><i>Why go all the way to 5‰?</i> Beyond 2‰, the published findings were exaggerated until the handwriting fell apart. At 5‰ even the pen denies signing anything. Best leave that experiment to the type.</p>
         <button type="button" class="under" id="read-more" aria-expanded="false" aria-controls="technique">Using the axis in CSS</button>
         <div id="technique" hidden>
-          <p>Import the included stylesheet, then set a value between 0 and 0.5. Keep the four letters of the axis tag uppercase.</p>
+          <p>In 1.001, divide the dial reading by ten to get the CSS value. The example follows the dial.</p>
           <pre><code>.note {
   font-family: "Promille Executive";
-  font-variation-settings: "BLAC" <span id="code-level">0</span>;
+  font-variation-settings: "BLAC" <span id="code-level">0.06</span>;
 }</code></pre>
           <button class="under" id="copy-css" type="button">Copy CSS</button>
           <span class="small" id="css-result" role="status"></span>
@@ -477,45 +488,67 @@
             <div class="method-copy">
               <h3 id="motion-heading">Reconstructing the hand</h3>
               <p id="copybook" tabindex="-1">Over several months, strokes were traced by hand from a <a href="https://searcharchives.bl.uk/catalog/032-001983538">lectionary copied in Mons in 1269</a>, manuals by <a href="https://archive.org/details/laoperinadiludou00arri">Arrighi</a> and <a href="https://archive.org/details/ilperfettocancel00cres">Cresci</a>, an <a href="https://archive.org/details/compendium-of-spencerian-or-semi-angular-penmanship">1866 copybook</a> and modern handwriting. Court’s narrow counters were studied in English records from 1429 and 1502.</p>
-              <p>Each letter was encoded as position vectors. Speed, nib angle and pressure were inferred from stroke length and pen geometry. In Spencerian, pressure was read from the engraved line width. In Flourishes, fine turns were varied by a stroke model trained on historical penmanship.</p>
-              <p>The strokes were replayed in a physical model of the hand. Inertia, muscle stiffness and nib drag were calculated 2,500 times per second. Corrections lagged by 90–130 ms.</p>
-              <p>Even a steady stroke needs enough points to trace its eventual tremor. Regular spacing compresses well. In one trial, removing points made the Spencerian web font 11.5% larger.</p>
-              <p id="handwriting" tabindex="-1">Variation in <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">letter size</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">fine tremor</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">slower sway</a> was modelled separately. Twenty participants wrote four cursive <i>l</i>’s before and after vodka and orange juice. Beyond 0.20%, the model is largely conjecture. It was extended to 0.50% for typographic reasons.</p>
+              <p>Each stroke was stored as a sequence of position vectors. Speed, nib angle and pressure were inferred from length, curvature and line width. In Spencerian, a swelling downstroke was read as a rise in pressure.</p>
+              <p>The path was replayed by a simulated hand. Inertia, muscle stiffness and nib drag were calculated 2,500 times a second. A correction arrived 90–130 milliseconds late, sometimes after the next stroke had begun.</p>
+              <p>Closely spaced points let a smooth curve develop a tremor. Regular spacing also compresses well. Removing points made one Spencerian web font 11.5% larger.</p>
+              <p id="handwriting" tabindex="-1">The motion model was based on published results. In a <a href="https://pubmed.ncbi.nlm.nih.gov/19395108/">2009 study by Phillips and colleagues</a>, four cursive <i>l</i>’s revealed a stronger oscillation near 4 Hz. In the model, that slow wobble was varied separately from the <a href="https://pubmed.ncbi.nlm.nih.gov/8003313/">reduction in fine tremor</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/16272185/">increase in letter size</a> reported elsewhere.</p>
             </div>
             <figure class="loop-proof">
               <figcaption class="cap">Promille Spencerian</figcaption>
               <div class="loop-pair" role="img" aria-label="Four lowercase l’s set twice in Promille Spencerian. The second line grows taller and less regular as the setting rises.">
                 <div class="loop-line">
-                  <span>0.00%</span>
+                  <span>0.0‰</span>
                   <svg viewBox="-135 -1555 5420 1800" aria-hidden="true">
                     <text class="writing" font-size="1500" style="--level:0">llll</text>
                   </svg>
                 </div>
                 <div class="loop-line">
-                  <span id="loop-level">0.048%</span>
+                  <span id="loop-level">0.48‰</span>
                   <svg viewBox="-135 -2835 5420 3080" aria-hidden="true">
                     <text class="writing" font-size="1500" id="loop-letters" style="--level:0.048">llll</text>
                   </svg>
                 </div>
               </div>
               <div class="method-switch" id="loop-settings" role="group" aria-label="Axis setting for the second line" hidden>
-                <button type="button" data-loop="0.048" aria-pressed="true">0.048%</button>
-                <button type="button" data-loop="0.12" aria-pressed="false">0.12%</button>
-                <button type="button" data-loop="0.20" aria-pressed="false">0.20%</button>
-                <button type="button" data-loop="0.23" aria-pressed="false">0.23%</button>
-                <button type="button" data-loop="0.35" aria-pressed="false">0.35%</button>
-                <button type="button" data-loop="0.50" aria-pressed="false">0.50%</button>
+                <button type="button" data-loop="0.048" aria-pressed="true">0.48‰</button>
+                <button type="button" data-loop="0.12" aria-pressed="false">1.2‰</button>
+                <button type="button" data-loop="0.20" aria-pressed="false">2.0‰</button>
+                <button type="button" data-loop="0.23" aria-pressed="false">2.3‰</button>
+                <button type="button" data-loop="0.35" aria-pressed="false">3.5‰</button>
+                <button type="button" data-loop="0.50" aria-pressed="false">5.0‰</button>
               </div>
-              <p class="method-caption" id="loop-caption" aria-live="polite">The four-loop exercise, set in type at the study’s peak of 0.048%. Both lines are the same size.</p>
+              <p class="method-caption" id="loop-caption" aria-live="polite">A simulation of the 2009 writing task at the study’s reported peak of 0.48‰. Both lines are set in Spencerian at the same size.</p>
             </figure>
           </section>
           <section id="ink-filter" class="method-row" aria-labelledby="filter-heading" tabindex="-1">
             <div class="method-copy">
               <h3 id="filter-heading">How the ink filter was trained</h3>
-              <p>At 0.23%, the hand was told to “hold still” on an Arris <i>t</i>. In 93 ms the nib drifted 0.107 mm. The ink pool more than tripled.</p>
-              <p>Ink drying was simulated on 1,077 sheets at five micrometres per cell. A four-level U-Net was trained to predict stains from nib footprints, edge distances and 13 settings.</p>
-              <p>Two smaller networks judged the grain at different scales.</p>
-              <p id="the-spill" tabindex="-1">For custom lettering, textures are sampled from 96 <a href="#studio">pre-rendered ink proofs</a>.</p>
+              <p>In a simulated Arris <i>t</i> at 2.3‰, a 93-millisecond pause let the ink pool more than triple. The pen had moved just 0.107 mm.</p>
+              <p>On a 5 µm grid, the ink film was followed as it spread, soaked into paper and lost water to evaporation. Dye was carried along the fibres and left behind as the ink thickened. The results from 1,077 simulated sheets were distilled into a four-level U-Net.</p>
+              <p>Three maps describe the nib footprint and the distance to its edge, inside and out. Four noise maps supply variation. The pen, ink, paper, drying time and pixel size are encoded in 13 numbers.</p>
+              <figure class="ink-model" aria-labelledby="model-caption">
+                <div class="model-heading"><span>U-Net</span><span>374,913 parameters</span></div>
+                <svg viewBox="0 0 360 169" role="img" aria-labelledby="network-title network-desc">
+                  <title id="network-title">From nib footprint to ink stain</title>
+                  <desc id="network-desc">Three shape maps and four noise maps enter a four-level U-Net. Thirteen settings modulate each level. Channel counts go from 16 through 32 and 64 to 96, then back to 16. Matching layers are linked across the U. One map of ink darkness comes out.</desc>
+                  <defs>
+                    <marker id="skip-tip" markerWidth="5" markerHeight="6" refX="4.4" refY="3" orient="auto"><path d="M0 0L5 3L0 6Z" fill="#a26728"/></marker>
+                    <marker id="ink-tip" markerWidth="5" markerHeight="6" refX="4.4" refY="3" orient="auto"><path d="M0 0L5 3L0 6Z" fill="#632139"/></marker>
+                  </defs>
+                  <g class="connections"><path class="skip-edge" d="M57 42H301" marker-end="url(#skip-tip)"/><path d="M50 53L66 64" marker-end="url(#ink-tip)"/><path class="skip-edge" d="M105 78H253" marker-end="url(#skip-tip)"/><path d="M98 89L114 100" marker-end="url(#ink-tip)"/><path class="skip-edge" d="M153 114H205" marker-end="url(#skip-tip)"/><path d="M146 125L162 136" marker-end="url(#ink-tip)"/><path d="M194 139L210 128" marker-end="url(#ink-tip)"/><path d="M242 103L258 92" marker-end="url(#ink-tip)"/><path d="M290 67L306 56" marker-end="url(#ink-tip)"/><path d="M36 20V29" marker-end="url(#ink-tip)"/><path d="M324 31V21" marker-end="url(#ink-tip)"/></g>
+                  <g class="layer"><g transform="translate(36 42)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">16</text></g><g transform="translate(84 78)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">32</text></g><g transform="translate(132 114)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">64</text></g><g transform="translate(180 150)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">96</text></g><g transform="translate(228 114)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">64</text></g><g transform="translate(276 78)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">32</text></g><g transform="translate(324 42)"><rect x="-19" y="-11" width="38" height="22" rx="2"/><text y="5">16</text></g></g>
+                  <g class="network-labels">
+                    <text x="36" y="14">7 maps</text><text x="324" y="14">1 stain</text>
+                    <text x="180" y="15" class="cross">Skip connections</text>
+                    <path stroke="#a26728" fill="none" d="M180 21v15"/>
+                    <text x="50" y="132">Encode</text>
+                    <text x="310" y="132">Decode</text>
+                  </g>
+                </svg>
+                <figcaption id="model-caption">Channels at each scale. The gold paths carry fine detail across the network.</figcaption>
+              </figure>
+              <p>The U-Net was first trained to predict a smooth stain. Grain was restored by adversarial training, with two discriminators judging patches at full and half scale. Only the U-Net is needed to print.</p>
+              <p id="the-spill" tabindex="-1">For custom text, grain is sampled from 96 <a href="#studio">prepared proofs</a>. For a fresh prediction, <a href="#filter-kit">try the filter</a>.</p>
             </div>
             <figure class="ink-lessons">
               <figcaption>
@@ -540,12 +573,30 @@
                   <figcaption>Smooth model</figcaption>
                 </figure>
                 <figure>
-                  <img loading="lazy" width="172" height="172" src="assets/methods/o-grain.webp" alt="The trained filter restores grain along the edges and pale joins of the o.">
+                  <img loading="lazy" width="172" height="172" src="assets/methods/o-grain.webp" alt="The textured model restores grain along the edges and pale joins of the o.">
                   <figcaption>Final filter</figcaption>
                 </figure>
               </div>
-              <p class="method-caption" id="ink-detail" aria-live="polite">At the foot of the <i>o</i>, the grain returns in the final pass.</p>
+              <p class="method-caption" id="ink-detail" aria-live="polite">The same <i>o</i> on hard paper. Compare the grain at its foot in the simulation and the two predictions.</p>
             </figure>
+          </section>
+          <section class="filter-kit" id="filter-kit" aria-labelledby="kit-heading" tabindex="-1">
+            <div>
+              <h3 id="kit-heading">Take the ink with you</h3>
+              <p>Print the New Year’s Eve fireworks over Sydney in four inks. Inspect each plate or try a photo of your own. Your pictures stay on your device.</p>
+              <div class="kit-try">
+                <a class="pill" id="try-filter" href="ink-filter/examples/" aria-describedby="engine-size">Try the filter</a>
+                <span id="engine-size">Preview under 1 MB · 15 MB to run the filter</span>
+              </div>
+              <a class="kit-guide" href="https://github.com/huntrontrakkr/promille/tree/ink-filter-v1.0.0/ink-filter#readme">Code examples and installation</a>
+            </div>
+            <div class="kit-files">
+              <p>Both downloads include the two 8-bit models, hatching and colour layers for CMY, CMYK and RGB.</p>
+              <a href="https://github.com/huntrontrakkr/promille/releases/download/ink-filter-v1.0.0/promille_ink_filter-1.0.0-py3-none-any.whl" data-filter="python"><span>Python</span><small>WHL · 738 KB</small></a>
+              <a href="https://github.com/huntrontrakkr/promille/releases/download/ink-filter-v1.0.0/promille-ink-filter-1.0.0.tgz" data-filter="browser"><span>JavaScript + TypeScript</span><small>TGZ · 742 KB</small></a>
+              <a href="https://github.com/huntrontrakkr/promille/releases/download/ink-filter-v1.0.0/Promille-Ink-Filter-1.0.0.zip" data-filter="source"><span>Source and models</span><small>ZIP · 910 KB</small></a>
+              <div><a href="https://github.com/huntrontrakkr/promille/releases/tag/ink-filter-v1.0.0">Ink Filter 1.0.0 · MIT</a><a href="https://github.com/huntrontrakkr/promille/releases/download/ink-filter-v1.0.0/SHA256SUMS.txt" data-filter="checksums">Checksums</a></div>
+            </div>
           </section>
           <button type="button" class="under" id="close-methods" hidden>Close methods</button>
         </div>
@@ -590,6 +641,7 @@
           </div>
         </details>
         <p class="footnote">Desktop files include the extra pen controls available for each style. The web editions keep the blood alcohol axis. Both Ink fonts contain fixed marks.</p>
+        <p class="get-filter"><a href="#filter-kit">Try the photo filter or download the code</a></p>
         <footer>
           <span>Promille 1.001</span>
           <div><a href="#methods">Inside the pen</a><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.001">Release notes</a><a href="#top">Back to top</a></div>

@@ -207,21 +207,33 @@ const PROMILLE_PRINTS = (() => {
         hand('corsiva','Yours, until midnight.',387,488,545,82,red)+'</g>';
     }
   };
+  // Each ray stops short of the inner rule, even in an unmasked SVG.
+  function nightSky() {
+    const count=132, x=500, y=310, inset=30;
+    return '<g class="sunburst" stroke="#a27855" stroke-width="1.15">'+loop(count,i=>{
+      const a=i*2*Math.PI/count, dx=Math.sin(a), dy=-Math.cos(a);
+      const reach=Math.min((x-inset)/Math.abs(dx),((dy<0?y:625-y)-inset)/Math.abs(dy));
+      const at=r=>(x+dx*r).toFixed(2)+' '+(y+dy*r).toFixed(2);
+      const end=reach-(i%2?Math.min(13,(reach-263)*.25):0);
+      return '<path d="M'+at(263)+'L'+at(end)+'"/>';
+    })+'</g>';
+  }
   const last = {
     id:'midnight',title:'The last page',face:'Textura Colophon',
     alt:'Finis. The last page of the old year, printed in gold under a midnight sky.',
     color:'#e1b462',stock:'#241c36',
     draw:()=>{
       const light='#f9d58a', lilac='#d3bada';
-      return rays(500,310,132,283,552,'#a27855',1.15)+
-        dot(500,310,276,'none',light,1.6)+dot(500,310,266,'none',light,1)+
-        loop(60,i=>`<g transform="rotate(${6*i} 500 310)">${path('M500 49V'+(i%5===0?'69':'56'),light,i%5===0?3.6:1.7)}</g>`)+
-        loop(12,i=>`<g transform="rotate(${30*i} 500 310)">${glint(500,24,i%3===0?13:6,light)}</g>`)+
+      return box(16,16,968,593,'none','#a27855',1.8)+box(22,22,956,581,'none',light,1)+
+        nightSky()+
+        dot(500,310,256,'none',light,1.6)+dot(500,310,246,'none',light,1)+
+        loop(60,i=>`<g transform="rotate(${6*i} 500 310)">${path('M500 69V'+(i%5===0?'89':'76'),light,i%5===0?3.6:1.7)}</g>`)+
+        loop(12,i=>`<g transform="rotate(${30*i} 500 310)">${glint(500,39,i%3===0?9:5,light)}</g>`)+
         dot(500,139,36,light)+dot(514,127,32,'#241c36')+glint(536,130,12,lilac)+
         glint(427,128,8,light)+glint(576,162,5,lilac)+
         hand('textura-colophon','Finis',267,204,466,189,'#ffdeb1')+
         type('THE OLD YEAR',500,460,26,light,4)+type('31 · XII',500,500,22,lilac,2,true)+
-        corners(glint(49,54,14,light)+glint(108,72,6,lilac)+dot(75,33,2.5,light)+dot(39,103,3,light));
+        corners(glint(58,57,14,light)+glint(118,78,6,lilac)+dot(82,40,2.5,light)+dot(44,109,3,light));
     }
   };
   return [toast,charter,ticket,menu,tab,page,vow,last];
