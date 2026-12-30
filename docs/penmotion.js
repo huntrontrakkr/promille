@@ -160,6 +160,9 @@
     const count = total(model.counts);
     const knots = model.steps;
     const tracks = model.tracks.map(row => unpack(row, 5, count));
+    // Retain fractions of a font unit when a detail is drawn under magnification.
+    if (model.precision) for (const row of tracks)
+      for (let i=0; i<row.length; i++) row[i] /= model.precision;
     const drops = model.drops.map(piece => {
       const size = total(piece.counts);
       const empty = new Float32Array(size*2);
@@ -306,7 +309,9 @@
       ctx.resetTransform(); ctx.clearRect(0,0,width,height);
       ctx.setTransform(scale,0,0,scale,(width-w*scale)/2-x*scale,(height-h*scale)/2-y*scale);
       ctx.fillStyle = opt.ink;
-      if (name === 'band') {
+      if (flourish && opt.drawStroke) {
+        opt.drawStroke(ctx, f, flourish.duration, (time, tip) => quillAt(ctx, flourish, time, tip));
+      } else if (name === 'band') {
         quillAt(ctx, flourish, f*(flourish.duration+125), wantTip && opt.accent);
       } else {
         const letterEnd = name === 'cheers' ? .675 : 1;

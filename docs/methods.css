@@ -1,0 +1,199 @@
+/* The fold below the note */
+.filter-link {display:block; width:fit-content; color:var(--gold); font:1rem/1.4 var(--sans); margin-top:.75em}
+#methods {
+  --blue:#223763;
+  --claret:#821b34;
+  --column-gap:clamp(36px,6vw,94px);
+  --page-gap:clamp(44px,5.2vw,80px);
+  width:100%;
+  min-width:0;
+  grid-column:1/-1;
+  border-block:1px solid var(--wine);
+}
+#methods summary {
+  font-size:clamp(1.8rem,3.3vw,3rem);
+  font-variation-settings:"opsz" 36;
+  padding:clamp(20px,2.15vw,36px) 0;
+}
+#methods summary::after {font:300 .96em/1 var(--sans); padding-right:.12em}
+#methods summary:hover, #methods a:hover {color:var(--claret)}
+#methods[open] summary {border-bottom:1px solid var(--line)}
+.method-pages {
+  font:400 clamp(20px,1.54vw,23px)/1.4 var(--serif);
+  font-variation-settings:"opsz" 21;
+  letter-spacing:-.004em;
+  text-wrap:pretty;
+}
+#methods .cap {color:var(--claret); font:500 .85rem/1.4 var(--sans); letter-spacing:.16em}
+#methods h3 {
+  margin:.28em 0 .53em;
+  font:400 clamp(2.5rem,4.3vw,4.1rem)/1.04 var(--serif);
+  font-variation-settings:"opsz" 36;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  color:var(--wine);
+}
+#methods a {color:var(--wine); text-underline-offset:.155em; text-decoration-color:#9e615f}
+.method-row, .method-columns {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:var(--column-gap);
+}
+.method-row {
+  align-items:center;
+  padding-block:var(--page-gap);
+}
+.method-copy p+p {margin-top:.78em}
+.hand-story {grid-template-rows:auto auto; row-gap:.78em}
+.hand-story .study-start {align-self:end}
+.hand-story .method-copy {align-self:start}
+.hand-story .loop-proof {grid-column:2; grid-row:1/3}
+#methods .loop-proof {
+  padding:clamp(20px,2.5vw,42px) 7% 24px;
+  background:#f9f2e0 url("assets/grain.svg");
+  border:1px solid #ddcba9;
+  text-align:center;
+}
+.loop-pair {margin:6% 0; color:var(--blue)}
+.loop-line {
+  display:grid;
+  grid-template-columns:22% 78%;
+  align-items:end;
+  position:relative;
+}
+.loop-line::after {
+  content:"";
+  position:absolute;
+  width:100%;
+  border-bottom:1px solid #a0704a55;
+  bottom:11.6667%;
+}
+.loop-line+.loop-line::after {bottom:8.4%}
+.loop-line span {
+  color:var(--wine);
+  font:500 clamp(.84rem,1.22vw,1.15rem)/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;
+  align-self:center;
+  margin-top:10%;
+  text-align:left;
+}
+.loop-line svg {width:100%; display:block; overflow:hidden; pointer-events:none}
+/* The Spencerian wordmark subset already includes all four joined l forms. */
+.loop-line text {font-family:"Promille Title",cursive; fill:currentColor; letter-spacing:normal}
+.method-switch {
+  display:flex;
+  justify-content:center;
+  gap:4px;
+  font:500 1rem/1.2 var(--sans);
+  letter-spacing:normal;
+  color:var(--wine);
+}
+.method-switch button {
+  min-height:44px;
+  min-width:44px;
+  border:1px solid transparent;
+  border-radius:999px;
+}
+#loop-settings button {padding:.45em clamp(11px,1.4vw,24px)}
+.method-switch button:hover {border-color:var(--wine)}
+.method-switch button[aria-pressed=true] {background:var(--wine); color:var(--paper)}
+.method-switch button:focus-visible {outline-color:var(--wine); outline-offset:2px}
+.method-caption {
+  font:italic clamp(17px,1.3vw,20px)/1.32 var(--serif);
+  font-variation-settings:"opsz" 18;
+  margin:1em auto 0;
+  max-width:36em;
+  color:var(--faint);
+  text-align:center;
+  text-wrap:balance;
+}
+.pause-story {padding-top:0}
+.pause-story h4 {
+  color:var(--wine);
+  font:400 clamp(1.85rem,2.65vw,2.6rem)/1.12 var(--serif);
+  font-variation-settings:"opsz" 26;
+  margin:0 0 .55em;
+  text-wrap:balance;
+}
+#pause-stroke {display:block; width:100%; aspect-ratio:620/340}
+.filter-story {border-block:1px solid var(--line); padding-block:var(--page-gap)}
+.filter-story:focus {outline:none}
+.ink-lessons {
+  background:#f9f2e0;
+  margin-block:clamp(30px,3.3vw,50px);
+  padding:clamp(20px,2.3vw,36px);
+  border:1px solid #ddcba9;
+  color:var(--wine);
+}
+.ink-lessons>figcaption, .drop-proof figcaption, .pause-proof figcaption {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:.72em;
+}
+.ink-lessons>figcaption {font-size:clamp(1.45rem,2.2vw,2rem); font-variation-settings:"opsz" 26; text-align:center; text-wrap:balance}
+#ink-letters {font:1.7rem/1 var(--serif)}
+#ink-letters button {padding:0 0 .15em}
+.ink-stages {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px 2%;
+  text-align:center;
+  margin:2.6% auto 0;
+}
+.ink-stages img {width:100%; height:auto; aspect-ratio:1}
+.ink-stages figcaption {margin-top:.55em; font:500 clamp(.93rem,1.24vw,1.16rem)/1.35 var(--sans)}
+.ink-lessons .method-caption {margin-top:1.45em}
+.studio-connection {
+  margin:1.8em auto 0;
+  max-width:44em;
+  padding-inline-start:1.3em;
+  border-left:2px solid #c09863;
+  color:var(--faint);
+}
+.drop-story .method-copy, .pause-story .method-copy {grid-area:1/2}
+.drop-story:not(:has(.drop-proof:not([hidden]))), .pause-story:not(:has(.pause-proof:not([hidden]))) {display:block; max-width:38em}
+.drop-proof, .pause-proof {grid-area:1/1; color:var(--wine)}
+#drop-field {position:relative; aspect-ratio:1.55; background:url("assets/grain.svg")}
+.drop-proof figcaption, .pause-proof figcaption {border-top:1px solid var(--line); border-bottom:0; padding:.55em 0 0; font-style:italic; font-size:1.2rem}
+#close-methods, #drop-replay, #pause-replay {font:1rem/1.3 var(--sans); color:var(--wine); min-height:44px}
+#close-methods {display:block; margin:0 auto 1.65em}
+@media (min-width:821px) and (max-width:1120px) {
+  .masthead {gap:1.7vw}
+  .masthead nav {gap:1.9vw}
+  .masthead .pill {padding-inline:1.1em}
+}
+@media (min-width:821px) and (max-width:920px) {
+  .masthead nav a,.masthead .pill {font-size:.9rem}
+  .masthead nav {gap:1.55vw}
+}
+@media (max-width:820px) {
+  .method-row, .method-columns {grid-template-columns:1fr}
+  .method-row {row-gap:1.35em}
+  .method-columns {row-gap:.78em}
+  .hand-story {grid-template-rows:auto}
+  .drop-story .method-copy, .pause-story .method-copy, .drop-proof, .pause-proof, .hand-story .loop-proof {grid-area:auto}
+  .loop-proof, .drop-proof, .pause-proof {width:min(100%,500px); margin-inline:auto}
+  .ink-stages {grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:20px}
+  .ink-stages img {max-width:207px; margin:auto}
+}
+@media (max-width:520px) {
+  #methods summary {font-size:clamp(1.42rem,6.6vw,1.85rem); gap:.3em}
+  #methods h3 {font-size:clamp(2rem,9.5vw,2.6rem)}
+  #methods .loop-proof {padding:22px 4%}
+  .loop-line {grid-template-columns:25% 75%}
+  .loop-line span {font-size:.8rem}
+  #loop-settings {font-size:.9rem}
+  .ink-lessons {padding:18px 12px}
+  .ink-lessons>figcaption {justify-content:center; flex-direction:column}
+  .drop-proof figcaption, .pause-proof figcaption {font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  #drop-replay, #pause-replay {display:none}
+}
+@media (forced-colors:active) {
+  .method-switch button[aria-pressed=true] {outline:2px solid Highlight}
+}
