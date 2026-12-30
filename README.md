@@ -4,7 +4,7 @@
 
 Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0‰, 0.8‰ and 3‰. The dial opens at 0.6‰, the setting called *The Peak* in Spencerian.
 
-**[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-1.001.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.001)
+**[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.002/Promille-1.002.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.002)
 
 ## A night in ink
 
@@ -45,25 +45,27 @@ The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows a
 | Promille Arris | The strokes of Arris Italic Thin, written separately with a broad nib |
 | [Promille Court](https://huntrontrakkr.github.io/promille/#court) | An English court hand with narrow arches, crossing strokes and optional flourished endings |
 
-Court includes 28 ligatures, 70 character variants and five stylistic sets. Eight ligatures are standard (`liga`) and 20 are discretionary (`dlig`). Set 3 (`ss03`) gives each of the 26 lowercase letters a flourish at the end of a word. [Court TTF](https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.ttf) · [Court WOFF2](https://github.com/huntrontrakkr/promille/releases/download/v1.001/PromilleCourt.woff2) · [Individual fonts](https://huntrontrakkr.github.io/promille/#individual)
+Court includes 28 ligatures, 70 character variants and five stylistic sets. Eight ligatures are standard (`liga`) and 20 are discretionary (`dlig`). Set 3 (`ss03`) gives each of the 26 lowercase letters a flourish at the end of a word. [Court TTF](https://github.com/huntrontrakkr/promille/releases/download/v1.002/PromilleCourt.ttf) · [Court WOFF2](https://github.com/huntrontrakkr/promille/releases/download/v1.002/PromilleCourt.woff2) · [Individual fonts](https://huntrontrakkr.github.io/promille/#individual)
 
 Three companion families add **Textura Initials** in color and monochrome, **Flourishes** with 22 ornaments and **Ink** with 106 marks and their mirror images in two editions. [Open the printable key map](https://huntrontrakkr.github.io/promille/keys.html).
 
 ## Getting started
 
-- For a desktop app, [download the 13 TrueType fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-Desktop-1.001.zip), extract the archive and install the styles you need.
-- For a website, [download the 13 WOFF2 fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.001/Promille-Web-1.001.zip) and keep `fonts.css` beside its `fonts` folder. Load the stylesheet and apply a family.
+- For a desktop app, [download the 13 TrueType fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.002/Promille-Desktop-1.002.zip), extract the archive and install the styles you need.
+- For a website, [download the 13 WOFF2 fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.002/Promille-Web-1.002.zip) and keep `fonts.css` beside its `fonts` folder. Load the stylesheet and apply a family.
 
 ```css
 .note {
   font-family: "Promille Executive", cursive;
-  font-variation-settings: "BLAC" 0.08;
+  font-variation-settings: "BLAC" 0.8;
   font-kerning: normal;
   line-height: 1.6;
 }
 ```
 
-In 1.001, divide the dial reading in per mille by ten for the font setting. At 0.8‰ use `"BLAC" 0.08`. The tester’s **Copy CSS** button does this automatically.
+In 1.002 the dial and the font both use per mille. At 0.8‰ use `"BLAC" 0.8`. When moving from 1.001, multiply the old number by ten to keep the same setting. The [1.001 files](https://github.com/huntrontrakkr/promille/releases/tag/v1.001) remain available.
+
+At high settings the pen can double back and cut a white notch into a crossing. In 1.002 the strokes are reinforced where they overlap. Court’s accents also bend with the pen, including marks typed separately. Try *Café, Noël, Őrség* in the [tester](https://huntrontrakkr.github.io/promille/#court).
 
 The [font guide](Guide.md) covers the desktop axes, named settings and browser support. The [companion guide](Companions.md) lists keys, alternate forms, color palettes and ready-to-type borders.
 

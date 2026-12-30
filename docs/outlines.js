@@ -5,7 +5,7 @@ const PromilleOutlines = (() => {
   const faces = ['executive','bold-commercial','italic','corsiva','textura-book','textura-colophon','arris','court'];
 
   function get(face, part) {
-    const url = 'assets/outlines/' + face + '.' + part + '.bin?v=1001';
+    const url = 'assets/outlines/' + face + '.' + part + '.bin?v=1002';
     if (!cache.has(url)) {
       cache.set(url, fetch(url).then(async response => {
         if (!response.ok) throw Error('Could not load outline data');
@@ -114,7 +114,7 @@ const PromilleOutlines = (() => {
     await Promise.all(pending);
     return (amount=0) => {
       // HarfBuzz normalizes in 16.16 before converting to the F2.14 axis.
-      const u=Math.max(0,Math.min(16384,Math.round(Math.round(f(+amount||0)*131072)/4)));
+      const u=Math.max(0,Math.min(16384,Math.round(Math.round(f(f((+amount||0)*10)/5)*65536)/4)));
       const scale=regions.map(([a,b,c]) => u===b ? 1 :
         (u<=a || u>=c) ? 0 : f(u<b ? (u-a)/(b-a) : (c-u)/(c-b)));
       function measure(i,round=true) {

@@ -21,7 +21,7 @@ const PromilleSheets = (() => {
   const family = key=>'Promille '+faces[key].label;
   async function embed(key) {
     const serif = key==='Roman'||key==='Italic';
-    const src = serif?'assets/evenlode/EvenlodeReading-'+key+'.woff2':'fonts/'+faces[key].stem+'.woff2?v=1001';
+    const src = serif?'assets/evenlode/EvenlodeReading-'+key+'.woff2':'fonts/'+faces[key].stem+'.woff2?v=1002';
     const name = serif?'Evenlode Reading':family(key);
     return `@font-face{font-family:"${name}";font-style:${key==='Italic'?'italic':'normal'};src:url("${await encoded(src)}") format("woff2")}`;
   }

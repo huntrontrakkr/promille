@@ -1,4 +1,4 @@
-Promille 1.001
+Promille 1.002
 Design and font development by Wade Hunter
 
 Copyright 2026 The Promille Project Authors (https://github.com/huntrontrakkr/promille)

@@ -1,10 +1,18 @@
-# A guide to Promille 1.001
+# A guide to Promille 1.002
 
-Write **Happy New Year!** in Promille Executive at 72 pt. In an app with variable font controls, find **Blood alcohol** (`BLAC`) and move it from 0 to 0.10. Compare the two p’s. Now take it up to 0.30 and watch what happens to the baseline.
+Write **Happy New Year!** in Promille Executive at 72 pt. In an app with variable font controls, find **Blood alcohol (‰)** (`BLAC`). Start at 0, the sober default, and move to 1‰. Compare the two p’s. Now take it up to 3‰ and watch what happens to the baseline.
 
 The axis changes how the simulated hand steers the pen. It affects the strokes, their pressure, their spacing and the joins. The values are design settings. They do not measure or predict impairment.
 
 [Live tester](https://huntrontrakkr.github.io/promille/) · [Printable key map](https://huntrontrakkr.github.io/promille/keys.html) · [Companion guide](Companions.md)
+
+## Moving from 1.001 to 1.002
+
+The `BLAC` scale now runs from **0 to 5‰**. The sign ‰ means *per mille*, or parts per thousand. To keep the same hand in an existing design, **multiply each saved `BLAC` value by ten**. Change `0.06` to `0.6` and `0.1335` to `1.335`. The old endpoint `0.5` becomes `5`. Zero remains sober.
+
+Update the font files and numeric settings together, including values in stylesheets and animation keyframes. Leave all other axes alone. The named positions keep their names. In CSS, enter just the number, as in `font-variation-settings: "BLAC" 0.6;`.
+
+At high settings a stroke can fold back over another and leave a white notch in the ink. The revised outlines reinforce these crossings while keeping the openings in letters such as *a* and *o*. Some breaks from pen lifts remain.
 
 ## Desktop
 
@@ -14,7 +22,7 @@ Choose **Promille Italic** for the formal hand. Some apps group **Corsiva** unde
 
 All eight writing styles share 335 characters, including Latin Extended-A, combining marks, figures, the euro, the pound and the per mille sign (‰). Use the character grid in the tester to check an individual letter. Contextual alternates and kerning help the strokes meet. Keep both enabled and begin with zero tracking.
 
-To see how the two Italic styles connect, set `BLAC` to 0.06 and type *minimum*. Watch the fine stroke rise from the foot of the first **m**. In Corsiva’s *writing*, the **w** and **r** join near the top. Both kinds of joins were lightened in 1.001.
+To see how the two Italic styles connect, set `BLAC` to 0.6 and type *minimum*. Watch the fine stroke rise from the foot of the first **m**. In Corsiva’s *writing*, the **w** and **r** join near the top. Both kinds of joins were lightened in 1.001.
 
 ### Punctuation and historical forms
 
@@ -26,7 +34,9 @@ The Textura hands draw on a [lectionary copied in Mons in 1269](https://searchar
 
 ### Promille Court
 
-Set *Regis, deed, folio* in [Court](https://huntrontrakkr.github.io/promille/#court) at 0.08. With discretionary ligatures (`dlig`) enabled, a line travels from the **R** through the eye of the **e** to the **g**. Turn on word endings (`ss03`). The last **d** in *deed* loops forward from its ascender. The final **o** in *folio* keeps its lower corner and sends a fine stroke up through the top.
+Try *Café, Noël, Őrség*. Court’s accents change shape along with the letters, including marks entered separately. Leave mark positioning and mark-to-mark positioning enabled for combinations.
+
+Set *Regis, deed, folio* in [Court](https://huntrontrakkr.github.io/promille/#court) at 0.8‰. With discretionary ligatures (`dlig`) enabled, a line travels from the **R** through the eye of the **e** to the **g**. Turn on word endings (`ss03`). The last **d** in *deed* loops forward from its ascender. The final **o** in *folio* keeps its lower corner and sends a fine stroke up through the top.
 
 The narrow wedges of white in *noon* were studied in English court records from 1429 and 1502. The full series of flourished endings is a contemporary extension. Court has 423 characters, including all 335 shared across the family. It has 57 punctuation marks and uses modern forms by default.
 
@@ -48,22 +58,20 @@ The 28 ligatures are case sensitive. Longer joins take precedence. Leave standar
 .decree {
   font-family: "Promille Court", cursive;
   font-feature-settings: "dlig" 1, "ss03" 1;
-  font-variation-settings: "BLAC" 0.08;
+  font-variation-settings: "BLAC" 0.8;
   line-height: 1.8;
 }
 ```
 
 ### Finding a setting
 
-The specimen site shows per mille (‰). For Promille 1.001, divide that reading by ten to set the same amount in the font. For example, 0.6‰ on the dial is 0.06 in the font. The tester makes this conversion when you copy CSS.
-
-| Style | Named positions on the BLAC axis |
+| Style | Named positions on the BLAC axis (‰) |
 | --- | --- |
-| Executive | 0 Sober, 0.03 One Martini, 0.06 Two Martini, 0.10 Three Martini, 0.20 Drunk, 0.30 Wasted, 0.50 Absolute Mess |
-| Spencerian | 0 Sober, 0.06 The Peak, 0.11 Ornamental, 0.1335 Comic Spike, 0.20 Drunk, 0.30 Wasted, 0.50 Absolute Mess |
-| Other writing styles, both Initials and Flourishes | 0 Sober, 0.05 Tipsy, 0.08 Legal Limit, 0.15 Drunk, 0.25 Wasted, 0.40 Gone, 0.50 Absolute Mess |
+| Executive | 0 Sober, 0.3 One Martini, 0.6 Two Martini, 1 Three Martini, 2 Drunk, 3 Wasted, 5 Absolute Mess |
+| Spencerian | 0 Sober, 0.6 The Peak, 1.1 Ornamental, 1.335 Comic Spike, 2 Drunk, 3 Wasted, 5 Absolute Mess |
+| Other writing styles, both Initials and Flourishes | 0 Sober, 0.5 Tipsy, 0.8 Legal Limit, 1.5 Drunk, 2.5 Wasted, 4 Gone, 5 Absolute Mess |
 
-The preset titles are playful names. For an invitation, start near zero. For a less steady signature, try 0.08 to 0.15. The upper end is deliberately hard to read. Allow extra room around the letters, especially in Spencerian, and check line breaks after changing the axis.
+The preset titles are playful names. For an invitation, start near zero. For a less steady signature, try 0.8 to 1.5‰. The upper end is deliberately hard to read. Allow extra room around the letters, especially in Spencerian, and check line breaks after changing the axis.
 
 ### Extra controls in desktop files
 
@@ -95,14 +103,14 @@ Keep `fonts.css` and the adjacent `fonts` folder together. Load the stylesheet i
   font-weight: 400;
   font-style: normal;
   font-kerning: normal;
-  font-variation-settings: "BLAC" 0.06;
+  font-variation-settings: "BLAC" 0.6;
   font-size: clamp(2.5rem, 7vw, 6rem);
   line-height: 2.1;
   padding-inline: 0.5em;
 }
 ```
 
-All 11 variable web editions retain `BLAC` from 0 to 0.5 and hold other axes at their defaults. Write the tag in uppercase and use a number without a percent sign. For example, 0.8‰ on the site corresponds to `"BLAC" 0.08`. The Italic and Corsiva styles use their own CSS family names with `font-style: normal`.
+All 11 variable web editions retain `BLAC` from 0 to 5‰ and hold other axes at their defaults. Use the uppercase tag and a bare number in CSS. For example, 0.8‰ on the slider corresponds to `"BLAC" 0.8`. The Italic and Corsiva styles use their own CSS family names with `font-style: normal`.
 
 ### Rendering notes
 

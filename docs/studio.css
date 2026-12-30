@@ -12,7 +12,7 @@ h2, .brand, .tagline, .hand-top h3, .tools-switch button, summary, #permille {le
 @media(max-width:455px) {
   #downloads-heading {font-size:clamp(35px,10.9vw,46px)}
 }
-.heading p,.process-intro p:not(.small),.downloads p:not(.footnote):not(.serif-credit) {
+.heading p,.process-intro p:not(.small),.downloads p:not(.footnote) {
   font:400 clamp(21px,1.67vw,26px)/1.32 var(--serif);font-variation-settings:"opsz" 21;letter-spacing:-.006em
 }
 .heading p {max-width:23em}
@@ -28,8 +28,6 @@ h2, .brand, .tagline, .hand-top h3, .tools-switch button, summary, #permille {le
 .pen-tail img {height:100%;width:100%;position:absolute}
 #band {position:absolute;inset:-200% -100%;width:300%;height:500%;display:block;pointer-events:none}
 .pen-tail.moving img {display:none}
-.downloads .serif-credit {font:italic 18px/1.4 var(--serif);color:var(--gold);margin:0 auto;padding-bottom:34px}
-.downloads footer {padding-bottom:1.2rem}
 footer div {flex-wrap:wrap;justify-content:center}
 .folio button:disabled,.ink-studio button:disabled {opacity:.65;cursor:default;text-decoration:none}
 /* One live sheet on the stack, with an index of the eight prints. */

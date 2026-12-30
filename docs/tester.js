@@ -437,12 +437,24 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     }else msg.textContent='Loading pen settings…';
   }
   // The lighter BLAC edition works until a second axis is requested.
+  let useWoff=false;
   function getPen(row) {
     if(!hasPenEdits(row)||row.full||row.failed||row.fetching){noteFont(row);return}
     row.fetching=true;
-    const file=faces[row.key].stem+'.woff2';
-    const font=new FontFace(testFont(row.key),'url("assets/tester/'+file+'") format("woff2")');
-    font.load().then(ready=>{
+    const path='assets/tester/'+faces[row.key].stem;
+    // Remember which decoder worked for large pens on this page.
+    // Some browsers limit the expanded size of WOFF2.
+    const request=ext=>new FontFace(testFont(row.key),
+      'url("'+path+'.'+ext+'?v=1002") format("'+ext+'")').load();
+    const large=['court','italic','corsiva'].includes(row.key);
+    const preferWoff=large&&useWoff;
+    let loading=request(preferWoff?'woff':'woff2');
+    if(large)loading=loading.catch(async()=>{
+      const alternate=await request(preferWoff?'woff2':'woff');
+      useWoff=!preferWoff;
+      return alternate;
+    });
+    loading.then(ready=>{
       document.fonts.add(ready);
       row.full=true;
       row.fetching=false;

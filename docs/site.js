@@ -159,7 +159,7 @@
     }
   }
   PromilleViewer({load, checkMarks, copy, make, unicode, family});
-  $('copy-css').onclick = () => copy($('technique').querySelector('code').textContent,'css-result');
+  $('copy-css').onclick = () => copy($('technique').querySelector('pre code').textContent,'css-result');
 
   // The presets include a half-thousandth. Arrow keys use a coarser step
   // so the entire axis remains practical to explore without a pointer.

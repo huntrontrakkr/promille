@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/title.woff2?v=1001") format("woff2");
+  src: url("assets/title.woff2?v=1002") format("woff2");
 }
 :root {
   --wine: #500c21;
