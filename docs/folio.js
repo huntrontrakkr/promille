@@ -5,16 +5,39 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const rack=$('rack'), sheets=PromilleSheets, prints=PROMILLE_PRINTS;
   let level=+$('level').value, selected=0, inView=false, pen, flourish;
+  const hasPen=name=>window.PromillePen?.has?.(name);
   const signature=$('signature'), title=signature.parentElement;
-  function trace() {
-    if(!document.documentElement.classList.contains('opening')) return;
-    if (!window.PromillePen || motion.matches || level || location.hash && location.hash!=='#top') return;
-    title.classList.add('tracing');
-    document.querySelector('.introduction').classList.add('twinkle');
+  const replayTitle=$('replay-title');
+  let signatureFade;
+  function trace(requested=false) {
+    if (!hasPen('promille')) return;
+    if (!requested && (motion.matches || level || location.hash && location.hash!=='#top')) return;
     try {
-      pen=PromillePen.mount(signature,{scene:'promille',duration:2470,viewBox:[61.5,-1407,4872,1435.5],
-        onFinish(){title.classList.remove('tracing');}});
-    } catch {title.classList.remove('tracing');}
+      pen ||= PromillePen.mount(signature,{scene:'promille',duration:2470,autoplay:false,
+        viewBox:[61.5,-1407,4872,1435.5],
+        onFinish(complete){
+          title.classList.remove('tracing');
+          if (complete && level && !motion.matches) {
+            signatureFade=signature.animate?.([{visibility:'visible',opacity:1},{visibility:'visible',opacity:0}],300);
+            $(title.classList.contains('ready')?'live-title':'first-ink').animate?.([{opacity:0},{opacity:1}],300);
+          }
+        }});
+      signatureFade?.cancel();
+      title.classList.add('tracing');
+      if (!requested) document.querySelector('.introduction').classList.add('twinkle');
+      pen.replay(requested);
+    } catch {
+      title.classList.remove('tracing');
+      if (replayTitle) replayTitle.hidden=true;
+    }
+  }
+  if (replayTitle && hasPen('promille')) {
+    replayTitle.hidden=false;
+    replayTitle.onclick=()=>{
+      const rect=title.getBoundingClientRect();
+      if (rect.top<0 || rect.bottom>innerHeight) title.scrollIntoView({block:'center',behavior:'instant'});
+      trace(true);
+    };
   }
   trace();
   document.documentElement.classList.remove('opening');
@@ -54,7 +77,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;shine();}).observe(surround);
   }
-  if (window.PromillePen) {
+  if (hasPen('band')) {
     flourish=PromillePen.mount($('band'),{scene:'band',level});
     $('band').parentElement.classList.add('moving');
   }
@@ -106,14 +129,39 @@
     $('print-clear').disabled=false;
     $('print-status').textContent=leaf.wet.count+(leaf.wet.count===1?' splash':' splashes')+' on '+leaf.print.title.toLowerCase()+'.';
   }
-  function pose(leaf) {
-    if (!inView) return;
-    const {paper,print}=leaf;
+  function showLive(leaf,value) {
+    const {svg,print}=leaf;
+    if (leaf.pen) {
+      leaf.pen.hidden=true;
+      if (!leaf.script.parentNode) svg.append(leaf.script);
+    }
+    sheets.place(svg,print.id,value);
+    leaf.preview.hidden=true;
+    svg.style.visibility='visible';
+    svg.style.setProperty('--level',value);
+  }
+  // The recorded stroke was written at zero. Ease this sheet alone from
+  // that drawing to its current typeset position, leaving the dial untouched.
+  function settleToast(leaf,complete) {
+    if (!level || !leaf.ready || leaf!==leaves[selected]) return;
+    if (!complete || motion.matches) return showLive(leaf,level);
+    const start=performance.now();
+    function step(now) {
+      const u=Math.min(1,Math.max(0,(now-start)/420));
+      showLive(leaf,level*u*u*(3-2*u));
+      leaf.settling=u<1?requestAnimationFrame(step):0;
+    }
+    step(start);
+  }
+  function pose(leaf,replay=false) {
+    if (!inView && !replay) return;
+    const {print}=leaf;
+    if (leaf.settling) cancelAnimationFrame(leaf.settling);
     if (!leaf.svg) {
       leaf.svg=sheets.make(print,level);
       const runs=[...leaf.svg.querySelectorAll('[data-face]')];
       leaf.fonts=[...new Set(runs.map(el=>el.dataset.face))];
-      if (print.id==='cheers' && window.PromillePen) {
+      if (print.id==='cheers' && hasPen('cheers')) {
         leaf.script=leaf.svg.querySelector('.toast-pen');
         leaf.script.remove();
       }
@@ -121,31 +169,27 @@
       leaf.preview.after(leaf.svg);
     }
     const svg=leaf.svg;
-    if (!leaf.writing && print.id==='cheers' && window.PromillePen) {
+    if (!leaf.writing && leaf.script) {
       const c=document.createElement('canvas');
       c.className='drawn';
       c.setAttribute('aria-hidden','true');
       svg.after(c);
       leaf.pen=c;
-      leaf.writing=PromillePen.mount(c,{scene:'cheers',ink:print.color,accent:'#a8712b',duration:3850,autoplay:false});
+      leaf.writing=PromillePen.mount(c,{scene:'cheers',ink:print.color,accent:'#a8712b',duration:3850,
+        autoplay:false,minVisible:.9,onFinish:complete=>settleToast(leaf,complete)});
     }
     if (leaf.writing) {
-      const hand=leaf.script;
-      if (level===0) {
-        hand.remove();
-        svg.style.visibility='visible';
-        leaf.preview.hidden=true;
-        leaf.pen.hidden=false;
-        if (!leaf.written) {leaf.written=true;leaf.writing.replay();}
-        return;
+      if (replay || !leaf.written) {
+        leaf.written=true;
+        leaf.writing.replay(replay);
       }
-      leaf.writing.finish();
-      if (!leaf.ready) {
-        hand.remove();
+      if (!level || leaf.writing.playing || !leaf.ready) {
+        leaf.script.remove();
         leaf.preview.hidden=true;
         svg.style.visibility='visible';
         leaf.pen.hidden=false;
       }
+      if (!level) return;
     }
     if (!leaf.ready && !leaf.loading) {
       leaf.loading=Promise.all(leaf.fonts.map(name=>document.fonts.load('100px "'+sheets.family(name)+'"'))).then(loaded=>{
@@ -157,16 +201,7 @@
         if(leaf===leaves[selected]) status('Showing a still print. Reload to try the live lettering.');
       });
     }
-    if (leaf.ready) {
-      if (leaf.writing) {
-        leaf.pen.hidden=true;
-        if (!leaf.script.parentNode) svg.append(leaf.script);
-      }
-      sheets.place(svg,print.id,level);
-      leaf.preview.hidden=true;
-      svg.style.visibility='visible';
-      svg.style.setProperty('--level',level);
-    }
+    if (leaf.ready && !leaf.writing?.playing) showLive(leaf,level);
   }
   function status(text='') {
     $('print-status').textContent=text;
@@ -174,7 +209,9 @@
   }
   function storeLeaf(entry) {
     if (!entry.svg) return;
+    if (entry.settling) cancelAnimationFrame(entry.settling);
     entry.writing?.finish();
+    entry.written=false;
     entry.svg.style.visibility='hidden';
     entry.preview.hidden=false;
     if (entry.pen) entry.pen.hidden=true;
@@ -239,7 +276,7 @@
     $('print-font').textContent=print.face;
     $('zoom-title').textContent=print.title;
     $('print-clear').disabled=!leaf.wet?.count;
-    $('write-again').hidden=!!(selected || !window.PromillePen || level || motion.matches);
+    $('write-again').hidden=print.id!=='cheers' || !hasPen('cheers');
     pose(leaf);
     if (focusInRack) leaf.paper.focus({preventScroll:true});
   }
@@ -284,7 +321,13 @@
   }
   $('zoom-previous').onclick=$('previous').onclick=()=>choose(selected-1);
   $('zoom-next').onclick=$('next').onclick=()=>choose(selected+1);
-  $('write-again').onclick=()=>leaves[0].writing?.replay();
+  $('write-again').onclick=()=>{
+    const leaf=leaves[selected];
+    const rect=leaf.paper.getBoundingClientRect();
+    if (rect.top<$('instrument').offsetHeight || rect.bottom>innerHeight)
+      leaf.paper.scrollIntoView({block:'center',behavior:'instant'});
+    pose(leaf,true);
+  };
   $('print-clear').onclick=()=>{
     leaves[selected].wet?.clear();
     $('print-clear').disabled=true;
@@ -310,16 +353,18 @@
   const requested=new URLSearchParams(location.search).get('print');
   choose(Math.max(0,prints.findIndex(p=>p.id===requested)));
   if('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry])=>{
+    new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
       inView=entry.isIntersecting;
       if(inView) pose(leaves[selected]);
     },{threshold:.16}).observe(rack);
   } else {inView=true;pose(leaves[selected]);}
   addEventListener('promille:level',event=>{
     level=event.detail.amount;
-    if(pen?.playing) pen.finish();
+    if (pen?.playing && !event.detail.running) pen.finish();
     shine();
-    $('write-again').hidden=!!(selected || !window.PromillePen || level || motion.matches);
+    const writing=leaves[selected].writing;
+    if (writing?.playing && writing.progress>0 && !event.detail.running) writing.finish();
     if (inView) pose(leaves[selected]);
     if ($('band').getBoundingClientRect().top<innerHeight+90) flourish?.setLevel(level);
   });

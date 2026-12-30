@@ -276,6 +276,7 @@
     let progress = opt.autoplay === false || reduced.matches ? 1 : 0;
     let playing = progress === 0;
     let visible = !('IntersectionObserver' in win);
+    const threshold = clamp(opt.minVisible);
     const duration = Math.max(1, Number(opt.duration));
     const wantTip = opt.tip !== false;
 
@@ -338,7 +339,7 @@
       frameAt(progress);
       if (progress >= 1) {
         playing = false; last = null;
-        if (opt.onFinish) opt.onFinish();
+        if (opt.onFinish) opt.onFinish(true);
       } else raf = requestAnimationFrame(loop);
     }
     function sync() {
@@ -350,15 +351,16 @@
     function finish() {
       const changed = progress !== 1 || playing;
       pause(); progress = 1; frameAt(progress);
-      if (changed && !dead && opt.onFinish) opt.onFinish();
+      if (changed && !dead && opt.onFinish) opt.onFinish(false);
     }
-    function play() {
+    function play(requested = false) {
       if (dead) return;
-      if (reduced.matches) { finish(); return; }
+      // An explicit replay is independent of automatic motion.
+      if (reduced.matches && requested !== true) { finish(); return; }
       if (progress === 1) progress = 0;
       playing = true; frameAt(progress); sync();
     }
-    function replay() { progress = 0; play(); }
+    function replay(requested = false) { progress = 0; play(requested); }
     function seek(value) { pause(); progress = reduced.matches ? 1 : clamp(value); frameAt(progress); }
     function setLevel(value) {
       if (name !== 'band' || dead || level === clamp(value,0,.5)) return;
@@ -371,9 +373,10 @@
     if (size) size.observe(canvas);
     win.addEventListener('resize',resize);
     const view = 'IntersectionObserver' in win ? new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
       sync();
-    }) : null;
+    },{threshold}) : null;
     if (view) view.observe(canvas);
     document.addEventListener('visibilitychange',sync);
     if (reduced.addEventListener) reduced.addEventListener('change',motionChange);
@@ -387,9 +390,9 @@
     }
     resize(); sync();
     if (reduced.matches && opt.autoplay !== false && opt.onFinish)
-      queueMicrotask(() => { if (!dead) opt.onFinish(); });
+      queueMicrotask(() => { if (!dead) opt.onFinish(false); });
     return {replay,pause,play,finish,seek,setLevel,destroy,
       get progress(){return progress;}, get playing(){return playing;}};
   }
-  win.PromillePen = {mount, register(name, model) { scenes.set(name,model); }};
+  win.PromillePen = {mount, has:name=>scenes.has(name), register(name, model) { scenes.set(name,model); }};
 })(window);

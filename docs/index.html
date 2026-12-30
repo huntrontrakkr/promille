@@ -30,9 +30,10 @@
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="methods.css">
   <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="pages.css">
   <noscript>
     <style>
-      .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, .animated, .masthead nav {display:none}
+      .instrument, .tester-controls, .tools-switch, .bench, .characters, #note, .letter, #read-more, .menu, .tester .heading p, #specimens, #studio, #pages, .animated, .masthead nav {display:none}
       .process {grid-template-columns:1fr}
       .process-intro {max-width:46em}
       .note-intro {display:none}
@@ -57,6 +58,8 @@
   <script defer src="positions.js"></script>
   <script defer src="sheets.js"></script>
   <script defer src="folio.js"></script>
+  <script defer src="page-data.js"></script>
+  <script defer src="pages.js"></script>
   <script defer src="studio.js"></script>
   <script defer src="methods.js"></script>
 </head>
@@ -76,13 +79,17 @@
         <i class="edge swash-a"></i><i class="edge swash-b"></i>
         <i class="specks specks-a"></i><i class="specks specks-b"></i>
       </div>
-      <p class="cap credit"><span>Seven hands · One night</span></p>
       <h1 class="title" aria-label="Promille">
         <img id="first-ink" src="assets/promille.svg" alt="">
         <span id="live-title" aria-hidden="true">Promille</span>
         <canvas id="signature" class="animated" aria-hidden="true"></canvas>
       </h1>
       <p class="tagline">Handwriting with a <em>blood alcohol axis.</em></p>
+      <button type="button" id="replay-title" hidden aria-label="Replay the Promille signature">
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 9A7 7 0 1 1 4.2 14M3 3.5V9h5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>Replay signature
+      </button>
     </div>
   </div>
   <div class="wine instrument" id="instrument" role="region" aria-label="Handwriting controls">
@@ -108,7 +115,7 @@
     <section id="specimens" class="folio" aria-labelledby="folio-heading">
       <div class="shell heading">
         <h2 id="folio-heading">A night in ink</h2>
-        <p>Seven souvenirs from New Year’s Eve. Swipe through the stack or tap the paper to spill some ink.</p>
+        <p>Swipe the cards or tap to spill ink. Then read <a href="#letter">the letters</a> and <a href="#parable">the parable</a>.</p>
       </div>
       <div class="shell folio-desk">
         <div id="print-space"><div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div></div>
@@ -212,6 +219,57 @@
           </div>
         </div>
       </div>
+    </section>
+    <section id="pages" aria-labelledby="pages-title">
+      <span class="page-anchor" id="letter"></span><span class="page-anchor" id="reply"></span><span class="page-anchor" id="parable"></span>
+      <div class="shell page-desk">
+        <div class="page-index">
+          <h2 id="pages-title">Word by word</h2>
+          <p>The pen slips a little more with each word, from 0.00% to 0.50%. Tap a word to read it or swipe to turn the page.</p>
+          <div id="page-picker" role="group" aria-label="Choose a full page">
+            <button type="button" data-page="letter" aria-pressed="true">
+              <img src="assets/pages/letter.webp" loading="lazy" width="64" height="94" alt="">
+              <span>The letter<small>Executive</small></span>
+            </button>
+            <button type="button" data-page="reply" aria-pressed="false">
+              <img src="assets/pages/reply.webp" loading="lazy" width="64" height="98" alt="">
+              <span>The reply<small>Italic Corsiva</small></span>
+            </button>
+            <button type="button" data-page="parable" aria-pressed="false">
+              <img src="assets/pages/parable.webp" loading="lazy" width="64" height="85" alt="">
+              <span>The parable<small>Textura Book &amp; Colophon</small></span>
+            </button>
+          </div>
+          <div class="page-actions">
+            <button class="under" id="read-page" type="button" aria-haspopup="dialog">Read transcript</button>
+            <button class="under" id="save-page" type="button" disabled>Save PNG</button>
+          </div>
+        </div>
+        <div class="leaf-column">
+          <div id="leaf-surface">
+            <div id="leaf">
+              <div id="leaf-art" aria-hidden="true"></div>
+              <div id="leaf-words" hidden tabindex="0" role="listbox" aria-label="Words on the page" aria-describedby="leaf-help"></div>
+              <div id="word-label" aria-hidden="true" hidden><span></span><b></b></div>
+              <p id="leaf-load" role="status">Opening the letter…</p>
+            </div>
+          </div>
+          <p class="sr" id="leaf-help">Use the arrow keys to follow the writing. Home and End go to the first and last words. Escape hides the label.</p>
+          <div class="page-turns">
+            <button class="arrow back" id="page-back" type="button" aria-label="Previous full page"></button>
+            <p aria-live="polite" aria-atomic="true"><span id="leaf-title"></span><span id="leaf-face"></span></p>
+            <button class="arrow" id="page-next" type="button" aria-label="Next full page"></button>
+          </div>
+          <p class="sr" id="page-status" role="status"></p>
+        </div>
+      </div>
+      <dialog id="transcript" aria-labelledby="transcript-title">
+        <div>
+          <h3 id="transcript-title"></h3>
+          <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+        </div>
+        <div id="page-text"></div>
+      </dialog>
     </section>
     <section class="shell section tester" id="tester" aria-labelledby="hands-heading">
       <div class="heading">

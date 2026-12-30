@@ -61,17 +61,19 @@ img {display: block; object-fit: contain}
 .light:focus-visible {outline-color: var(--gold)}
 /* Frontispiece */
 .introduction {background-image: url("assets/grain.svg"), radial-gradient(ellipse at 52% 48%, #721831 0%, transparent 72%)}
-.hero {position: relative; isolation: isolate; text-align: center; padding: clamp(44px, 7svh, 88px) 0 clamp(48px, 7svh, 80px)}
+.hero {position: relative; isolation: isolate; text-align: center; padding: clamp(56px, 9svh, 102px) 0 clamp(22px, 4svh, 54px)}
 .hero-art {position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none}
-.credit {display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--gold); letter-spacing: .22em}
-.credit::before, .credit::after {content: ""; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg)}
-.title {position: relative; width: min(68vw, 948px, 110svh); aspect-ratio: 3.17 / 1; margin: clamp(25px, 3.5svh, 45px) auto clamp(25px, 4.2svh, 52px); font-size: 0; font-weight: 400}
+.title {position: relative; width: min(68vw, 948px, 110svh); aspect-ratio: 3.17 / 1; margin: 0 auto clamp(25px, 4.2svh, 52px); font-size: 0; font-weight: 400}
 #first-ink {position: absolute; width: 100%; height: 100%; inset: 0}
 #live-title {position: absolute; line-height: 0; font-family: "Promille Title"; font-kerning: normal; font-variation-settings: "BLAC" var(--level); white-space: nowrap; visibility: hidden}
 .title.ready #live-title {visibility: visible}
 .title.ready #first-ink {visibility: hidden}
 .tagline {font: 400 clamp(28px, 2.65vw, 46px)/1.15 var(--serif); letter-spacing: -.035em}
 .tagline em {color: var(--gold)}
+#replay-title {display: flex; align-items: center; justify-content: center; gap: .6em; min-height: 44px; margin: .7em auto 0; padding-inline: .6em; color: var(--gold); font-size: .975rem}
+#replay-title:hover {color: var(--light)}
+#replay-title svg {transition: transform .3s ease}
+#replay-title:hover svg {transform: rotate(-45deg)}
 .edge {display: block; position: absolute; top: 51%; width: min(32vw, 460px, 49svh); aspect-ratio: 2.05; opacity: .83; background: url("assets/knot.svg") no-repeat center/contain}
 .swash-a {left: 0; transform: translate(-46%,-50%) rotate(77deg)}
 .swash-b {right: 0; transform: translate(46%,-50%) rotate(257deg)}
@@ -224,17 +226,17 @@ footer a {text-decoration: none}
   .brand img {width: 25px; height: 34px}
   .masthead .pill {padding: .6em 1.15em; min-height: 40px}
   .menu,.masthead .pill {font-size: .9rem}
-  .hero {padding-block: 54px 48px}
-  .credit {letter-spacing: .15em; gap: 13px}
-  .title {width: 89vw; margin-block: 48px 44px}
+  .hero {padding-block: 85px 26px}
+  .title {width: 89vw; margin-block: 0 44px}
   .edge {width: 56vw; aspect-ratio:3.84; opacity: .78; top: 20%; background-image: url("assets/tail.svg")}
   .swash-a {left: auto; right: 81%; transform: translateY(-50%) rotate(22deg)}
   .swash-b {right: auto; left: 81%; top: 81%; transform: translateY(-50%) rotate(202deg)}
   .specks {width: 13vw; height: 18vw}
-  .specks-a {right: 75%; top: 70%}
-  .specks-b {left: 78%; bottom: 66%}
+  .specks-a {right: 79%; top: 72%}
+  .specks-b {left: 76%; bottom: 76%}
   .tagline {font-size: clamp(25px, 6vw, 34px); line-height: 1.15}
   .tagline em {display: block}
+  #replay-title {margin-top: .45em; font-size: .9375rem}
   .dial {grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto; gap: 3px 12px; padding-block: 11px 15px; min-height: 0}
   .measure {display: flex; align-items: baseline; gap: 13px}
   .measure .cap {font-size: .875rem; letter-spacing: .04em; margin-bottom: 0; text-transform: none}
@@ -280,7 +282,6 @@ footer a {text-decoration: none}
   .specks-a {right: 80%}
   .specks-b {left: 81%}
   .edge {display: none}
-  .credit {gap: 8px; letter-spacing: .1em}
   .downloads .primary {flex-direction: column; gap: 4px; padding: 14px 28px}
   .play {width: 77px}
   .hand-top {display: flex; align-items: start; flex-direction: column; gap: 4px}

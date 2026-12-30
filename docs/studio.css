@@ -253,3 +253,25 @@ html:has(#enlargement[open]) {overflow:hidden}
   .tick-labels span:last-child {font-size:0}
   .tick-labels span:last-child::after {content:"0.50";font-size:.875rem}
 }
+/* Leave the whole pen stroke in view on short displays. */
+@media (max-height:800px) and (min-width:821px), (min-aspect-ratio:2/1) {
+  .folio {padding-top:clamp(20px,4svh,34px)}
+  .folio .heading {margin-bottom:clamp(21px,4svh,32px)}
+  .folio h2 {font-size:clamp(42px,8svh,65px)}
+  .folio .heading p {font-size:clamp(18px,3svh,22px)}
+}
+@media (min-height:541px) and (max-height:660px) and (min-width:670px) {
+  #print-space {max-width:118svh}
+  #positions img {width:min(30%,9svh)}
+}
+@media (orientation:landscape) and (max-height:540px), (min-width:670px) and (max-width:820px) and (max-height:680px) {
+  .folio {padding-top:18px}
+  .folio .heading {flex-direction:row;gap:16px;align-items:center;margin-bottom:20px}
+  .folio h2 {font-size:clamp(32px,5.4vw,44px)}
+  .folio .heading p {font-size:clamp(16px,2.2vw,19px);line-height:1.19;width:50%}
+}
+@media (orientation:landscape) and (max-height:350px) {
+  .folio h2 {font-size:30px}
+  .folio .heading p {width:56%}
+  #print-space {max-width:96svh}
+}

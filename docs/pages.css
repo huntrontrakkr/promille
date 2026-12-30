@@ -1,0 +1,102 @@
+/* Full sheets, each setting fixed independently of the master dial. */
+#pages {
+  position:relative; overflow-x:clip;
+  color:var(--wine); background:#efe1c9 url("assets/grain.svg");
+  background-image:url("assets/grain.svg"),radial-gradient(ellipse at 24% 32%,#fdf5e6 0%,#f1e3ca 55%,#dfc6a5 105%);
+  border-bottom:1px solid var(--line);
+}
+.page-anchor {position:absolute;top:0;pointer-events:none}
+.page-desk {
+  display:grid; grid-template-columns:clamp(285px,25vw,360px) minmax(0,1fr);
+  align-items:start; gap:clamp(44px,6vw,98px); padding-block:clamp(52px,6vw,96px) clamp(32px,4vw,64px)
+}
+.page-index {position:sticky;top:calc(120px + clamp(32px,4vw,72px))}
+.page-index h2 {font-size:clamp(43px,4vw,60px);line-height:1.1;letter-spacing:-.025em}
+.page-index>p {font:400 clamp(20px,1.56vw,24px)/1.37 var(--serif);font-variation-settings:"opsz" 20;color:var(--ink);margin-block:.85em 1.4em}
+#page-picker {border-block:1px solid #78473961}
+#page-picker button {display:flex;position:relative;align-items:center;gap:clamp(18px,1.75vw,28px);width:100%;padding:16px 6px;text-align:left}
+#page-picker button+button {border-top:1px solid var(--line)}
+#page-picker img {width:18%;height:auto;outline:2px solid transparent;outline-offset:3px;box-shadow:0 1px 4px #45221040;transition:transform .2s ease}
+#page-picker button:hover:not([aria-pressed=true]) img {transform:rotate(-4deg)}
+#page-picker span {font:400 clamp(25px,2.1vw,33px)/1.12 var(--serif);font-variation-settings:"opsz" 25;letter-spacing:-.01em}
+#page-picker small {display:block;font:400 clamp(14px,1.1vw,16px)/1.3 var(--sans);color:var(--faint);margin-top:.38em;letter-spacing:0}
+#page-picker [aria-pressed=true] span {font-style:italic}
+#page-picker [aria-pressed=true] img {outline-color:var(--wine)}
+.page-actions {display:flex;gap:2em;align-items:center;justify-content:space-between;margin-top:14px}
+.page-actions button {font-size:1rem;min-height:44px}
+.page-actions button:disabled {opacity:.6;text-decoration:none;cursor:default}
+.leaf-column {min-width:0}
+#leaf-surface {touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#leaf {
+  position:relative;isolation:isolate;aspect-ratio:1000/1438;color:var(--ink);
+  box-shadow:0 21px 40px -24px #431a0752,0 3px 8px #51290d22,0 1px 2px #48250033;
+  background-color:#fff7e2
+}
+#leaf-art,#leaf-art svg,#leaf-art::after,#leaf-words {position:absolute;inset:0;width:100%;height:100%}
+#leaf-art::after {content:"";background:url("assets/grain.svg");mix-blend-mode:multiply;opacity:.82}
+#leaf-art {pointer-events:none}
+#leaf-words {outline-color:var(--wine);cursor:default}
+#leaf-words [role=option] {position:absolute;cursor:help}
+#leaf-words [aria-selected=true],#leaf-words [aria-selected=true] i {background:#dd972a25;box-shadow:inset 0 -1.5px #922909ad;border-radius:2px}
+#word-label {
+  position:absolute;background:var(--deep);color:var(--paper);padding:8px 14px;line-height:1.2;
+  display:flex;align-items:baseline;gap:.85em;white-space:nowrap;pointer-events:none;
+  box-shadow:0 3px 12px #29071430;z-index:1;border-radius:3px
+}
+#word-label span {font:400 22px/1.2 var(--serif)}
+#word-label b {font-weight:500;font-size:15px;color:var(--gold);font-variant-numeric:tabular-nums}
+#leaf-load {position:absolute;inset:0 10% auto;top:25%;text-align:center;font:italic 22px/1.3 var(--serif)}
+#leaf-load button {display:block;min-height:44px;margin-inline:auto;text-decoration:underline}
+.page-turns {display:flex;align-items:center;justify-content:space-between;gap:.7em;padding-top:1.6em}
+.page-turns p {display:flex;align-items:baseline;justify-content:center;gap:6px 14px;text-align:center;flex-wrap:wrap}
+#leaf-title {font:400 clamp(23px,2vw,34px)/1.15 var(--serif)}
+#leaf-face {font-size:.94rem;line-height:1.4}
+#transcript {border:0;padding:clamp(21px,3.3vw,48px);width:min(90vw,590px);background:var(--paper) url("assets/grain.svg");color:var(--ink);max-height:86dvh;overscroll-behavior:contain}
+#transcript::backdrop {background:#210913ba}
+html:has(#transcript[open]) {overflow:hidden}
+#transcript>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--wine);border-bottom:1px solid var(--line);padding-bottom:15px}
+#transcript h3 {font:400 clamp(29px,4vw,39px)/1.05 var(--serif);font-variation-settings:"opsz" 30}
+#transcript button {min-height:44px;display:flex;align-items:center;gap:8px}
+#transcript button span {font-size:1.7em}
+#page-text {font:400 clamp(20px,1.8vw,23px)/1.4 var(--serif);text-wrap:pretty}
+#page-text p {margin-top:.92em}
+#page-text p:last-child {margin-top:.22em}
+@media (max-height:800px) and (min-width:921px) {
+  .page-index {top:143px}
+  #page-picker button {padding-block:12px}
+  #page-picker img {width:min(16%,7svh)}
+  .page-index>p {margin-block:.68em .9em}
+  .page-actions {margin-top:7px}
+}
+@media (max-height:655px) { .page-index {position:static} }
+@media (max-width:920px) {
+  .page-desk {display:block;max-width:755px}
+  .page-index {position:static}
+  .page-index h2 {font-size:clamp(42px,7vw,60px)}
+  .page-index>p {margin-block:.65em 1.1em;text-wrap:pretty}
+  #page-picker {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #page-picker button {justify-content:center;gap:15px;padding-block:16px}
+  #page-picker button+button {border:0}
+  #page-picker img {width:42px}
+  #page-picker span {font-size:23px}
+  #page-picker small {font-size:14px}
+  .page-actions {margin-block:4px 21px}
+  .page-turns {padding-top:1.15em}
+}
+@media (max-width:670px) {
+  .page-desk {width:92%;padding-block:45px 34px}
+  .page-index {padding-inline:1.5vw}
+  #page-picker {gap:0}
+  #page-picker button {flex-direction:column;gap:11px;padding:15px 0 10px;text-align:center}
+  #page-picker img {width:auto;height:67px}
+  #page-picker span {font-size:clamp(18px,5.3vw,24px)}
+  #page-picker small {display:none}
+  #page-picker [aria-pressed=true]::after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:currentColor}
+  .page-actions {margin-block:5px 16px}
+  .page-actions button {font-size:.96rem}
+  .page-turns p {flex-direction:column;align-items:center;gap:.16em}
+  #leaf-face {font-size:.875rem}
+  #word-label {padding:7px 11px}
+  #word-label span {font-size:20px}
+  #word-label b {font-size:14px}
+}

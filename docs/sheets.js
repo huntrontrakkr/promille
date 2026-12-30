@@ -90,15 +90,21 @@ const PromilleSheets = (() => {
       keys.add(el.dataset.face);
       el.style.fontVariationSettings='"BLAC" '+amount;
     }
+    const bg=document.createElementNS(svg.namespaceURI,'rect');
+    bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill',print.stock);
+    svg.prepend(bg);
+    return render(svg,keys,width,height);
+  }
+  // Work on a detached drawing, since the print export embeds the font and image data.
+  async function render(svg,keys,width,height) {
+    svg.setAttribute('width',width);
+    svg.setAttribute('height',height);
     for (const el of svg.querySelectorAll('image')) {
       el.setAttribute('href',await encoded(el.getAttribute('href')));
     }
     const defs=document.createElementNS(svg.namespaceURI,'style');
     defs.textContent=(await Promise.all([...keys].map(embed))).join('\n');
     svg.prepend(defs);
-    const bg=document.createElementNS(svg.namespaceURI,'rect');
-    bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill',print.stock);
-    svg.prepend(bg);
     return raster(new XMLSerializer().serializeToString(svg),width,height);
   }
   async function mask(face,input,blac) {
@@ -147,5 +153,5 @@ const PromilleSheets = (() => {
     wet.drop(x*surface.clientWidth,y*surface.clientHeight,
       {color,size:Math.min(174,surface.clientWidth*(.095+Math.random()*.132))});
   }
-  return {make,place,paint,mask,save,drop,canvas,family};
+  return {make,place,paint,render,mask,save,drop,canvas,family};
 })();
