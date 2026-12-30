@@ -280,12 +280,20 @@
   // Each ornamental glyph has its own ink bounds. A zero-width ink mark
   // is centered by its actual outline, with a silent space to enable painting.
   const state = {
-    initials: {letter: 'P', form: '0', palette: '0'},
+    initials: {letter: 'P', form: '5', palette: '0', border: 'vine'},
     flourishes: {mark: '2'},
     ink: {category: 's', variant: '1', palette: '0', mirror: false}
   };
   const art = $('ornament');
   const panel = $('extra-options');
+  // Top and foot pieces close the two strands. The middle tiles can repeat.
+  const borders = {
+    vine: ['Rosettes', "'4=8%60%8=5_"],
+    curl: ['Buds and curls', '^1467823765_'],
+    branch: ['Branches', "'2<*9+>1*95,"],
+    feather: ['Feathers', '^#%84&7=3#5_'],
+    none: ['None', '']
+  };
   const ns = 'http://www.w3.org/2000/svg';
   const canvas = document.createElementNS(ns, 'svg');
   const symbol = document.createElementNS(ns, 'text');
@@ -294,6 +302,26 @@
   canvas.append(symbol);
   art.append(canvas);
   let collection = 'initials', artShown = false, toCopy = '', boxData;
+  function showBorder(keys, font, palette) {
+    art.querySelectorAll('.border-strip').forEach(el=>el.remove());
+    art.classList.toggle('framed',!!keys);
+    if (!keys) return;
+    const strip = document.createElementNS(ns, 'svg');
+    strip.classList.add('border-strip');
+    const pitch = extras.initials.tileLineHeight * 1000 - 6;
+    strip.setAttribute('viewBox', '-615 -240 1080 ' + (pitch * keys.length + 480));
+    strip.setAttribute('font-size', '1000');
+    strip.setAttribute('fill', 'currentColor');
+    strip.setAttribute('font-family',font);
+    strip.style.fontPalette = palette;
+    Array.from(keys).forEach((k,i)=>{
+      const tile = document.createElementNS(ns,'text');
+      tile.setAttribute('y',String(453 + i * pitch));
+      tile.textContent = k;
+      strip.append(tile);
+    });
+    art.append(strip,strip.cloneNode(true));
+  }
   function addChoice(field,name,values) {
     const wrapper = make('div');
     const label = make('label', name);
@@ -321,6 +349,7 @@
     if (collection === 'initials') {
       addChoice('letter','Letter',Array.from(data.keys,k=>[k,k]));
       addChoice('form','Form',data.variants.map(({feature,name},i)=>[i, name + (feature ? ' · ' + feature : '')]));
+      addChoice('border','Border',Object.entries(borders).map(([k,[name]])=>[k,name]));
     } else if (collection === 'flourishes') {
       addChoice('mark','Ornament', data.items.map(({key,name})=>[key,name + ' · ' + key]));
     } else {
@@ -353,7 +382,8 @@
     // Small drops appear beyond some flourishes early in the range.
     const t = Math.min(1, amount * (collection === 'flourishes' ? 4.5 : 3));
     const [l,b,r,h] = initial.map((v,i)=>v+(maximum[i]-v)*t);
-    const margin = .12 * Math.max(r-l,h-b);
+    // The short riser bows out early, especially on D and P.
+    const margin = (collection === 'initials' ? .09 : .12) * Math.max(r-l,h-b);
     const values = [l-margin,-h-margin,r-l+2*margin,h-b+2*margin];
     canvas.setAttribute('viewBox',values.map(v=>Math.round(v*10000)/10).join(' '));
   }
@@ -361,7 +391,7 @@
     const s = state[collection], data = extras[collection];
     const color = s.palette !== 'mono';
     const font = color ? data.family : data.mono;
-    let key, text, feature = 'normal', palette = 'normal';
+    let key, text, feature = 'normal', palette = 'normal', tiles = '';
     if (collection === 'initials') {
       const form = data.variants[s.form];
       key = s.letter;
@@ -369,6 +399,8 @@
       if (form.feature) feature = '"' + form.feature + '" 1';
       if (s.palette === '1') palette = '--reverse';
       text = 'Type ' + key + ' in ' + font + (form.feature ? ' and enable ' + form.feature : '') + '.';
+      tiles = borders[s.border][1];
+      if (tiles) text += ' Set the border one tile per line at 90 pt with 32 pt leading.';
     } else if (collection === 'flourishes') {
       const item = data.items.find(i=>i.key===s.mark);
       key = item.key;
@@ -388,13 +420,16 @@
         ', or paste ' + unicode(cp) + '. Ink marks take up no width.';
     }
     toCopy = key;
+    $('copy-border').hidden = !tiles;
     $('recipe').textContent = text;
-    $('alt-ornament').textContent = panel.querySelector('select').selectedOptions[0].textContent + ' in ' + font;
+    $('alt-ornament').textContent = panel.querySelector('select').selectedOptions[0].textContent + ' in ' + font +
+      (tiles ? ' with a border of ' + borders[s.border][0].toLowerCase() : '');
     $('copy-result').textContent = '';
     if (!artShown) return;
     symbol.style.fontFeatureSettings = feature;
     symbol.style.fontPalette = palette;
     symbol.style.fontFamily = '"' + font + '"';
+    showBorder(tiles, font, palette);
     symbol.textContent = key + (collection === 'ink' ? '\u00a0' : '');
     placeArt();
     if (art.dataset.font !== font) {
@@ -447,7 +482,7 @@
   async function copy(text, feedback) {
     try {
       await navigator.clipboard.writeText(text);
-      $(feedback).textContent = feedback === 'copy-result' ? 'Character copied.' : 'CSS copied.';
+      $(feedback).textContent = feedback === 'css-result' ? 'CSS copied.' : text.includes('\n') ? 'Border copied, one tile per line.' : 'Character copied.';
     } catch {
       $(feedback).textContent = 'Copy the selection with Ctrl+C or ⌘C.';
       const area = make('textarea');
@@ -460,6 +495,7 @@
     }
   }
   $('copy-key').onclick = () => copy(toCopy,'copy-result');
+  $('copy-border').onclick = () => copy(Array.from(borders[state.initials.border][1]).join('\n'),'copy-result');
   $('copy-css').onclick = () => copy($('technique').querySelector('code').textContent,'css-result');
 
   // The presets include a half-thousandth. Arrow keys use a coarser step

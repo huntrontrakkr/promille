@@ -62,7 +62,9 @@ const PromilleSheets = (() => {
   }
   function place(svg,id,blac) {
     const data=PROMILLE_POSITIONS[id];
-    [...svg.querySelectorAll('text[data-face]')].forEach((node,i)=>box(node,data[i],blac));
+    [...svg.querySelectorAll('text[data-box]')].forEach((node,i)=>{
+      box(node.closest('[data-fit]')||node,data[i],blac);
+    });
   }
   function make(print,level) {
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -70,7 +72,10 @@ const PromilleSheets = (() => {
     svg.setAttribute('aria-hidden','true');
     // All artwork and lettering here are the fixed designs in prints.js.
     svg.innerHTML=print.draw();
-    for(const el of svg.querySelectorAll('text[data-face]')) el.setAttribute('font-family',family(el.dataset.face));
+    for(const el of svg.querySelectorAll('text[data-face]')) {
+      el.setAttribute('font-family',family(el.dataset.face));
+      if (el.dataset.feature) el.style.fontFeatureSettings='"'+el.dataset.feature+'" 1';
+    }
     place(svg,print.id,level);
     return svg;
   }

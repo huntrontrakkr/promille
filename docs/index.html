@@ -103,7 +103,13 @@
         <h2 id="folio-heading">A night in ink</h2>
         <p>Seven souvenirs from New Year’s Eve. Pick a piece of paper, then tap it to spill some ink.</p>
       </div>
-      <div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div>
+      <div id="print-space"><div id="rack" role="region" aria-roledescription="carousel" aria-label="New Year’s specimens"></div></div>
+      <dialog id="enlargement" aria-label="Enlarged specimen">
+        <div class="zoom-bar">
+          <span id="zoom-title" aria-live="polite"></span>
+          <button type="button" id="zoom-close" autofocus>Close <span aria-hidden="true">×</span></button>
+        </div>
+      </dialog>
       <div class="shell folio-tools">
         <div class="turn">
           <button type="button" id="previous" aria-label="Previous specimen">Previous</button>
@@ -117,6 +123,9 @@
           <button type="button" id="write-again" class="under">Replay pen</button>
           <button type="button" id="print-clear" class="under" disabled>Clear ink</button>
           <button type="button" id="print-save" class="under">Save PNG</button>
+          <button type="button" id="print-zoom" title="Enlarge specimen" aria-label="Enlarge specimen" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M9 3H3V9M15 3H21V9M3 15V21H9M21 15V21H15"/></svg>
+          </button>
         </div>
       </div>
       <span class="sr" role="status" id="print-status"></span>
@@ -239,7 +248,7 @@
       <div class="shell section">
         <div class="heading">
           <h2 id="extras-heading">The finishing touches</h2>
-          <p>Open a paragraph with a painted letter, close it with a flourish, or leave an ink stain between the lines.</p>
+          <p>Frame a painted letter with border tiles, close a paragraph with a flourish, or leave an ink stain between the lines.</p>
         </div>
         <div class="tools-switch" role="group" aria-label="Choose a companion family">
           <button type="button" data-collection="initials" aria-pressed="true">Textura Initials</button>
@@ -254,6 +263,7 @@
             <p id="recipe" aria-live="polite"></p>
             <div class="options-bottom">
               <button class="under" id="copy-key" type="button">Copy character</button>
+              <button class="under" id="copy-border" type="button" hidden>Copy border</button>
               <a href="keys.html">Printable key map</a>
             </div>
             <span class="small" id="copy-result" role="status"></span>

@@ -1,8 +1,9 @@
 /* Seven original pieces of stationery. Coordinates are on a 1000 × 625 sheet. */
 const PROMILLE_PRINTS = (() => {
   const loop = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
-  function type(text,x,y,size,fill,tracking=0,italic=false,extra='') {
-    return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Evenlode Reading" font-size="${size}" letter-spacing="${tracking}" font-style="${italic?'italic':'normal'}" fill="${fill}" ${extra}>${text}</text>`;
+  function type(text,x,y,size,fill,tracking=0,italic=false) {
+    // Use the same optical drawing on the small card and the high-resolution print.
+    return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Evenlode Reading" font-size="${size}" letter-spacing="${tracking}" font-style="${italic?'italic':'normal'}" fill="${fill}" style="font-variation-settings:&quot;opsz&quot; ${Math.min(36,size)}">${text}</text>`;
   }
   function hand(face,text,x,y,w,h,ink,extra='') {
     return `<text data-face="${face}" data-box="${[x,y,w,h].join(' ')}" font-size="100" fill="${ink}" ${extra}>${text}</text>`;
@@ -105,20 +106,33 @@ const PROMILLE_PRINTS = (() => {
   };
   const page = {
     id:'chronicle',title:'The chronicle',face:'Textura Book & Initials',
-    alt:'An illuminated capital opens the words “Now the bells ring out the old year.”',
-    color:'#b4251f',stock:'#f7e5c2',
+    alt:'A red N with blue penwork opens “Now the bells ring out the old year.” Seven border tiles form a vine in the opposite margin.',
+    color:'#b4251f',stock:'#f9edce',
     draw:()=>{
-      const red='#a5231a',blue='#21476a',black='#2e221d';
-      return box(44,45,912,535,'none',red,3)+box(53,54,894,517,'none',blue,1.5)+
-        corners(dot(48,49,15,'#c19443',red,2)+glint(48,49,11,red)+
-          path('M64 48Q98 98 125 52Q142 26 161 48M50 67Q105 90 53 122Q23 143 50 159',blue,2.5))+
-        type('A N N O   ·   M M X X V I',505,116,23,red,4)+
-        hand('initials-colour','N',75,106,251,304,red)+
-        hand('textura-book','ow the bells',302,163,585,123,black)+
-        hand('textura-book','ring out the',290,306,604,111,black)+
-        hand('textura-book','old year.',173,431,654,115,red)+
-        glint(167,489,18,blue)+glint(833,489,18,blue)+
-        path('M234 107H296M700 107H762',red,1.8);
+      const red='#b83c27',blue='#2b5f97',black='#271d1b',gilt='#b47a22';
+      // ss05 ends at two fixed strands. Its gilt stops travel with the letter.
+      const stops=[-9.5,-6].map(x=>[-105.7,36.5].map(y=>
+        `<path transform="translate(${x} ${y})" d="M-1.52 0L0-2.55 1.52 0 0 2.55Z" fill="${gilt}" stroke="${red}" stroke-width=".48"/>`
+      ).join('')).join('');
+      // Mirror a column of seven real Initials tiles. Very slight end overlap
+      // keeps antialiasing from leaving hairline gaps at the strand joins.
+      const size=189, step=size*16/45-1.35;
+      const vine='_8=0=4_';
+      const tiles=loop(vine.length,i=>{
+        // Reflect the foot at the head for a matched pair of closed curls.
+        const y=312.5+((i===0?6:i)-3)*step+size*.275;
+        const flip=i===0?'transform="translate(0 625) scale(1 -1)"':'';
+        return `<text data-face="initials-colour" x="98" y="${y}" font-size="${size}" fill="${blue}" ${flip}>${vine[i]}</text>`;
+      });
+      return box(23,23,954,579,'none',gilt,1.8)+corners(glint(23,23,13,red))+
+        '<g data-fit="initial">'+hand('initials-colour','N',54,52,375,521,red,'data-feature="ss05"')+stops+'</g>'+
+        '<g transform="translate(1000 0) scale(-1 1)">'+tiles+'</g>'+
+        type('ANNO · MMXXVI',662,91,25,red,5)+path('M455 83H523 M797 83H865',gilt,1.6)+
+        hand('textura-book','ow the bells',453,126,408,116,black)+
+        hand('textura-book','ring out the',453,254,408,116,black)+
+        hand('textura-book','old year.',453,382,408,111,red)+
+        path('M455 538H607 M713 538H865',gilt,1.6)+
+        glint(660,538,17,red)+glint(629,538,7,blue)+glint(691,538,7,blue);
     }
   };
   const vow = {

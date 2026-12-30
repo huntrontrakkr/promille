@@ -182,6 +182,7 @@
     if (old!==selected) status();
     $('print-title').textContent=print.title;
     $('print-font').textContent=print.face;
+    $('zoom-title').textContent=print.title;
     $('print-clear').disabled=!leaf.wet?.count;
     $('write-again').hidden=!!(selected || !window.PromillePen || level || motion.matches);
     pose(leaf);
@@ -201,9 +202,26 @@
     }
   });
   rack.addEventListener('pointercancel',()=>{start=null;});
-  rack.addEventListener('keydown',e=>{
+  function turnPage(e) {
     if (e.key==='ArrowLeft'||e.key==='ArrowRight') {e.preventDefault();choose(selected+(e.key==='ArrowLeft'?-1:1));}
-  });
+  }
+  rack.addEventListener('keydown',turnPage);
+  // Move the live print so ink, pen position and the selected axis survive a zoom.
+  const viewer=$('enlargement'), zoom=$('print-zoom');
+  if (typeof viewer.showModal==='function') {
+    zoom.hidden=false;
+    zoom.onclick=()=>{
+      viewer.append(rack);
+      viewer.showModal();
+    };
+    $('zoom-close').onclick=()=>viewer.close();
+    viewer.onkeydown=e=>{if (!e.defaultPrevented) turnPage(e);};
+    viewer.onclick=e=>{if (e.target===viewer) viewer.close();};
+    viewer.onclose=()=>{
+      $('print-space').append(rack);
+      zoom.focus({preventScroll:true});
+    };
+  }
   $('previous').onclick=()=>choose(selected-1);
   $('next').onclick=()=>choose(selected+1);
   $('write-again').onclick=()=>leaves[0].writing?.replay();

@@ -158,7 +158,7 @@ details[open] summary::after {content: "−"}
 .tools-switch button {font: 400 clamp(22px, 2.3vw, 36px)/1.25 var(--serif); letter-spacing: -.035em; color: var(--faint); padding: .45em 0 .65em; border-bottom: 3px solid transparent; margin-bottom: -1px}
 .tools-switch button:is([aria-pressed=true],:hover) {color: var(--wine); border-color: var(--wine)}
 .bench {display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(36px,6vw,92px); margin-top: clamp(36px,4.2vw,64px)}
-.artboard {position: relative; height: clamp(440px,41vw,540px); background: var(--paper); border: 1px solid #d8c8ae; overflow: hidden; color: var(--wine)}
+.artboard {position: relative; height: clamp(470px,46vw,640px); background: var(--paper); border: 1px solid #d8c8ae; overflow: hidden; color: var(--wine)}
 #ornament {position: absolute; line-height: 1; white-space: pre; font-synthesis: none; font-variation-settings: "BLAC" var(--level); user-select: none}
 #extra-options {display: grid; gap: 16px}
 #extra-options label:not(.mirror) {display: block; font-size: .94rem; color: var(--faint); margin-bottom: 5px}
@@ -233,7 +233,7 @@ footer a {text-decoration: none}
   .letter {max-width: 550px; justify-self:center; width: 97%}
   .hand-top {display: grid; grid-template-columns: 1fr auto; gap: 6px}
   .hand-top p {grid-column: 1 / -1; grid-row: 2; max-width: none}
-  .artboard {height: 410px}
+  .artboard {height: 438px}
   .bench {gap: 32px}
   .select-wrap select {font-size: 1rem}
   .glyph-tools {flex-wrap: wrap}
@@ -273,7 +273,7 @@ footer a {text-decoration: none}
   .tick-labels span:nth-child(3) {position: relative; left: 0}
   .section {padding-block: 55px}
   .bench {grid-template-columns: 1fr; gap: 22px; margin-top: 24px}
-  .artboard {height: min(78vw,350px)}
+  .artboard {height: min(92vw,430px)}
   #extra-options {gap: 10px}
   #recipe {margin-top: 18px; margin-bottom: 5px}
   .tools-switch {justify-content: space-between; gap: 8px}
@@ -330,6 +330,11 @@ footer a {text-decoration: none}
 .loading {display: block; position: absolute; inset: 53% 0 auto; text-align: center}
 #ornament {width: 100%; height: 100%; inset: 0; display: block}
 #ornament svg {display: block; width: 100%; height: 100%; overflow: visible}
+#ornament.framed {display: grid; grid-template-columns: 18% 64% 18%; grid-template-rows: 100%}
+#ornament.framed svg:first-child {grid-column: 2; grid-row: 1}
+#ornament .border-strip {grid-column: 1; grid-row: 1}
+#ornament .border-strip:last-child {grid-column: 3; transform: scaleX(-1)}
+.artboard:has(.framed) {background: #f9edce url("assets/grain.svg")}
 .palette-note {margin-top: -8px; font-size: .875rem}
 .manual-copy {display: block; width: 100%; margin-top: 10px; font: inherit}
 #glyphs .space {font: 14px var(--sans); color: var(--faint)}
