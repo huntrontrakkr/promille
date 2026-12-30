@@ -18,7 +18,7 @@
     if (node === chapter) title.focus({preventScroll:true});
     else if (node.hasAttribute('tabindex')) node.focus({preventScroll:true});
   };
-  document.querySelectorAll('a[href="#methods"],a[href="#ink-filter"]').forEach(link => {
+  document.querySelectorAll('a[href="#methods"],a[href="#ink-filter"],.method-index a').forEach(link => {
     link.addEventListener('click', e => {
       if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
       reveal(link.hash);
@@ -48,10 +48,115 @@
     }
     group.hidden = false;
   }
+  const loopCaptions = {
+    '0.048':byId('loop-caption').textContent,
+    '0.12':'Watch the second loop. Its tip has begun to rise above the other three.',
+    '0.20':'At about 0.20% the drawing is largely conjecture. The second loop now reaches higher than the last by about an eighth.',
+    '0.23':'The second loop still rises highest. The Arris downstroke in the magnifying glass was written at this setting.',
+    '0.35':'The pen reaches further to the right. The four loops still fit on a single line at the original point size.',
+    '0.50':'At the far end of the dial, the second loop reaches almost twice as high as it did at 0.00%. The type size has stayed the same.'
+  };
   choices(byId('loop-settings'), button => {
     byId('loop-level').textContent = button.textContent;
     byId('loop-letters').style.setProperty('--level',button.dataset.loop);
+    byId('loop-caption').textContent = loopCaptions[button.dataset.loop];
   });
+
+  // A point follows the recovered centre of the engraving in writing order.
+  // This is a reading of the path, slowed at the two turns, not a timing record.
+  const route = byId('k-route'), tip = byId('k-point');
+  const slider = byId('trace-position'), play = byId('trace-play');
+  const stage = byId('trace-stage');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const stops = [
+    [310,'The first hairline climbs to the top of the long loop.'],
+    [614,'The tines spread under pressure on the way down.'],
+    [679,'At the foot, the pen turns back through its own ink.'],
+    [774,'A fine line leaves the stem and rises into the shoulder.'],
+    [851,'The oval closes as the pen returns to the waist.'],
+    [900,'A tiny clockwise curl is tucked inside the turn.'],
+    [946,'The stroke narrows into the leg.'],
+    [1000,'The last hairline leads into the next letter.']
+  ];
+  const sweep = byId('k-unfold'), outline = byId('k-outline');
+  const startLabel = play.textContent;
+  let length = 0, frame = 0, resume = false, edges;
+  // Sweeping a constant-width mask along a hairline would reveal the later,
+  // heavier pass too early. Form the two edges at each local pen width instead.
+  function penEdges() {
+    const widths = sweep.dataset.widths.split(' ').map(Number);
+    const path = Array.from({length:769},(_,i) => route.getPointAtLength(i*length/768));
+    const left = [], right = [];
+    for (const [i,p] of path.entries()) {
+      const a = path[i-1] || p, b = path[i+1] || p;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const j = Math.floor(i/3), t = i/3 - j;
+      const width = widths[j]*(1-t) + (widths[j+1] || widths[j])*t;
+      // Widths are tenths of a drawing unit. A small overlap is trimmed by the outline.
+      const normal = (width/20 + .65)/Math.max(.01,Math.hypot(dx,dy));
+      const point = sign => (p.x-sign*dy*normal).toFixed(1) + ',' + (p.y+sign*dx*normal).toFixed(1);
+      left.push(point(1));
+      right.push(point(-1));
+    }
+    return [left,right.reverse()];
+  }
+  function setSweep(position) {
+    if (!edges) edges = penEdges();
+    const n = Math.round(position*.768)+1;
+    sweep.setAttribute('points', edges[0].slice(0,n).join(' ') + ' ' + edges[1].slice(-n).join(' '));
+  }
+  function trace(position,guideOnly=false) {
+    if (!length) length = route.getTotalLength();
+    if (!length) return;
+    const distance = position * length / 1000;
+    const p = route.getPointAtLength(distance);
+    const tracing = !guideOnly && position !== 1000;
+    outline.setAttribute('opacity',tracing ? '.18' : '1');
+    sweep.setAttribute('display',tracing && position ? 'inline' : 'none');
+    if (tracing && position) setSweep(position);
+    tip.setAttribute('transform','translate(' + p.x + ' ' + p.y + ')');
+    tip.removeAttribute('display');
+    slider.value = position;
+    slider.style.setProperty('--fill',position/10 + '%');
+    const description = stops.find(([until]) => position <= until)[1];
+    if (stage.textContent !== description) stage.textContent = description;
+    slider.setAttribute('aria-valuetext',Math.round(position/10) + '% · ' + description);
+  }
+  function stopTrace(label) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    resume = label === 'Resume';
+    play.textContent = label;
+  }
+  const clock = [[0,0],[1320,310],[2610,614],[3600,679],[4390,774],[5090,851],[6050,900],[6430,946],[6900,1000]];
+  function tween(value,axis) {
+    const i = clock.findIndex((v,j) => j && v[axis] >= value);
+    const a = clock[i-1], b = clock[i];
+    return a[1-axis] + (b[1-axis]-a[1-axis]) * (value-a[axis]) / (b[axis]-a[axis]);
+  }
+  play.addEventListener('click', () => {
+    if (frame) return stopTrace('Resume');
+    if (reduced.matches) return;
+    const offset = resume ? tween(slider.valueAsNumber,1) : 0;
+    const start = performance.now() - offset;
+    play.textContent = 'Pause';
+    function move(now) {
+      const t = Math.min(6900, Math.max(0,now-start));
+      trace(Math.round(tween(t,0)));
+      if (t < 6900) frame = requestAnimationFrame(move);
+      else stopTrace('Replay');
+    }
+    frame = requestAnimationFrame(move);
+  });
+  slider.addEventListener('input', () => {
+    stopTrace(slider.valueAsNumber === 1000 ? 'Replay' : 'Resume');
+    trace(slider.valueAsNumber);
+  });
+  reduced.addEventListener('change', () => {
+    stopTrace(startLabel);
+    if (chapter.open) trace(slider.valueAsNumber,true);
+  });
+  slider.parentElement.hidden = false;
 
   // All four drawings share one crop of the same test letter.
   const pictures = [...chapter.querySelectorAll('.ink-stages img')];
@@ -136,6 +241,7 @@
   }
   chapter.addEventListener('toggle', () => {
     if (!chapter.open) {
+      stopTrace(startLabel);
       if (destination(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
       ink?.destroy();
       ink = null;
@@ -143,6 +249,7 @@
       stroke = null;
       return;
     }
+    trace(slider.valueAsNumber,true);
     if (!ink && window.PromilleWetInk) {
       paper.parentElement.hidden = false;
       ink = window.PromilleWetInk.attach(paper,{maxMarks:1});
