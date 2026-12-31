@@ -71,7 +71,8 @@ img {display: block; object-fit: contain}
 #live-title {position: absolute; line-height: 0; font-family: "Promille Title"; font-kerning: normal; font-variation-settings: "BLAC" var(--level); white-space: nowrap; visibility: hidden}
 .title.ready #live-title {visibility: visible}
 .title.ready #first-ink {visibility: hidden}
-.tagline {font: 400 clamp(28px, 2.65vw, 46px)/1.15 var(--serif); letter-spacing: -.035em}
+.tagline {margin-inline: 5vw; font: 400 clamp(32px, 3vw, 48px)/1.15 var(--serif); letter-spacing: -.035em; text-wrap: balance}
+.tagline-note {max-width: min(54vw, 36em); margin: .52em auto 0; font: 400 clamp(17px, 1.35vw, 21px)/1.36 var(--serif); color: #f4dfc9; text-wrap: balance}
 .tagline em {color: var(--gold); white-space: nowrap}
 #replay-title {display: flex; align-items: center; justify-content: center; gap: .6em; min-height: 44px; margin: .7em auto 0; padding-inline: .6em; color: var(--gold); font-size: .975rem}
 #replay-title:hover {color: var(--light)}
@@ -214,16 +215,16 @@ footer a {text-decoration: none}
   #change-mark {margin-inline:-9px -7px}
   .masthead .pill {padding: .6em 1.15em; min-height: 40px}
   .menu,.masthead .pill {font-size: .9rem}
-  .hero {padding-block: 85px 26px}
-  .title {width: 89vw; margin-block: 0 44px}
+  .hero {padding-block: clamp(58px, 8.25svh, 76px) 21px}
+  .title {width: 89vw; margin-block: 0 38px}
   .edge {width: 56vw; aspect-ratio:3.84; opacity: .78; top: 20%; background-image: url("assets/tail.svg")}
   .swash-a {left: auto; right: 81%; transform: translateY(-50%) rotate(22deg)}
-  .swash-b {right: auto; left: 81%; top: 81%; transform: translateY(-50%) rotate(202deg)}
+  .swash-b {right: auto; left: 84%; top: 86%; transform: translateY(-50%) rotate(202deg)}
   .specks {width: 13vw; height: 18vw}
-  .specks-a {right: 79%; top: 72%}
+  .specks-a {right: 83%; top: 83%}
   .specks-b {left: 76%; bottom: 76%}
-  .tagline {font-size: clamp(25px, 6vw, 34px); line-height: 1.15}
-  .tagline em {display: block}
+  .tagline {font-size: clamp(23px, 7.4vw, 36px)}
+  .tagline-note {max-width: min(83vw, 19em); font-size: clamp(16px, 4.2vw, 18px)}
   #replay-title {margin-top: .45em; font-size: .9375rem}
   .dial {grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto; gap: 3px 12px; padding-block: 11px 15px; min-height: 0}
   .measure {display: flex; align-items: baseline; gap: 13px}
@@ -256,7 +257,8 @@ footer a {text-decoration: none}
 }
 @media (max-width: 365px) {
   .brand a {display: none}
-  .specks-a {right: 80%}
+  .tagline-note {max-width: 89vw}
+  .specks-a {right: 82%}
   .specks-b {left: 81%}
   .edge {display: none}
   .downloads .primary {flex-direction: column; gap: 4px; padding: 14px 28px}
