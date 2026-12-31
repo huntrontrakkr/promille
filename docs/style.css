@@ -68,7 +68,7 @@ img {display: block; object-fit: contain}
 .hero-art {position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none}
 .title {position: relative; width: min(68vw, 948px, 110svh); aspect-ratio: 3.17 / 1; margin: 0 auto clamp(25px, 4.2svh, 52px); font-size: 0; font-weight: 400}
 #first-ink {position: absolute; width: 100%; height: 100%; inset: 0}
-#live-title {position: absolute; line-height: 0; font-family: "Promille Title"; font-kerning: normal; font-variation-settings: "BLAC" var(--level); white-space: nowrap; visibility: hidden}
+#live-title {position: absolute; pointer-events: none; line-height: 0; font-family: "Promille Title"; font-kerning: normal; font-variation-settings: "BLAC" var(--level); white-space: nowrap; visibility: hidden}
 .title.ready #live-title {visibility: visible}
 .title.ready #first-ink {visibility: hidden}
 .tagline {margin-inline: 5vw; font: 400 clamp(32px, 3vw, 48px)/1.15 var(--serif); letter-spacing: -.035em; text-wrap: balance}
@@ -181,7 +181,8 @@ pre {padding: 18px; background: var(--pale); margin: 0 0 1em; white-space: pre-w
 .font-groups a:hover,.individuals > summary:hover {color: white}
 .downloads .footnote {color: #ead0bc; max-width: 39em; font-size: .9375rem}
 footer {border-top: 1px solid var(--rule); margin-top: clamp(64px,7vw,118px); padding: 32px 0 42px; display: flex; justify-content: space-between; align-items: center; gap: 1em}
-footer a {text-decoration: none}
+footer div {flex-wrap:wrap;justify-content:center;row-gap:4px}
+footer a {text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 
 /* Smaller screens */
 @media (max-width: 1060px) {
@@ -243,7 +244,7 @@ footer a {text-decoration: none}
   .note-bottom {font-size: 1rem}
   .packages {flex-direction: column; gap: 1.2em}
   footer {display: flex; flex-direction: column-reverse; gap: 1.8em; font-size: .9375rem}
-  footer div {gap: 1.35em}
+  footer div {gap:0 1.35em;max-width:33em}
   .downloads .primary {padding-inline: 1.25em; font-size: 1.04rem; gap: 13px}
 }
 @media (max-width: 420px) {

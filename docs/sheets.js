@@ -54,17 +54,17 @@ const PromilleSheets = (() => {
       },'image/png');
     });
   }
-  function box(node,info,blac) {
-    const position=blac*40;
-    const i=Math.min(19,Math.floor(position)), t=position-i;
-    const [x,y,scale]=info[i].map((v,j)=>v+(info[i+1][j]-v)*t);
-    node.setAttribute('transform',`translate(${x} ${y}) scale(${scale})`);
-  }
-  function place(svg,id,blac) {
-    const data=PROMILLE_POSITIONS[id];
-    [...svg.querySelectorAll('text[data-box]')].forEach((node,i)=>{
-      box(node.closest('[data-fit]')||node,data[i],blac);
-    });
+  function place(svg,id,amount) {
+    svg.style.setProperty('--level',PromilleScale.coordinate(amount));
+    // At the end of the dial the tall C approaches the cut edge of the paper.
+    // Give the whole toast a little headroom without changing the nib.
+    if (id==='cheers') {
+      const toast=svg.querySelector('.toast-pen');
+      if (toast) {
+        const u=Math.max(0,(amount-.21)/.29);
+        toast.setAttribute('transform','translate(0 '+(82*u*u)+')');
+      }
+    }
   }
   function make(print,level) {
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

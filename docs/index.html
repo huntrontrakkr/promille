@@ -26,8 +26,8 @@
   <link rel="preload" href="assets/evenlode/EvenlodeReading-Roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="evenlode.css">
   <link rel="stylesheet" href="fonts.css?v=1003p">
-  <link rel="stylesheet" href="style.css?v=scripts1">
-  <link rel="stylesheet" href="studio.css?v=1003">
+  <link rel="stylesheet" href="style.css?v=paper1">
+  <link rel="stylesheet" href="studio.css?v=paper1">
   <link rel="stylesheet" href="methods.css?v=1003">
   <link rel="stylesheet" href="viewer.css?v=1003">
   <link rel="stylesheet" href="pages.css?v=1003">
@@ -58,10 +58,9 @@
   <script defer src="assets/pen/band.js"></script>
   <script defer src="wetink.js?v=1003"></script>
   <script defer src="press.js?v=1003"></script>
-  <script defer src="prints.js?v=1003"></script>
-  <script defer src="positions.js?v=1003"></script>
-  <script defer src="sheets.js?v=1003p"></script>
-  <script defer src="folio.js?v=1003"></script>
+  <script defer src="prints.js?v=paper1"></script>
+  <script defer src="sheets.js?v=paper1"></script>
+  <script defer src="folio.js?v=paper1"></script>
   <script defer src="page-data.js?v=1003"></script>
   <script defer src="pages.js?v=1003"></script>
   <script defer src="studio.js?v=1003"></script>
@@ -464,7 +463,7 @@
         <h2 id="process-heading">Inside the pen</h2>
         <p class="note-intro">Compare <i>Dear friends</i> with <i>Happy New Year!</i> Every line of the note is set at the same size.</p>
         <p>Each letter was planned as a sequence of strokes, then written by a simulated hand. As the <code>BLAC</code> setting rises, the hand reacts later, corrects harder and sometimes lifts the nib halfway through a stroke.</p>
-        <p>When the hand hesitates, ink pools under the nib. In the <a href="#studio">ink studio</a> you can watch what happens after the pen leaves the page.</p>
+        <p>The pen can stop moving while the ink keeps spreading. Watch it soak into the paper in the <a href="#studio">ink studio</a>.</p>
         <p class="small">Promille means “per thousand”. The dial opens at 0.6‰, a setting called The Peak in Spencerian.</p>
         <p class="axis-limit"><i>Why go all the way to 5‰?</i> Beyond 2‰, the published findings were exaggerated until the handwriting fell apart. At 5‰ even the pen denies signing anything. Best leave that experiment to the type.</p>
         <button type="button" class="under" id="read-more" aria-expanded="false" aria-controls="technique">Using the axis in CSS</button>
@@ -525,7 +524,7 @@
           <section id="ink-filter" class="method-row" aria-labelledby="filter-heading" tabindex="-1">
             <div class="method-copy">
               <h3 id="filter-heading">How the ink filter was trained</h3>
-              <p>In a simulated Arris <i>t</i> at 2.3‰, a 93-millisecond pause let the ink pool more than triple. The pen had moved just 0.107 mm.</p>
+              <p>Where the nib slows, ink pools. Along the paper fibres, it feathers into fine, uneven edges. Bézier curves describe the shape of a stroke, but the grain and the changing density of the ink are harder to capture in an outline.</p>
               <p>On a 5 µm grid, the ink film was followed as it spread, soaked into paper and lost water to evaporation. Dye was carried along the fibres and left behind as the ink thickened. The results from 1,077 simulated sheets were distilled into a four-level U-Net.</p>
               <p>Three maps describe the nib footprint and the distance to its edge, inside and out. Four noise maps supply variation. The pen, ink, paper, drying time and pixel size are encoded in 13 numbers.</p>
               <p>In <a href="#pages">Word by word</a>, only the lettering was filtered. Toggle <i>Ink texture</i> to compare.</p>
@@ -647,7 +646,7 @@
         <p class="get-filter"><a href="#filter-kit">Try the photo filter or download the code</a></p>
         <footer>
           <span>Promille 1.003</span>
-          <div><a href="#methods">Inside the pen</a><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.003">Release notes</a><a href="#top">Back to top</a></div>
+          <div><a href="#methods">Inside the pen</a><a href="more/">Film &amp; letters</a><a href="https://github.com/huntrontrakkr/promille">GitHub</a><a href="https://github.com/huntrontrakkr/promille/releases/tag/v1.003">Release notes</a><a href="#top">Back to top</a></div>
         </footer>
       </div>
     </section>

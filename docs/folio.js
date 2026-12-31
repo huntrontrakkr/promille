@@ -116,7 +116,7 @@
     const preview=new Image();
     preview.alt='';
     preview.loading='lazy';
-    preview.src='assets/prints/'+print.id+'.webp?v=1003';
+    preview.src='assets/prints/'+print.id+'.webp?v=paper1';
     const paper=document.createElement('div');
     paper.className='print';
     paper.dataset.print=print.id;
@@ -174,7 +174,6 @@
     sheets.place(svg,print.id,value);
     leaf.preview.hidden=true;
     svg.style.visibility='visible';
-    svg.style.setProperty('--level',PromilleScale.coordinate(value));
   }
   // The recorded stroke was written at zero. Ease this sheet alone from
   // that drawing to its current typeset position, leaving the dial untouched.

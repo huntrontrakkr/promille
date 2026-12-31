@@ -5,8 +5,9 @@ const PROMILLE_PRINTS = (() => {
     // Use the same optical drawing on the small card and the high-resolution print.
     return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Evenlode Reading" font-size="${size}" letter-spacing="${tracking}" font-style="${italic?'italic':'normal'}" fill="${fill}" style="font-variation-settings:&quot;opsz&quot; ${Math.min(36,size)}">${text}</text>`;
   }
-  function hand(face,text,x,y,w,h,ink,extra='') {
-    return `<text data-face="${face}" data-box="${[x,y,w,h].join(' ')}" font-size="100" fill="${ink}" ${extra}>${text}</text>`;
+  // Set a baseline and a pen size once. A long stroke may cross a rule or a margin.
+  function hand(face,text,x,y,size,ink,anchor='start',extra='') {
+    return `<text data-face="${face}" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${ink}" ${extra}>${text}</text>`;
   }
   function path(d,color,weight=2,extra='') {
     return `<path fill="none" d="${d}" stroke="${color}" stroke-width="${weight}" ${extra}/>`;
@@ -43,7 +44,7 @@ const PROMILLE_PRINTS = (() => {
       image('coupes',406,34,188,132)+
       [[172,255,14],[213,214,7],[131,292,5],[847,363,17],[810,407,9],[890,325,5],[836,466,5]].map(c=>glint(...c,gold)).join('')+
       dot(821,326,3,gold)+dot(882,392,2.5,gold)+dot(178,190,3,gold)+dot(124,246,3,gold)+
-      '<g class="toast-pen">'+hand('bold-commercial','Cheers',183,159,632,326,wine)+hand('flourishes','4',482,420,237,67,gold)+'</g>'+
+      '<g class="toast-pen">'+hand('bold-commercial','Cheers',500,381,210,wine,'middle')+hand('flourishes','4',479.784,436.295,75.662,gold)+'</g>'+
       type('To old friends and new beginnings.',500,545,40,wine,.05,true)
   };
   const ticket = {
@@ -55,8 +56,8 @@ const PROMILLE_PRINTS = (() => {
       loop(13,i=>path(`M${44+9*i} 199Q${44+9*i} ${44+8*i} 217 ${44+8*i}M${764-9*i} 199Q${764-9*i} ${44+8*i} 591 ${44+8*i}M${44+9*i} 426Q${44+9*i} ${581-8*i} 217 ${581-8*i}M${764-9*i} 426Q${764-9*i} ${581-8*i} 591 ${581-8*i}`,'#d7af68',1.65))+
       glint(404,82,28,'#e6b968')+rays(404,82,24,28,49,'#e6b968',1.65)+
       type('GRAND HOTEL',404,180,29,'#f8d69b',7)+
-      hand('arris','Midnight',72,207,665,123,'#f7ebc9')+
-      hand('arris','Ball',165,339,477,103,'#f7ebc9')+
+      hand('arris','Midnight',416,304,132,'#f7ebc9','middle')+
+      hand('arris','Ball',406,430,132,'#f7ebc9','middle')+
       glint(163,395,14,'#edc988')+glint(645,395,14,'#edc988')+
       type('Dancing until dawn',404,501,36,'#f6d693',0,true)+
       type('31  ·  XII',404,558,22,'#f6d693',4)+
@@ -73,9 +74,9 @@ const PROMILLE_PRINTS = (() => {
       image('olives',653,63,275,493)+
       type('LE RÉVEILLON',357,127,48,leaf,4)+path('M120 159H594 M121 165H595',leaf,1.2)+
       glint(351,203,10,leaf)+
-      hand('italic','Oysters on ice',91,228,539,70,leaf)+
-      hand('italic','Roast pears',90,315,540,68,leaf)+
-      hand('italic','Olives &amp; almonds',70,404,580,65,leaf)+
+      hand('italic','Oysters on ice',365,272,75,leaf,'middle')+
+      hand('italic','Roast pears',368,363,75,leaf,'middle')+
+      hand('italic','Olives &amp; almonds',364,461,75,leaf,'middle')+
       path('M215 504H499',leaf,1.3)+
       type('Coffee at twelve',357,551,32,leaf,0,true)
   };
@@ -92,13 +93,13 @@ const PROMILLE_PRINTS = (() => {
         path('M49 149H951M49 155H951M49 202H951M145 155V471M766 155V582M49 471H951M49 478H951',red,1.8)+
         type('QTY',98,187,20,red,2)+type('DESCRIPTION',452,187,20,red,3)+type('AMOUNT',856,187,20,red,2)+
         loop(3,i=>path(`M49 ${270+i*67}H951`,ruling,1.25))+
-        hand('executive','2',69,202,51,57,navy)+hand('executive','French 75',175,200,460,63,navy)+
-        hand('executive','24.00',781,208,150,50,navy)+hand('executive','1',74,280,47,46,navy)+
-        hand('executive','Ginger ale',156,274,469,62,navy)+hand('executive','4.00',791,276,142,52,navy)+
-        hand('executive','1',75,347,47,46,navy)+hand('executive','Lost hat',155,340,455,61,navy)+
-        hand('executive','?',809,342,95,56,navy)+
-        hand('executive','With thanks!',71,492,456,79,navy)+
-        type('TOTAL',665,547,26,red,3)+hand('executive','28.00',778,492,156,74,navy)+
+        hand('executive','2',96,255,103,navy,'middle')+hand('executive','French 75',204,255,103,navy)+
+        hand('executive','24.00',926,255,103,navy,'end')+hand('executive','1',96,319,103,navy,'middle')+
+        hand('executive','Ginger ale',197,319,103,navy)+hand('executive','4.00',925,319,103,navy,'end')+
+        hand('executive','1',97,399,103,navy,'middle')+hand('executive','Lost hat',202,399,103,navy)+
+        hand('executive','?',855,399,103,navy,'middle')+
+        hand('executive','With thanks!',74,548,103,navy)+
+        type('TOTAL',665,547,26,red,3)+hand('executive','28.00',926,548,103,navy,'end')+
         '<g transform="translate(627 387) rotate(-14)" opacity=".83">'+
           box(-139,-52,278,104,'none',red,6)+box(-130,-44,260,88,'none',red,2)+
           type('PAID',0,26,75,red,10)+'</g>';
@@ -125,12 +126,12 @@ const PROMILLE_PRINTS = (() => {
         return `<text data-face="initials-colour" x="98" y="${y}" font-size="${size}" fill="${blue}" ${flip}>${vine[i]}</text>`;
       });
       return box(23,23,954,579,'none',gilt,1.8)+corners(glint(23,23,13,red))+
-        '<g data-fit="initial">'+hand('initials-colour','N',54,52,375,521,red,'data-feature="ss05"')+stops+'</g>'+
+        '<g transform="translate(196 440) scale(3.29)">'+hand('initials-colour','N',0,0,100,red,'start','data-feature="ss05"')+stops+'</g>'+
         '<g transform="translate(1000 0) scale(-1 1)">'+tiles+'</g>'+
         type('ANNO · MMXXVI',662,91,25,red,5)+path('M455 83H523 M797 83H865',gilt,1.6)+
-        hand('textura-book','ow the bells',453,126,408,116,black)+
-        hand('textura-book','ring out the',453,254,408,116,black)+
-        hand('textura-book','old year.',453,382,408,111,red)+
+        hand('textura-book','ow the bells',639,210,128,black,'middle')+
+        hand('textura-book','ring out the',639,340,128,black,'middle')+
+        hand('textura-book','old year.',639,468,128,red,'middle')+
         path('M455 538H607 M713 538H865',gilt,1.6)+
         glint(660,538,17,red)+glint(629,538,7,blue)+glint(691,538,7,blue);
     }
@@ -151,11 +152,11 @@ const PROMILLE_PRINTS = (() => {
         type('BY ORDER OF THE',360,94,26,cinnabar,5)+
         '<g transform="translate(203 85) scale(-.85 .85)">'+sprig+'</g>'+
         '<g transform="translate(517 85) scale(.85)">'+sprig+'</g>'+
-        hand('court','Court',109,115,510,178,body,cut)+
+        hand('court','Court',100,264,193,body,'start',cut)+
         type('OF MISRULE',363,337,28,cinnabar,6)+
         path('M115 327H225 M498 327H608',gilt,1.45)+glint(112,327,7,cinnabar)+glint(612,327,7,cinnabar)+
-        hand('court','No vow made at midnight',87,363,544,68,body,cut)+
-        hand('court','shall bind its maker at dawn.',87,441,544,65,body,cut)+
+        hand('court','No vow made at midnight',94,406,39,body,'start',cut)+
+        hand('court','shall bind its maker at dawn.',94,482,39,body,'start',cut)+
         path('M115 541H204 M515 541H605',gilt,1.8)+glint(105,541,7,cinnabar)+glint(615,541,7,cinnabar)+
         type('31 · XII · MMXXVI',360,550,24,cinnabar,3.6)+
         seal;
@@ -179,10 +180,10 @@ const PROMILLE_PRINTS = (() => {
         loop(4,i=>path(`M79 ${i*12-22}q40 -21 80 0t80 0`,ink,2))+'</g>'+
         loop(3,i=>path(`M65 ${248+i*112}H933`,'#a08472',1.4))+
         '<g transform="rotate(-4 500 312)">'+
-        hand('corsiva','My only resolution',67,121,542,109,ink)+
-        hand('corsiva','is to write',94,244,618,97,ink)+
-        hand('corsiva','more letters.',141,332,691,114,ink)+
-        hand('corsiva','Yours, until midnight.',387,488,545,82,red)+'</g>';
+        hand('corsiva','My only resolution',80,207,78,ink)+
+        hand('corsiva','is to write',143,321,78,ink)+
+        hand('corsiva','more letters.',244,433,78,ink)+
+        hand('corsiva','Yours, until midnight.',923,540,72,red,'end')+'</g>';
     }
   };
   // Each ray stops short of the inner rule, even in an unmasked SVG.
@@ -209,7 +210,7 @@ const PROMILLE_PRINTS = (() => {
         loop(12,i=>`<g transform="rotate(${30*i} 500 310)">${glint(500,39,i%3===0?9:5,light)}</g>`)+
         dot(500,139,36,light)+dot(514,127,32,'#241c36')+glint(536,130,12,lilac)+
         glint(427,128,8,light)+glint(576,162,5,lilac)+
-        hand('textura-colophon','Finis',267,204,466,189,'#ffdeb1')+
+        hand('textura-colophon','Finis',520,381,285,'#ffdeb1','middle')+
         type('THE OLD YEAR',500,460,26,light,4)+type('31 · XII',500,500,22,lilac,2,true)+
         corners(glint(58,57,14,light)+glint(118,78,6,lilac)+dot(82,40,2.5,light)+dot(44,109,3,light));
     }
