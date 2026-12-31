@@ -444,7 +444,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     const path='assets/tester/'+faces[row.key].stem;
     // Some multi-axis cuts exceed the browser's decoded WOFF2 size limit.
     const ext=useWoff.has(row.key)?'woff':'woff2';
-    const version=row.key==='bold-commercial'?'1003p':'1003';
+    const version=row.key.startsWith('textura-')?'1004':row.key==='bold-commercial'?'1003p':'1003';
     const loading=new FontFace(testFont(row.key),
       'url("'+path+'.'+ext+'?v='+version+'") format("'+ext+'")').load();
     loading.then(ready=>{

@@ -1,6 +1,6 @@
 # Promille companions
 
-**Version 1.003**
+**Version 1.004**
 
 Begin a paragraph with a painted capital, end it with a pen flourish, or let a drop of ink land on a word. Select just the character you want to decorate and change its font.
 

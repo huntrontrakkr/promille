@@ -1,4 +1,4 @@
-Promille 1.003
+Promille 1.004
 Design and font development by Wade Hunter
 
 Copyright 2026 The Promille Project Authors (https://github.com/huntrontrakkr/promille)
@@ -23,5 +23,5 @@ Promille Spencerian called Promille Title.
 Font software is distributed under the SIL Open Font License 1.1.
 No Reserved Font Names have been declared. See OFL.txt.
 
-Specimen    https://huntrontrakkr.github.io/promille/
+Specimen    https://promille.ink/
 Downloads   https://github.com/huntrontrakkr/promille/releases

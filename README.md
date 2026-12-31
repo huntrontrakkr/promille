@@ -4,7 +4,7 @@
 
 Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0‰, 0.8‰ and 3‰. The dial opens at 0.6‰, the setting called *The Peak* in Spencerian.
 
-**[Try the fonts](https://promille.ink/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.003/Promille-1.003.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.003)
+**[Try the fonts](https://promille.ink/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-1.004.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.004)
 
 ## A night in ink
 
@@ -45,14 +45,14 @@ The [glyph viewer](https://promille.ink/#characters) shows all 335 shared charac
 | Promille Arris | The strokes of Arris Italic Thin, written separately with a broad nib |
 | [Promille Court](https://promille.ink/#court) | An English court hand with narrow arches, crossing strokes and optional flourished endings |
 
-Court includes 28 ligatures, 70 character variants and five stylistic sets. Eight ligatures are standard (`liga`) and 20 are discretionary (`dlig`). Set 3 (`ss03`) gives each of the 26 lowercase letters a flourish at the end of a word. [Court TTF](https://github.com/huntrontrakkr/promille/releases/download/v1.003/PromilleCourt.ttf) · [Court WOFF2](https://github.com/huntrontrakkr/promille/releases/download/v1.003/PromilleCourt.woff2) · [Individual fonts](https://promille.ink/#individual)
+Court includes 28 ligatures, 70 character variants and five stylistic sets. Eight ligatures are standard (`liga`) and 20 are discretionary (`dlig`). Set 3 (`ss03`) gives each of the 26 lowercase letters a flourish at the end of a word. [Court TTF](https://github.com/huntrontrakkr/promille/releases/download/v1.004/PromilleCourt.ttf) · [Court WOFF2](https://github.com/huntrontrakkr/promille/releases/download/v1.004/PromilleCourt.woff2) · [Individual fonts](https://promille.ink/#individual)
 
 Three companion families add **Textura Initials** in color and monochrome, **Flourishes** with 22 ornaments and **Ink** with 106 marks and their mirror images in two editions. [Open the printable key map](https://promille.ink/keys.html).
 
 ## Getting started
 
-- For a desktop app, [download the 13 TrueType fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.003/Promille-Desktop-1.003.zip), extract the archive and install the styles you need.
-- For a website, [download the 13 WOFF2 fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.003/Promille-Web-1.003.zip) and keep `fonts.css` beside its `fonts` folder. Load the stylesheet and apply a family.
+- For a desktop app, [download the 13 TrueType fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Desktop-1.004.zip), extract the archive and install the styles you need.
+- For a website, [download the 13 WOFF2 fonts](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Web-1.004.zip) and keep `fonts.css` beside its `fonts` folder. Load the stylesheet and apply a family.
 
 ```css
 .note {
@@ -64,6 +64,8 @@ Three companion families add **Textura Initials** in color and monochrome, **Flo
 ```
 
 From 1.002 onward, the dial and the font both use per mille. At 0.8‰ use `"BLAC" 0.8`. Keep your 1.002 values. For a 1.001 design, multiply the old number by ten. The [1.001 files](https://github.com/huntrontrakkr/promille/releases/tag/v1.001) and [1.002 files](https://github.com/huntrontrakkr/promille/releases/tag/v1.002) remain available.
+
+**1.004** · Textura Book and Textura Colophon now have three controls. Blood alcohol (`BLAC`), flourish (`FLOR`) and nib width (`NIBW`) work as before. The Charter hand setting (`CURS`) could break the tops of letters such as **b** and **h**, so it has been removed. If you used it above zero and need to reproduce a design, keep the [1.003 fonts](https://github.com/huntrontrakkr/promille/releases/tag/v1.003).
 
 When the pen doubles back, a stroke can cross its own path. In 1.003 the deposited ink has been rebuilt across all eight hands to keep those crossings filled. At 5‰, try the **W** in Spencerian. The stem stays inked where the returning stroke meets it. Pen lifts still leave breaks. Spencerian also has larger question marks and exclamation marks, including the inverted forms and their contextual alternates. The shorter strokes of the illuminated Textura Initials have also been steadied.
 

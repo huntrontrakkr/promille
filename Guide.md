@@ -1,10 +1,14 @@
-# A guide to Promille 1.003
+# A guide to Promille 1.004
 
 Write **Happy New Year!** in Promille Executive at 72 pt. In an app with variable font controls, find **Blood alcohol (‰)** (`BLAC`). Start at 0, the sober default, and move to 1‰. Compare the two p’s. Now take it up to 3‰ and watch what happens to the baseline.
 
 The axis changes how the simulated hand steers the pen. It affects the strokes, their pressure, their spacing and the joins. The values are design settings. They do not measure or predict impairment.
 
 [Live tester](https://promille.ink/) · [Printable key map](https://promille.ink/keys.html) · [Companion guide](Companions.md)
+
+## Changes in 1.004
+
+Textura Book and Textura Colophon now have three controls. Blood alcohol (`BLAC`), flourish (`FLOR`) and nib width (`NIBW`) work as before. The Charter hand setting (`CURS`) could break the tops of letters such as **b** and **h**, so it has been removed. If you used it above zero and need to reproduce a design, keep the [1.003 fonts](https://github.com/huntrontrakkr/promille/releases/tag/v1.003).
 
 ## Changes in 1.003
 
@@ -89,7 +93,7 @@ Numbers in parentheses are the defaults. These controls need an app that exposes
 | --- | --- |
 | Spencerian | `TILT` tilt 0–45 (38) |
 | Italic and Italic Corsiva | `FLOR` flourish 0–1 (0), `NIBW` nib width 0.4–1.2 (0.8), `PANG` pen angle 20–70 (45) |
-| Textura Book and Textura Colophon | `FLOR` flourish 0–1 (0), `CURS` charter hand 0–1 (0), `NIBW` nib width 1.05–2 (1.2 in Book, 1.05 in Colophon) |
+| Textura Book and Textura Colophon | `FLOR` flourish 0–1 (0), `NIBW` nib width 1.05–2 (1.2 in Book, 1.05 in Colophon) |
 | Arris | `NIBW` nib width 0.4–1.2 (0.8), `PANG` pen angle 20–70 (45) |
 | Court | `SPLY` splay 0–100 (58). Try *minimum* at each end to see how the small strokes change in reach and slope. |
 | Flourishes | `NIBW` nib width 0.4–1.2 (0.8), `opsz` optical size 9–96 (14) |
