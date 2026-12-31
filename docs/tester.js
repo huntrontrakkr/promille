@@ -29,7 +29,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     const count=Array.from(PROMILLE.alphabets?.[key]||alphabet).length;
     const n=Object.keys(faces[key].axes).length;
     head.textContent=family(key);
-    $('record-facts').textContent=count+' characters · '+n+' desktop '+(n===1?'axis':'axes');
+    $('record-facts').textContent=count+' characters · '+n+' tester '+(n===1?'axis':'axes');
     $('record-text').textContent=notes[key];
     head.closest('aside').hidden=false;
   }
@@ -391,7 +391,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   };
   const axisInfo={
     TILT:['Tilt',1,'°'], SPLY:['Splay',1,''], NIBW:['Nib width',.01,''],
-    PANG:['Pen angle',1,'°'], FLOR:['Flourish',.01,''], CURS:['Charter hand',.01,'']
+    PANG:['Pen angle',1,'°'], FLOR:['Flourish',.01,'']
   };
   const handKeys=Object.keys(specimens);
   const linked=()=>handKeys.indexOf(location.hash.slice(1));
