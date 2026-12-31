@@ -1,4 +1,4 @@
-# A guide to Promille 1.002
+# A guide to Promille 1.003
 
 Write **Happy New Year!** in Promille Executive at 72 pt. In an app with variable font controls, find **Blood alcohol (‰)** (`BLAC`). Start at 0, the sober default, and move to 1‰. Compare the two p’s. Now take it up to 3‰ and watch what happens to the baseline.
 
@@ -6,13 +6,21 @@ The axis changes how the simulated hand steers the pen. It affects the strokes, 
 
 [Live tester](https://huntrontrakkr.github.io/promille/) · [Printable key map](https://huntrontrakkr.github.io/promille/keys.html) · [Companion guide](Companions.md)
 
-## Moving from 1.001 to 1.002
+## Changes in 1.003
 
-The `BLAC` scale now runs from **0 to 5‰**. The sign ‰ means *per mille*, or parts per thousand. To keep the same hand in an existing design, **multiply each saved `BLAC` value by ten**. Change `0.06` to `0.6` and `0.1335` to `1.335`. The old endpoint `0.5` becomes `5`. Zero remains sober.
+Keep the same axis settings when updating from 1.002. The eight hands have revised strokes at tight turns and crossings. Try the **W** in Spencerian near the end of the dial. The returning stroke now lays ink across the downstroke where a white wedge could open. Pen lifts and the openings inside letters remain.
+
+Spencerian has larger question and exclamation marks, including **¿** and **¡**. Their four contextual forms retain the pen movement of the originals. Older lines with these marks may reflow.
+
+The two Textura Initials fonts keep short verticals closer to the ruling. Try **N** with the fifth stylistic set enabled. To compare Court’s word endings, set *deed, folio* with `ss03` off and on.
+
+The desktop fonts include the full pen controls. For web pages that only need the alcohol axis, load just the WOFF2 files used on the page.
+
+## Updating from 1.001
+
+Since 1.002 the `BLAC` scale has run from **0 to 5‰**. The sign ‰ means *per mille*, or parts per thousand. For a design saved with 1.001, **multiply each saved `BLAC` value by ten**. Change `0.06` to `0.6` and `0.1335` to `1.335`. The old endpoint `0.5` becomes `5`. Zero remains sober.
 
 Update the font files and numeric settings together, including values in stylesheets and animation keyframes. Leave all other axes alone. The named positions keep their names. In CSS, enter just the number, as in `font-variation-settings: "BLAC" 0.6;`.
-
-At high settings a stroke can fold back over another and leave a white notch in the ink. The revised outlines reinforce these crossings while keeping the openings in letters such as *a* and *o*. Some breaks from pen lifts remain.
 
 ## Desktop
 

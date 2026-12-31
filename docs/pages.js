@@ -155,39 +155,12 @@
       ${mirror(`<path d="M78 289H473M135 294H439" stroke="${gold}" fill="none" stroke-width="1.25"/>
           <path d="M98 226l-10-9 10-10 10 10Z" fill="${gold}"/>${star(98,217,6,pale)}${star(466,289,6,red)}`)}
       ${petals(500,289,10)}</g>`;
-    const rim=repeat(72,i=>{
-      const a=2*Math.PI*i/72, r=86+2*Math.sin(7*a)+2.3*Math.cos(3*a)+1.45*Math.sin(11*a)+1.8*Math.cos(16*a);
-      return (i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2);
-    })+'Z';
-    const stamp=`<g transform="translate(500 -108) rotate(-8)">
-      <defs><linearGradient id="seal-red" x1="0" y1="0" x2=".56" y2="1">
-        <stop stop-color="#d45938"/><stop offset=".18" stop-color="#a8241d"/><stop offset=".52" stop-color="#861411"/>
-        <stop offset=".86" stop-color="#a62114"/><stop offset="1" stop-color="#631210"/></linearGradient>
-        <radialGradient id="seal-intaglio" cx=".62" cy=".67" r=".71">
-          <stop stop-color="#c5321c"/><stop offset=".77" stop-color="#a62213"/><stop offset=".98" stop-color="#721417"/></radialGradient></defs>
-      <path d="${rim}" transform="translate(4 6)" fill="#553016" opacity=".16"/>
-      <path d="${rim}" transform="translate(1 2.5)" fill="#591111"/>
-      <path d="${rim}" fill="url(#seal-red)" stroke="#751115" stroke-width="1.3"/>
-      <circle r="72.5" fill="url(#seal-intaglio)" stroke="#d45133" stroke-width="3"/>
-      <circle r="69.5" fill="none" stroke="#650d0e" stroke-width="2.5"/>
-      ${repeat(44,i=>`<g transform="rotate(${i*(360/44)}) translate(0 61)"><circle r="3.55" fill="#730d0d"/><circle cy="-.65" r="2.4" fill="#d35032"/></g>`)}
-      <circle r="53" fill="none" stroke="#e25b39" stroke-width="1.8"/>
-      <circle r="50.5" fill="none" stroke="#73100e" stroke-width="2.3"/>
-      <g stroke-linejoin="round">
-        <path d="M-26-23Q0-31 26-23L23 12C50 6 48 20 20 24Q-14 29-33 20Q-59 5-23 12Z" fill="#c23b26" stroke="#701011" stroke-width="3.8"/>
-        <path d="M-26-23Q1-17 26-23M-23 4Q0 10 23 4M-23 12Q0 19 23 12M-39 14Q-10 28 37 15" stroke="#7c1311" fill="none" stroke-width="2.6"/>
-        <path d="M-24-23Q-3-30 25-24M-21-17L-19 2M-23 6Q-1 12 23 6M-24 15Q0 21 23 15M-36 18Q-14 29 29 22" stroke="#f4774b" fill="none" stroke-width="2.3"/>
-        ${star(0,-37,6,'#ec7045')}${star(-15,-35,3,'#ec7045')}${star(15,-35,3,'#ec7045')}
-        <path d="M-14 33Q5 39 14 33M-15 34Q2 43 14 34" stroke="#791213" fill="none" stroke-width="1.9"/>
-      </g></g>`;
-    const tag=`<path stroke="${ink}" d="M377-220H424" stroke-width="3"/>
-      <path d="M387-219Q451-161 484-150L458-130Q414-157 387-219Z" fill="#a62c28" stroke="#601e1a" stroke-width="2"/>
-      <path d="M391-216Q430-169 469-145M395-210Q421-168 463-142" fill="none" stroke="#e9b45d" stroke-width="2.4"/>`;
+    // The hanging signet, its silk ties and their slits sit on the fold.
+    const stamp='<image href="assets/pen/writ-seal.webp?v=1003" x="356" y="-236" width="288" height="236"/>';
     const foot=`<g transform="translate(0 ${H})">
       <path d="M0-155H1000V0H0Z" fill="#b88a4c" opacity=".065"/>
       <path d="M0-155H1000" stroke="#87522f" opacity=".24" stroke-width="1.7"/>
       <path d="M0-153H1000" stroke="#fff" opacity=".64" stroke-width="2.4"/>
-      ${mirror(tag)}
       ${mirror(`<g transform="translate(65 -180) scale(1.045 .94)">${swash}</g>
         <path d="M88-98H356M126-92H318" fill="none" stroke="${gold}" stroke-width="1.25"/>
         ${petals(369,-97,7)}${star(71,-97,10,red)}`)}
@@ -250,7 +223,7 @@
   }
   function ink(id) {
     if (store.has(id)) return store.get(id);
-    const src='assets/pages/'+id+'.json?v=1002';
+    const src='assets/pages/'+id+'.json?v=1003';
     const request=fetch(src).then(response=>{
       if(!response.ok) throw Error('Unavailable print');
       return response.json();
@@ -278,7 +251,7 @@
   }
   const inkRequest=new Map();
   async function impression(id,box) {
-    const file='assets/pages/ink/'+id+'-'+box.w+'.webp?v=paper1';
+    const file='assets/pages/ink/'+id+'-'+box.w+'.webp?v=1003';
     const url=inkRequest.get(file)||file;
     try{
       return await decodeInk(url,box);

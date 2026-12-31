@@ -246,7 +246,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
   function wordBoxes(face) {
     if (!wordSets.has(face)) {
       const count=alphabetFor(face).length;
-      const request=fetch('assets/outlines/'+face+'.words.bin?v=1002').then(async r=>{
+      const request=fetch('assets/outlines/'+face+'.words.bin?v=1003'+(face==='bold-commercial'?'p':'')).then(async r=>{
         if (!r.ok) throw Error('Could not load word metrics.');
         const stream=r.body.pipeThrough(new DecompressionStream('deflate'));
         const data=new DataView(await new Response(stream).arrayBuffer());

@@ -1,6 +1,6 @@
 # Promille companions
 
-**Version 1.002**
+**Version 1.003**
 
 Begin a paragraph with a painted capital, end it with a pen flourish, or let a drop of ink land on a word. Select just the character you want to decorate and change its font.
 
@@ -12,7 +12,7 @@ Begin a paragraph with a painted capital, end it with a pen flourish, or let a d
 | A splash in your text color | Promille Ink | `s` |
 | A translucent splash | Promille Ink Color | `s` |
 
-Both Initials fonts and Flourishes share the **Blood alcohol (‰)** axis (`BLAC`) with the writing fonts. It runs from 0 to 5‰ and starts at 0. For designs made with 1.001, multiply saved `BLAC` values by ten. See the [migration guide](Guide.md#moving-from-1001-to-1002). The Ink fonts contain individual marks at a fixed shape. Use size, rotation, or a different mark to vary them.
+Both Initials fonts and Flourishes share the **Blood alcohol (‰)** axis (`BLAC`) with the writing fonts. It runs from 0 to 5‰ and starts at 0. For designs made with 1.001, multiply saved `BLAC` values by ten. See the [migration guide](Guide.md#updating-from-1001). The Ink fonts contain individual marks at a fixed shape. Use size, rotation, or a different mark to vary them.
 
 ## Textura Initials
 

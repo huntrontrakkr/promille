@@ -116,7 +116,7 @@
     const preview=new Image();
     preview.alt='';
     preview.loading='lazy';
-    preview.src='assets/prints/'+print.id+'.webp?v=1002';
+    preview.src='assets/prints/'+print.id+'.webp?v=1003';
     const paper=document.createElement('div');
     paper.className='print';
     paper.dataset.print=print.id;

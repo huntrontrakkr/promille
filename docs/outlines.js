@@ -5,7 +5,7 @@ const PromilleOutlines = (() => {
   const faces = ['executive','bold-commercial','italic','corsiva','textura-book','textura-colophon','arris','court'];
 
   function get(face, part) {
-    const url = 'assets/outlines/' + face + '.' + part + '.bin?v=1002';
+    const url = 'assets/outlines/' + face + '.' + part + '.bin?v=1003'+(face==='bold-commercial'?'p':'');
     if (!cache.has(url)) {
       cache.set(url, fetch(url).then(async response => {
         if (!response.ok) throw Error('Could not load outline data');
