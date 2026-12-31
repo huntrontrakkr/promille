@@ -363,23 +363,23 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
       (tag?', '+variant.selectedOptions[0].textContent:'')+'.';
   }
   const courtNotes={
-    ',':'A virgule is a rising pen stroke. In Court you can use it in place of a comma.',
-    ';':'Compare two strokes in a punctus elevatus from 1330 with one continuous gesture in an example from 1439.',
-    '¶':'Compare the fine return from a C in 1403 with the two tall stems of a paragraph mark in 1475.',
-    '^':'A scribe could show where to insert words with a low point or two short strokes below the line.',
-    '&':'Court gives the ampersand a second reading, the Tironian et.',
-    '\u0305':'A folded stroke over a letter marked a contraction in a record from 1439.',
+    ',':'Virgule, a rising stroke used as a comma.',
+    ';':'Punctus elevatus. Two strokes in 1330, one in 1439.',
+    '¶':'Paragraph mark. A curled C in 1403, two stems in 1475.',
+    '^':'An insertion point below the line.',
+    '&':'Alternate form of &. Tironian et.',
+    '\u0305':'Contraction mark from a 1439 record.',
     '-':'The hyphen can rise in one stroke or two.',
-    '⁊':'The Tironian et means “and”. In Court you can also set & with cv43.',
-    '⸗':'The double oblique hyphen marks a word break. Compare the single stroke at U+2E5D.',
-    '⹝':'The single oblique hyphen rises to the right. Compare the double stroke at U+2E17.',
-    '⸿':'This C-shaped paragraph mark follows an example from 1403. Compare the two readings of ¶.',
-    '⹎':'This punctus elevatus follows an example from 1390. Compare the three readings of the semicolon.',
-    '⁁':'A small point below the line marks an insertion. Compare the two readings of the caret.',
-    'ꝑ':'A stroke through the stem lets a single p stand for per.',
-    'ꝓ':'The flourish on this p can stand for pro.',
-    'ꝛ':'With historical forms enabled, r takes this shape after o, b or p.',
-    'ſ':'With historical forms enabled, s takes this long form before a lowercase letter.'
+    '⁊':'Tironian et (“and”). Also & with cv43.',
+    '⸗':'Double oblique hyphen. Marks a word break.',
+    '⹝':'Single oblique hyphen.',
+    '⸿':'C-shaped paragraph mark, 1403.',
+    '⹎':'Punctus elevatus, 1390.',
+    '⁁':'Insertion mark.',
+    'ꝑ':'Abbreviation for “per”.',
+    'ꝓ':'Abbreviation for “pro”.',
+    'ꝛ':'Historical r after o, b or p.',
+    'ſ':'Historical long s before lowercase letters.'
   };
   function letterSettings() {
     const word=letter.mode==='word', c=letter.key, space=isSpace(c), court=letter.face==='court';
@@ -390,27 +390,26 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
     $('sober').disabled=!supported || word || space;
     for (const button of document.querySelectorAll('[data-mode]')) pressed(button,button.dataset.mode===letter.mode);
     let note='';
-    if (word && court) note=noteForSign || 'Shown with Court’s default forms.';
-    else if (word) note='Set as a single run in '+family(letter.face)+', with contextual forms enabled.';
-    else if (space) note='The dashed lines mark the width of the space.';
-    else if (isMark(c)) note='Shown on a lowercase o. Only the combining mark is copied.';
+    if (word && court) note=noteForSign || 'Default forms.';
+    else if (word) note='';
+    else if (space) note='Dashed lines mark the space.';
+    else if (isMark(c)) note='Only the accent is copied.';
     else if (!supported) note='This browser displays the live type without guides.';
-    else if ($('sober').checked) note='The gold outline marks the same letter at 0.0‰.';
+    else if ($('sober').checked) note='Gold outline at 0‰.';
     else if (noteForSign) note=noteForSign;
-    else if (letter.face.startsWith('textura-') && '&⁊'.includes(c)) note='The Tironian et means “and”. Type & for this form in Textura. Choose ss03 for an ampersand.';
-    else if (letter.face.startsWith('textura-') && ',:;'.includes(c)) note='In Textura the comma, colon and semicolon share a medieval pause mark, the punctus elevatus.';
-    else if (c==='⁊') note='The Tironian et means “and”. Its cross stroke distinguishes it from a seven.';
-    else if (c==='⸗') note='The double oblique hyphen marks a word break at the end of a line. This sign stays double with ss03.';
-    else if ((letter.face.startsWith('textura-') || ['italic','corsiva'].includes(letter.face)) && '-‐‑'.includes(c)) note='In this hand a typed hyphen gives two rising strokes. Choose ss03 for a single hyphen.';
-    else if (c==='ȷ') note='Dotless j. Compare it with j and with the stem of ĵ, where the circumflex replaces the dot.';
-    else note='Move the dial to change the stroke, or see how the letter joins its neighbours in context.';
+    else if (letter.face.startsWith('textura-') && '&⁊'.includes(c)) note='Tironian et (“and”). Use ss03 for an ampersand.';
+    else if (letter.face.startsWith('textura-') && ',:;'.includes(c)) note='Punctus elevatus. Shared by comma, colon and semicolon.';
+    else if (c==='⁊') note='Tironian et (“and”).';
+    else if (c==='⸗') note='Double oblique hyphen, even with ss03.';
+    else if ((letter.face.startsWith('textura-') || ['italic','corsiva'].includes(letter.face)) && '-‐‑'.includes(c)) note='Double hyphen. Use ss03 for a single stroke.';
+    else if (c==='ȷ') note='Dotless j.';
     recipe.textContent=note;
     if (word && court) {
-      const tester=make('a','Try joins (dlig) and word endings (ss03) in the Court tester.');
+      const tester=make('a','Court tester · dlig and ss03');
       tester.href='#court';
       recipe.append(' ',tester);
     } else if (readings[c]) {
-      const compare=make('button','Compare readings in context','under');
+      const compare=make('button','Forms in context','under');
       compare.type='button';
       compare.onclick=()=>{
         document.querySelector('[data-mode=word]').click();
@@ -630,14 +629,14 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
       tiles=borders[s.border][1];
       if (tiles) {
         detail+=' · '+borders[s.border][0];
-        text+=' Set border tiles one per line at 90 pt with 32 pt leading.';
+        text+=' One tile per line, 90 pt on 32 pt leading.';
       }
     } else if (collection === 'flourishes') {
       const item=data.items.find(i=>i.key===s.mark);
       boxData=key=item.key;
       name.textContent=item.name;
       detail='Key '+key+' · '+code(key);
-      text='Type '+key+' in '+font+'. '+(key.toUpperCase()!==key.toLowerCase()?'The keys are case sensitive.':'Leave room above and below the line.');
+      text='Type '+key+' in '+font+'. '+(key.toUpperCase()!==key.toLowerCase()?'Case sensitive.':'Allow extra leading.');
     } else {
       const item=inkItem(), n=Number(s.variant);
       boxData=s.variant;
@@ -647,7 +646,7 @@ function PromilleViewer({load, checkMarks, copy, make, unicode, family}) {
       detail=code(key)+' · '+(s.mirror?'Mirrored':'Zero width');
       text='Type '+(s.mirror?item.key.toUpperCase():item.key)+' in '+font+
         (n>1?' and enable ss'+String(n).padStart(2,'0'):'')+
-        ', or paste '+code(key)+'. Ink marks take up no width.';
+        ', or paste '+code(key)+'.';
     }
     toCopy=key;
     caption.textContent=detail;

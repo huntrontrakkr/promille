@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#500c21">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="See an image through cyan, magenta, yellow and black ink. Make and save separate plates on your device with the Promille ink filter.">
+  <meta name="description" content="Make a CMYK print from a photo and save each plate as a PNG.">
   <title>Print in four inks · Promille</title>
   <link rel="preload" as="image" href="sydney-2008.jpg">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
       <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </header>
     <h1>Print in four inks</h1>
-    <p class="intro"><span id="prepared">Explore a prepared CMYK print of Sydney’s fireworks. </span>Choose a photo or press Make&nbsp;print to load the 15&nbsp;MB filter. Your image stays on this device.</p>
+    <p class="intro"><span id="prepared">Sydney, New Year’s Eve. </span>Your photos stay on this device. First print downloads 15&nbsp;MB.</p>
     <noscript>This print room needs JavaScript and WebAssembly. <a href="../../#filter-kit">Get the filter for your computer.</a></noscript>
 
     <section class="proofs" aria-label="Before and after">
@@ -102,8 +102,8 @@
       </div>
     </form>
     <footer>
-      <p>The black plate carries the neutral tones in CMYK. These plates simulate ink in display RGB. For a physical press, use a calibrated print workflow.</p>
-      <p id="formats">Choose a JPEG, PNG or WebP. Your photo starts at 240 px. Raise the long edge for a finer print. Large photos take more time and memory.</p>
+      <p>RGB preview only. Use a calibrated workflow for press.</p>
+      <p id="formats">JPEG, PNG or WebP. Larger prints need more memory.</p>
       <nav aria-label="Downloads and licences">
         <a href="../../#filter-kit">Get the ink filter</a>
         <a href="../LICENSE" download="Promille-Ink-MIT.txt">Code and models · MIT</a>
@@ -121,6 +121,6 @@
     <div id="detail-views" role="group" aria-label="Compare original and print"></div>
     <p id="detail-note" role="status"></p>
   </dialog>
-  <script type="module" src="example.js"></script>
+  <script type="module" src="example.js?v=short1"></script>
 </body>
 </html>

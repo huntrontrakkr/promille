@@ -48,31 +48,17 @@
     }
     group.hidden = false;
   }
-  const loopCaptions = {
-    '0.048':byId('loop-caption').textContent,
-    '0.12':'Watch the second loop. Its tip has begun to rise above the other three.',
-    '0.20':'The second loop is about an eighth taller than the last.',
-    '0.23':'The second loop is still the tallest. The joins are beginning to wander.',
-    '0.35':'The pen reaches further to the right. The four loops still fit on a single line at the original point size.',
-    '0.50':'The second loop is nearly twice as tall as it was at 0.0‰.'
-  };
   const loop=byId('loop-letters');
   const setLoop=amount=>loop.style.setProperty('--level',PromilleScale.coordinate(+amount));
   setLoop(byId('loop-settings').querySelector('[aria-pressed=true]').dataset.loop);
   choices(byId('loop-settings'), button => {
     byId('loop-level').textContent = button.textContent;
     setLoop(button.dataset.loop);
-    byId('loop-caption').textContent = loopCaptions[button.dataset.loop];
   });
 
   // All four drawings share one crop of the same test letter.
   const pictures = [...chapter.querySelectorAll('.ink-stages img')];
   const first = pictures.map(img => img.alt);
-  const captions = {
-    o: byId('ink-detail').textContent,
-    n: 'The fine bridge between the two stems of the n has a ragged edge.',
-    m: 'The same broad nib left three different pools of ink at the feet of the m.'
-  };
   const stages = ['nib','paper','tone','grain'];
   choices(byId('ink-letters'), button => {
     const letter = button.dataset.letter;
@@ -86,7 +72,6 @@
       img.src = 'assets/methods/' + letter + '-' + stages[i] + '.webp';
       img.alt = letter === 'o' ? first[i] : descriptions[i];
     });
-    byId('ink-detail').textContent = captions[letter];
   });
 
   chapter.addEventListener('toggle', () => {

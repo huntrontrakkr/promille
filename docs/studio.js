@@ -148,10 +148,9 @@
       notice('');
       paper.dataset.paper=stock;
       const [hand,value]=proofs[reference];
-      const message=custom?(ink==='plain'?'Your text at the current slider setting.':'Your text uses the slider and a texture sampled from this hand’s ink proofs.') :
-        PROMILLE.faces[hand].label+' at '+PromilleScale.label(value)+'. '+
-        (ink==='plain'?'The unfiltered outline.':'Rendered with the original ink filter.');
-      $('paper-info').textContent=message+(custom && style==='court'?' Try “Regis” for a join or “deed” for a final loop.':'');
+      const message=PROMILLE.faces[custom?style:hand].label+' · '+PromilleScale.label(custom?blac:value)+
+        (ink==='plain'?' · Outline':custom?' · Sampled ink':' · Filtered ink');
+      $('paper-info').textContent=message;
       paper.setAttribute('aria-label',(custom?text:proofText(word))+'. '+message+' Add an ink splash.');
       if(auto && !motion.matches && visible && !document.hidden) animate();
       else display(1);

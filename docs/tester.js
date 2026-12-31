@@ -4,24 +4,24 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
   const $=id=>document.getElementById(id);
   const tester=$('tester');
   const specimens = {
-    executive: ['Hold my calls until January.', 'Fountain pen, printed capitals and quick joins.', 1.5],
-    'bold-commercial': ['Yours, until midnight.', 'A pointed pen, with hairlines and swelling downstrokes.', 1.97],
-    italic: ['A new year, a clean page.', 'A formal Italian hand, written with a broad edge.', 1.4],
-    corsiva: ['Just one more dance.', 'An italic with a faster rhythm and a steeper lean.', 1.55],
-    'textura-book': ['The bells begin to ring.', 'A gothic book hand with closely spaced strokes.', 1.46],
-    'textura-colophon': ['Thus ends the year.', 'A heavier hand for the last line of the book.', 1.45],
-    arris: ['See you in the morning.', 'Angular strokes from Arris Italic Thin, written separately.', 1.42],
-    court: ['A deed in folio', 'An English court hand with narrow counters and long returning strokes.', 1.8]
+    executive: ['Hold my calls until January.', 'Fountain pen, printed capitals.', 1.5],
+    'bold-commercial': ['Yours, until midnight.', 'Pointed pen, fine hairlines.', 1.97],
+    italic: ['A new year, a clean page.', 'Broad-edged Italian italic.', 1.4],
+    corsiva: ['Just one more dance.', 'A faster, steeper italic.', 1.55],
+    'textura-book': ['The bells begin to ring.', 'Closely spaced Gothic script.', 1.46],
+    'textura-colophon': ['Thus ends the year.', 'A heavier closing hand.', 1.45],
+    arris: ['See you in the morning.', 'Angular, separate strokes.', 1.42],
+    court: ['A deed in folio', 'English court hand, narrow counters.', 1.8]
   };
   const notes={
-    executive:'The printed capitals and quick, joined lowercase were drawn from notes written between 1961 and 1965. Compare the two p’s in “Happy”.',
-    'bold-commercial':'In the engraved copybook of 1866, pressure survives as line width. Turn the tilt down and follow the hairline into a downstroke.',
-    italic:'Arrighi’s sixteenth-century writing manual informed the capitals. In “minimum”, watch the thin line rise from the foot of each m.',
-    corsiva:'A quicker hand, informed by Cresci’s writing manuals. A turn of the wrist carries the w straight into the r in “writing”.',
-    'textura-book':'A lectionary copied in Mons in 1269 supplied the model. In “book”, the two o’s can share a stroke, saving a little parchment.',
-    'textura-colophon':'The larger inscription in the same 1269 manuscript supplied this heavier hand. The word “Finis” on the last card is set in Colophon.',
-    arris:'The strokes of Arris Italic Thin were separated and given a writing order. Change the pen angle to see a new edge appear on each stroke.',
-    court:'Drawn from English records of 1429 and 1502. Court includes 28 ligatures, 70 character variants and five stylistic sets, with a flourish for every lowercase ending.'
+    executive:'From handwritten notes dated 1961–65.',
+    'bold-commercial':'Based on an engraved copybook from 1866.',
+    italic:'Capitals from Arrighi’s sixteenth-century manual.',
+    corsiva:'From Cresci’s writing manuals.',
+    'textura-book':'From a lectionary copied in Mons in 1269.',
+    'textura-colophon':'From the larger inscription in the Mons lectionary, 1269.',
+    arris:'Drawn stroke by stroke from Arris Italic Thin.',
+    court:'English records, 1429 and 1502. 28 ligatures, 70 variants and five stylistic sets.'
   };
   function describeHand(key) {
     const head=$('record-title');
@@ -29,7 +29,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     const count=Array.from(PROMILLE.alphabets?.[key]||alphabet).length;
     const n=Object.keys(faces[key].axes).length;
     head.textContent=family(key);
-    $('record-facts').textContent=count+' characters · '+n+' tester '+(n===1?'axis':'axes');
+    $('record-facts').textContent=count+' characters · '+n+' '+(n===1?'axis':'axes');
     $('record-text').textContent=notes[key];
     head.closest('aside').hidden=false;
   }
@@ -532,10 +532,10 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
         checks.get(t).closest('label').classList.toggle('inactive',!on);
       }
       row.note.hidden=on;
-      row.note.textContent='Enable contextual alternates to use standard ligatures and the looped qu.';
+      row.note.textContent='Ligatures and looped qu need contextual alternates.';
     }else if(key==='textura-book'){
       row.note.hidden=checks.get('kern').checked||!checks.get('liga').checked;
-      row.note.textContent='Turn kerning on to keep the shared edges of the fused letters together.';
+      row.note.textContent='Joined letters need kerning.';
     }
   }
   function defaultForms(row,demo=false) {
@@ -560,7 +560,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     const first=make('span'),second=make('span');pair.append(first,second);
     row.pair=pair;pair.hidden=true;
     const buttons=make('div',undefined,'chosen-forms');
-    const help=make('p','Choose a form for each letter. Select it again below to remove it. A character choice takes precedence over its set.','test-caption');
+    const help=make('p','Letter choices override sets. Tap a choice again to clear it.','test-caption');
     const draw=()=>{
       buttons.replaceChildren();
       for(const [c,tag] of row.alternates){
@@ -602,7 +602,7 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
       const label=make('label');
       const name=tag==='dlig'?'Discretionary ligatures':key==='textura-book'&&tag==='liga'?'Fused letters':meta.label;
       label.append(c,make('span',name),make('small',tag));
-      label.title='Try “'+meta.example+'”';
+      label.title='“'+meta.example+'”';
       c.setAttribute('aria-label',name);
       c.onchange=()=>{marks(row);paint()};
       checks.set(tag,c);toggles.append(label);
@@ -610,7 +610,6 @@ function PromilleTester({faces,alphabet,make,load,checkMarks,family,watch,format
     row.note=make('p',undefined,'test-caption');row.note.hidden=true;
     forms.append(toggles,row.note);
     if(key==='court')courtAlternates(row);
-    else if(!checks.has('liga'))forms.append(make('p','This hand uses contextual alternates for its changing letterforms.','test-caption'));
     marks(row);
   }
 

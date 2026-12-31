@@ -69,7 +69,7 @@ function invalidate() {
   $("empty").textContent = "Ready for ink";
   $("plate").textContent = $("mode").value === "render" ? "Ink" : "Composite";
   $("save").disabled = true;
-  $("status").textContent = "Choose Make print to apply these settings.";
+  $("status").textContent = "Settings changed. Press “Make print” to apply.";
 }
 
 function resize() {
@@ -109,7 +109,7 @@ async function show(key) {
     proof.width = width;
     proof.height = height;
     ctx.putImageData(new ImageData(data, width, height), 0, 0);
-    $("status").textContent = key === "ink" ? "Print ready." : "Choose a plate to inspect it or save a PNG.";
+    $("status").textContent = "Print ready.";
   } else {
     $("save").disabled = true;
     $("status").textContent = "Opening " + labels[key] + "…";
@@ -120,14 +120,14 @@ async function show(key) {
     if (!file) {
       $("empty").textContent = "Preview unavailable";
       $("save").disabled = !previewFile;
-      $("status").textContent = "Could not load that plate. Try again or choose Make print.";
+      $("status").textContent = "Plate unavailable. Try Make print.";
       return;
     }
     previewFile = file.blob;
     proof.width = file.image.naturalWidth;
     proof.height = file.image.naturalHeight;
     ctx.drawImage(file.image, 0, 0);
-    $("status").textContent = "Prepared with this filter. Choose Make print to run it again.";
+    $("status").textContent = "CMYK preview.";
   }
   current = key;
   proof.hidden = false;

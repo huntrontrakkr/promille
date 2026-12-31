@@ -247,7 +247,7 @@
     texture.setAttribute('aria-checked',String(textured&&!retry));
     texture.setAttribute('aria-busy',String(state==='pending'));
     texture.querySelector('span').textContent=retry?'Retry ink':'Ink texture';
-    texture.title=retry?'Showing plain lettering. Retry the ink filter.':'Compare the lettering before and after the ink filter';
+    texture.title=retry?'Showing plain lettering. Retry the ink filter.':'Toggle ink texture';
   }
   const inkRequest=new Map();
   async function impression(id,box) {

@@ -100,7 +100,6 @@
 }
 #loop-settings {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:23em; margin:auto; gap:4px 8px}
 #loop-settings button {padding:.45em 0}
-#loop-caption {min-height:3.96em; max-width:24em}
 .method-switch button:hover {border-color:var(--wine)}
 .method-switch button[aria-pressed=true] {background:var(--wine); color:var(--paper)}
 .method-switch button:focus-visible {outline-color:var(--wine); outline-offset:2px}
@@ -140,7 +139,6 @@
 }
 .ink-stages img {width:min(100%,172px); margin:auto; height:auto; aspect-ratio:1}
 .ink-stages figcaption {margin-top:.55em; font:500 clamp(.93rem,1.24vw,1.16rem)/1.35 var(--sans)}
-.ink-lessons .method-caption {margin-top:1.45em}
 #close-methods {display:block; margin:0 auto 1.65em; font:1rem/1.3 var(--sans); color:var(--wine); min-height:44px}
 @media (min-width:821px) and (max-width:1120px) {
   .masthead {gap:1.7vw}
