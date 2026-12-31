@@ -4,7 +4,7 @@ Write **Happy New Year!** in Promille Executive at 72 pt. In an app with variabl
 
 The axis changes how the simulated hand steers the pen. It affects the strokes, their pressure, their spacing and the joins. The values are design settings. They do not measure or predict impairment.
 
-[Live tester](https://huntrontrakkr.github.io/promille/) · [Printable key map](https://huntrontrakkr.github.io/promille/keys.html) · [Companion guide](Companions.md)
+[Live tester](https://promille.ink/) · [Printable key map](https://promille.ink/keys.html) · [Companion guide](Companions.md)
 
 ## Changes in 1.003
 
@@ -44,7 +44,7 @@ The Textura hands draw on a [lectionary copied in Mons in 1269](https://searchar
 
 Try *Café, Noël, Őrség*. Court’s accents change shape along with the letters, including marks entered separately. Leave mark positioning and mark-to-mark positioning enabled for combinations.
 
-Set *Regis, deed, folio* in [Court](https://huntrontrakkr.github.io/promille/#court) at 0.8‰. With discretionary ligatures (`dlig`) enabled, a line travels from the **R** through the eye of the **e** to the **g**. Turn on word endings (`ss03`). The last **d** in *deed* loops forward from its ascender. The final **o** in *folio* keeps its lower corner and sends a fine stroke up through the top.
+Set *Regis, deed, folio* in [Court](https://promille.ink/#court) at 0.8‰. With discretionary ligatures (`dlig`) enabled, a line travels from the **R** through the eye of the **e** to the **g**. Turn on word endings (`ss03`). The last **d** in *deed* loops forward from its ascender. The final **o** in *folio* keeps its lower corner and sends a fine stroke up through the top.
 
 The narrow wedges of white in *noon* were studied in English court records from 1429 and 1502. The full series of flourished endings is a contemporary extension. Court has 423 characters, including all 335 shared across the family. It has 57 punctuation marks and uses modern forms by default.
 

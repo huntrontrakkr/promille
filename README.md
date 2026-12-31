@@ -1,26 +1,26 @@
-[![Promille, handwriting with a blood alcohol axis](docs/assets/cover.png)](https://huntrontrakkr.github.io/promille/)
+[![Promille, handwriting with a blood alcohol axis](docs/assets/cover.png)](https://promille.ink/)
 
 # Promille
 
 Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0‰, 0.8‰ and 3‰. The dial opens at 0.6‰, the setting called *The Peak* in Spencerian.
 
-**[Try the fonts](https://huntrontrakkr.github.io/promille/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.003/Promille-1.003.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.003)
+**[Try the fonts](https://promille.ink/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.003/Promille-1.003.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.003)
 
 ## A night in ink
 
-The signature and the [opening toast](https://huntrontrakkr.github.io/promille/#specimens) can both be replayed. Swipe through the eight pieces of stationery, choose a thumbnail or use the arrow keys to turn a sheet. Change the hand with the slider, drop ink on the paper and save a PNG. Flying drops can cross the edge. The stain stays on the paper, just as it does in the PNG.
+The signature and the [opening toast](https://promille.ink/#specimens) can both be replayed. Swipe through the eight pieces of stationery, choose a thumbnail or use the arrow keys to turn a sheet. Change the hand with the slider, drop ink on the paper and save a PNG. Flying drops can cross the edge. The stain stays on the paper, just as it does in the PNG.
 
-In [the letter](https://huntrontrakkr.github.io/promille/#letter), [the writ](https://huntrontrakkr.github.io/promille/#writ), [the reply](https://huntrontrakkr.github.io/promille/#reply) and [the parable](https://huntrontrakkr.github.io/promille/#parable), each word goes a little further along the axis. The first word is at 0‰ and the last at 5‰, wherever the dial is set. Tap a word for its reading and setting, or open the transcript. The two letters use Executive and Italic Corsiva. In between, the Court of Misrule takes 48 words to order the return of a missing hat.
+In [the letter](https://promille.ink/#letter), [the writ](https://promille.ink/#writ), [the reply](https://promille.ink/#reply) and [the parable](https://promille.ink/#parable), each word goes a little further along the axis. The first word is at 0‰ and the last at 5‰, wherever the dial is set. Tap a word for its reading and setting, or open the transcript. The two letters use Executive and Italic Corsiva. In between, the Court of Misrule takes 48 words to order the return of a missing hat.
 
 In *The book of the hat*, Textura Initials opens each verse in red or blue. Textura Book supplies the heading, the body and even the ornaments at the ends of the lines. The blue dashes and red tildes are set at the same level as the word they follow. Compare the first row with the last. The last five words are set in Textura Colophon with two more painted initials.
 
-[The chronicle](https://huntrontrakkr.github.io/promille/?print=chronicle#rack) pairs a painted N with seven border tiles. Enlarge the page to see the penwork. In [Textura Initials](https://huntrontrakkr.github.io/promille/#ornaments), choose a letter, change the border and copy its keys, one per line.
+[The chronicle](https://promille.ink/?print=chronicle#rack) pairs a painted N with seven border tiles. Enlarge the page to see the penwork. In [Textura Initials](https://promille.ink/#ornaments), choose a letter, change the border and copy its keys, one per line.
 
-[The decree](https://huntrontrakkr.github.io/promille/?print=charter#rack) follows the opening toast. Court’s discretionary ligatures and word endings are switched on here and in the writ. On the [Court line](https://huntrontrakkr.github.io/promille/#court), choose **Court joins and endings**. Follow the stroke through the *e* in *Regis*, then compare the first and last *d* in *deed*.
+[The decree](https://promille.ink/?print=charter#rack) follows the opening toast. Court’s discretionary ligatures and word endings are switched on here and in the writ. On the [Court line](https://promille.ink/#court), choose **Court joins and endings**. Follow the stroke through the *e* in *Regis*, then compare the first and last *d* in *deed*.
 
-In the [ink studio](https://huntrontrakkr.github.io/promille/#studio), try a dry nib on copy paper, then flood it and replay the ink soaking in. Choose *To hold* for Court. Each of the eight samples has a plain outline and twelve proofs made with the original ink filter. Your own text uses textures sampled from those proofs. All editing and PNG export happen in the browser.
+In the [ink studio](https://promille.ink/#studio), try a dry nib on copy paper, then flood it and replay the ink soaking in. Choose *To hold* for Court. Each of the eight samples has a plain outline and twelve proofs made with the original ink filter. Your own text uses textures sampled from those proofs. All editing and PNG export happen in the browser.
 
-In the [type tester](https://huntrontrakkr.github.io/promille/#tester), edit the writing directly. Swipe or select a name to compare the same words across all eight hands. The tester has its own blood alcohol slider and playback. Long passages scroll inside the sample.
+In the [type tester](https://promille.ink/#tester), edit the writing directly. Swipe or select a name to compare the same words across all eight hands. The tester has its own blood alcohol slider and playback. Long passages scroll inside the sample.
 
 - **Pen** exposes the axes in each desktop font. Try *A Fine Toast* with Spencerian’s tilt or *minimum* with Court’s splay. The full font loads when you move an extra axis.
 - **Spacing** adjusts leading, tracking, word spacing and line width. The numbers beside the sliders accept exact values.
@@ -28,9 +28,9 @@ In the [type tester](https://huntrontrakkr.github.io/promille/#tester), edit the
 
 Copy CSS to reuse the settings. Use the desktop font for extra pen axes. The downloadable web editions keep the blood alcohol axis.
 
-The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows all 335 shared characters on their own and in context. Court adds 88 characters for 423 in all. Select **Punctuation** to compare 46 shared marks (57 in Court), including the Tironian et (⁊) and double oblique hyphen (⸗). Switch on the guides to compare a letter with the baseline and the height of its neighbours. The same viewer holds the initials, [flourishes](https://huntrontrakkr.github.io/promille/#flourishes) and [inkblots](https://huntrontrakkr.github.io/promille/#inkblots).
+The [glyph viewer](https://promille.ink/#characters) shows all 335 shared characters on their own and in context. Court adds 88 characters for 423 in all. Select **Punctuation** to compare 46 shared marks (57 in Court), including the Tironian et (⁊) and double oblique hyphen (⸗). Switch on the guides to compare a letter with the baseline and the height of its neighbours. The same viewer holds the initials, [flourishes](https://promille.ink/#flourishes) and [inkblots](https://promille.ink/#inkblots).
 
-[How Promille was made](https://huntrontrakkr.github.io/promille/#methods) follows a stroke from its hand tracing through the simulation of the writing hand to the drying ink.
+[How Promille was made](https://promille.ink/#methods) follows a stroke from its hand tracing through the simulation of the writing hand to the drying ink.
 
 ## The collection
 
@@ -43,11 +43,11 @@ The [glyph viewer](https://huntrontrakkr.github.io/promille/#characters) shows a
 | Promille Textura Book | Upright, close-set gothic strokes |
 | Promille Textura Colophon | A larger, heavier gothic hand for a closing line |
 | Promille Arris | The strokes of Arris Italic Thin, written separately with a broad nib |
-| [Promille Court](https://huntrontrakkr.github.io/promille/#court) | An English court hand with narrow arches, crossing strokes and optional flourished endings |
+| [Promille Court](https://promille.ink/#court) | An English court hand with narrow arches, crossing strokes and optional flourished endings |
 
-Court includes 28 ligatures, 70 character variants and five stylistic sets. Eight ligatures are standard (`liga`) and 20 are discretionary (`dlig`). Set 3 (`ss03`) gives each of the 26 lowercase letters a flourish at the end of a word. [Court TTF](https://github.com/huntrontrakkr/promille/releases/download/v1.003/PromilleCourt.ttf) · [Court WOFF2](https://github.com/huntrontrakkr/promille/releases/download/v1.003/PromilleCourt.woff2) · [Individual fonts](https://huntrontrakkr.github.io/promille/#individual)
+Court includes 28 ligatures, 70 character variants and five stylistic sets. Eight ligatures are standard (`liga`) and 20 are discretionary (`dlig`). Set 3 (`ss03`) gives each of the 26 lowercase letters a flourish at the end of a word. [Court TTF](https://github.com/huntrontrakkr/promille/releases/download/v1.003/PromilleCourt.ttf) · [Court WOFF2](https://github.com/huntrontrakkr/promille/releases/download/v1.003/PromilleCourt.woff2) · [Individual fonts](https://promille.ink/#individual)
 
-Three companion families add **Textura Initials** in color and monochrome, **Flourishes** with 22 ornaments and **Ink** with 106 marks and their mirror images in two editions. [Open the printable key map](https://huntrontrakkr.github.io/promille/keys.html).
+Three companion families add **Textura Initials** in color and monochrome, **Flourishes** with 22 ornaments and **Ink** with 106 marks and their mirror images in two editions. [Open the printable key map](https://promille.ink/keys.html).
 
 ## Getting started
 
@@ -67,7 +67,7 @@ From 1.002 onward, the dial and the font both use per mille. At 0.8‰ use `"BLA
 
 When the pen doubles back, a stroke can cross its own path. In 1.003 the deposited ink has been rebuilt across all eight hands to keep those crossings filled. At 5‰, try the **W** in Spencerian. The stem stays inked where the returning stroke meets it. Pen lifts still leave breaks. Spencerian also has larger question marks and exclamation marks, including the inverted forms and their contextual alternates. The shorter strokes of the illuminated Textura Initials have also been steadied.
 
-Court’s accents bend with the pen, including marks typed separately. Try *Café, Noël, Őrség* in the [tester](https://huntrontrakkr.github.io/promille/#court).
+Court’s accents bend with the pen, including marks typed separately. Try *Café, Noël, Őrség* in the [tester](https://promille.ink/#court).
 
 The [font guide](Guide.md) covers the desktop axes, named settings and browser support. The [companion guide](Companions.md) lists keys, alternate forms, color palettes and ready-to-type borders.
 
@@ -75,7 +75,7 @@ This repository contains the [desktop fonts](fonts), [web fonts](docs/fonts) and
 
 ## Ink filter
 
-[Print the New Year’s Eve fireworks](https://huntrontrakkr.github.io/promille/ink-filter/examples/) over Sydney in four inks. Inspect the cyan, magenta, yellow and black plates, then compare the combined print with the photograph. To try another subject, open an image on your device. Processing stays in the browser.
+[Print the New Year’s Eve fireworks](https://promille.ink/ink-filter/examples/) over Sydney in four inks. Inspect the cyan, magenta, yellow and black plates, then compare the combined print with the photograph. To try another subject, open an image on your device. Processing stays in the browser.
 
 [Promille Ink Filter](ink-filter/) is available separately for [Python](ink-filter/README.md#python) and [JavaScript or TypeScript](ink-filter/browser/README.md). Pass in lettering from any typeface, a drawing or a photograph. The filter runs locally and includes two [8-bit models](ink-filter/MODEL_CARD.md) trained on simulated ink. The colour tools preview CMY, CMYK and RGB layers on screen. A command-line tool, examples and tests are included.
 
