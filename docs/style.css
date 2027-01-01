@@ -164,8 +164,22 @@ pre {padding: 18px; background: var(--pale); margin: 0 0 1em; white-space: pre-w
 .downloads p {max-width: 36em; margin: 1.25em auto 2em; text-wrap: balance}
 .downloads .primary {font-size: 1.125rem; min-height: 62px; gap: 20px; margin: .15em 0 1em}
 .weight {font-size: .875rem; font-variant-numeric: tabular-nums; opacity: .86; white-space: nowrap}
-.packages {display: flex; gap: 1.85em; justify-content: center; flex-wrap: wrap; margin: .9em 0 2em}
-.packages .weight {color: var(--gold); opacity: 1; margin-left: .4em}
+.editions {display: grid; grid-template-columns: 1fr 1fr; margin: 1.3rem auto 1.65rem; max-width: 48rem; text-align: left; border-top: 1px solid var(--rule); padding-top: 1.65rem}
+.editions section {min-width: 0; display: flex; flex-direction: column}
+.editions section:first-child {padding-right: clamp(1.5rem,3vw,2.5rem)}
+.editions section + section {border-left: 1px solid var(--rule); padding-left: clamp(1.5rem,3vw,2.5rem)}
+.editions h3 {font: 400 2rem/1.1 var(--serif); letter-spacing: -.035em}
+.editions i, .editions .weight, .editions .try-sober {color: var(--gold); opacity: 1}
+.downloads .editions p:not(.footnote) {font: 1rem/1.5 var(--sans); text-wrap: pretty; margin: .7em 0 1em; flex: 1; color: #f5dfcb}
+.editions a {text-decoration: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: .45em; row-gap: .15em; min-height: 44px; padding: .35em 0; border-top: 1px solid #f1c68438}
+.editions a:hover {color: var(--gold)}
+.editions a > span:first-child {text-decoration: underline; text-underline-offset: .26em}
+.editions .try-sober span:last-child {font-size: 1.35em; line-height: 1}
+@media (max-width: 765px) {
+  .editions {grid-template-columns: minmax(0,1fr); gap: 1.6rem; max-width: 28rem}
+  .editions section:first-child {padding-right: 0}
+  .editions section + section {border-left: 0; border-top: 1px solid var(--rule); padding: 1.6rem 0 0}
+}
 .individuals:not([open]) > .font-groups {display:none}
 .individuals {max-width: 48rem; margin: 0 auto 2rem; border-block: 1px solid #f1c68455; text-align: left}
 .individuals > summary {justify-content: center; color: var(--light); font-size: 1.35rem; padding-block: 14px; gap: .7em}
@@ -240,7 +254,6 @@ footer a {text-decoration:none;display:inline-flex;align-items:center;min-height
   .section {padding-block: 55px}
   .letter {padding-block: 29px}
   .letter figcaption {margin-bottom: 1em; letter-spacing: .08em}
-  .packages {flex-direction: column; gap: 1.2em}
   footer {display: flex; flex-direction: column-reverse; gap: 1.8em; font-size: .9375rem}
   footer div {gap:0 1.35em;max-width:33em}
   .downloads .primary {padding-inline: 1.25em; font-size: 1.04rem; gap: 13px}

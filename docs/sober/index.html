@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf7ef" />
+    <title>Promille Sober · Eight hands at 0‰</title>
+    <meta
+      name="description"
+      content="Try the eight fixed Promille hands with smoother curves and no alcohol axis. Download the desktop fonts, web fonts and editable UFOs."
+    />
+    <link rel="canonical" href="https://promille.ink/sober/" />
+    <link rel="icon" href="../assets/favicon.svg?v=sign1" type="image/svg+xml" />
+    <link rel="stylesheet" href="../evenlode.css" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="sober.css" />
+    <script defer src="sober.js"></script>
+  </head>
+  <body>
+    <nav><a href="../">← Promille</a><a href="../#download">Both editions</a></nav>
+    <header>
+      <h1>Promille <i>Sober</i></h1>
+      <a
+        href="https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober.zip"
+        aria-label="Download Promille Sober, 7.9 MB ZIP"
+        >↓ ZIP · 7.9 MB</a
+      >
+    </header>
+    <p class="lede">
+      Eight hands at 0‰, redrawn with smoother curves. The spacing, ligatures and alternates stay
+      the same. There’s no alcohol axis.
+    </p>
+    <noscript
+      ><p>
+        Turn on JavaScript for the type tester. The ZIP includes all 13 desktop and web fonts.
+      </p></noscript
+    >
+    <main hidden>
+      <div class="choose">
+        <div class="pick">
+          <span class="meta" id="number"></span
+          ><label><select aria-label="Typeface" id="face"></select></label>
+        </div>
+        <div class="sides">
+          <button id="prev" aria-label="Previous typeface">←</button
+          ><button id="next" aria-label="Next typeface">→</button>
+        </div>
+      </div>
+      <div id="window" aria-live="polite"></div>
+      <p id="status" role="status" hidden></p>
+      <div class="bar">
+        <div id="modes" role="group" aria-label="Drawing"></div>
+        <label class="setting"
+          ><span class="label">Size</span
+          ><input id="size" type="range" min="12" max="250" step="1" /><output
+            id="value"
+            for="size"
+          ></output
+        ></label>
+      </div>
+      <div class="field">
+        <label class="label" for="copy">Sample</label
+        ><input
+          id="copy"
+          type="text"
+          spellcheck="false"
+          maxlength="180"
+          autocomplete="off"
+        /><button id="reset">Reset</button>
+      </div>
+      <div class="options" id="features" hidden></div>
+      <div class="extras">
+        <span id="current"></span><span><a id="ttf">TTF</a><a id="woff2" download>WOFF2</a></span>
+      </div>
+      <div class="by">
+        <h2 class="label">Eight hands</h2>
+        <span>Five companions</span>
+      </div>
+      <div id="strip"></div>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober-UFO.zip"
+        >Editable UFOs · 20.8 MB</a
+      ><a href="../keys.html">Ornament keys</a><a href="OFL.txt">SIL Open Font License 1.1</a>
+    </footer>
+  </body>
+</html>

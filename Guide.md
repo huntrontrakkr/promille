@@ -6,6 +6,14 @@ The axis changes how the simulated hand steers the pen. It affects the strokes, 
 
 [Live tester](https://promille.ink/) · [Printable key map](https://promille.ink/keys.html) · [Companion guide](Companions.md)
 
+## Promille Sober
+
+[Compare Sober with the original at 0‰](https://promille.ink/sober/). Sober uses fixed, refitted curves and has no blood alcohol axis. The [compact ZIP](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober.zip) includes all eight hands, both sets of initials, Flourishes and the two shared Ink fonts. For example, choose **Promille Sober Court** and turn on stylistic set 3 for word endings.
+
+For a website, keep `Web/fonts.css` beside `Web/fonts/`. Set `font-family: "Promille Sober Court", serif`. For the alternate pen controls, get [both editions](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-with-Sober.zip) and choose a Sober family ending in **VF**. Open `Web/try.html` to test the cuts offline.
+
+The [UFO 3 sources](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober-UFO.zip) contain the fixed drawings, kerning, anchors, feature rules and a build script. Keep the quadratic curves in your editor to preserve the compact outlines.
+
 ## Changes in 1.004
 
 Textura Book and Textura Colophon now have three controls. Blood alcohol (`BLAC`), flourish (`FLOR`) and nib width (`NIBW`) work as before. The Charter hand setting (`CURS`) could break the tops of letters such as **b** and **h**, so it has been removed. If you used it above zero and need to reproduce a design, keep the [1.003 fonts](https://github.com/huntrontrakkr/promille/releases/tag/v1.003).

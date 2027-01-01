@@ -1,0 +1,192 @@
+/* Promille Sober · SIL Open Font License 1.1 · See OFL.txt */
+@font-face {
+  font-family: "Promille Sober Executive";
+  src: url("fonts/PromilleSoberExecutive.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Spencerian";
+  src: url("fonts/PromilleSoberSpencerian.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Italic";
+  src: url("fonts/PromilleSoberItalic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Italic Corsiva";
+  src: url("fonts/PromilleSoberItalic-Corsiva.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Arris";
+  src: url("fonts/PromilleSoberArris.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Court";
+  src: url("fonts/PromilleSoberCourt.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Textura Book";
+  src: url("fonts/PromilleSoberTexturaBook.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Textura Colophon";
+  src: url("fonts/PromilleSoberTexturaColophon.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Textura Initials";
+  src: url("fonts/PromilleSoberTexturaInitials.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Initials Mono";
+  src: url("fonts/PromilleSoberInitialsMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Sober Flourishes";
+  src: url("fonts/PromilleSoberFlourishes.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Executive";
+  src: url("../fonts/PromilleExecutive.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Spencerian";
+  src: url("../fonts/PromilleSpencerian.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Italic";
+  src: url("../fonts/PromilleItalic-Regular.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Italic Corsiva";
+  src: url("../fonts/PromilleItalic-Corsiva.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Arris";
+  src: url("../fonts/PromilleArris.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Court";
+  src: url("../fonts/PromilleCourt.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Textura Book";
+  src: url("../fonts/PromilleTexturaBook.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Textura Colophon";
+  src: url("../fonts/PromilleTexturaColophon.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Textura Initials";
+  src: url("../fonts/PromilleTexturaInitials.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Initials Mono";
+  src: url("../fonts/PromilleInitialsMono.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Flourishes";
+  src: url("../fonts/PromilleFlourishes.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Ink";
+  src: url("../fonts/PromilleInk.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Promille Ink Color";
+  src: url("../fonts/PromilleInkColor.woff2?v=1004") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

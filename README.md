@@ -4,7 +4,17 @@
 
 Eight handwriting styles. The shared blood alcohol axis, `BLAC`, moves the pen from a steady hand to an almost illegible scrawl. The shape, pressure, spacing and rhythm change together. Try a line at 0‰, 0.8‰ and 3‰. The dial opens at 0.6‰, the setting called *The Peak* in Spencerian.
 
-**[Try the fonts](https://promille.ink/)** · **[Download the full collection](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-1.004.zip)** · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.004)
+**[Try the fonts](https://promille.ink/)** · **[Download both editions](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-with-Sober.zip)** · [Original Promille](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-1.004.zip) · [All release files](https://github.com/huntrontrakkr/promille/releases/tag/v1.004)
+
+## Promille Sober
+
+All eight hands at 0‰. The strokes have been fitted with smoother curves and the alcohol axis has been removed. Spacing, ligatures and alternate letters are preserved. Sober has separate family names, so you can install both editions together.
+
+- [Try Sober](https://promille.ink/sober/) or [download the compact set](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober.zip) · 7.9 MB. Includes all 13 styles in TTF and WOFF2, an offline tester and an ornament key map.
+- [Editable UFO sources](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober-UFO.zip) · 20.8 MB. Includes 13 UFO 3 folders and a build script.
+- [Both editions](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-with-Sober.zip) · 393.8 MB. Includes eight additional Sober cuts with adjustable pen settings under `Desktop/Sober/Pen` and their web versions.
+
+Browse the fixed [desktop](fonts/sober) and [web](docs/sober/fonts) fonts. Ink and Ink Color are shared between editions. [SHA-256 checksums](https://github.com/huntrontrakkr/promille/releases/download/v1.004/Promille-Sober-SHA256SUMS.txt)
 
 ## A night in ink
 
